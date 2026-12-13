@@ -52,8 +52,25 @@
     </div>
   </header>
 
+  <!-- Sommaire latéral adaptatif (déplié sur grand écran, rail discret au survol sur écran moyen) -->
+  <aside class="side-toc" aria-label="Sommaire de la page">
+    <div class="toc-title">Sommaire</div>
+    <ul class="toc-list">
+      <li><a href="#accueil" class="toc-link active" data-toc-id="accueil"><span class="toc-dot"></span><span class="toc-label">Accueil</span></a></li>
+      <li><a href="#offres" class="toc-link" data-toc-id="offres"><span class="toc-dot"></span><span class="toc-label">Offres (A à D)</span></a></li>
+      <li class="toc-sub"><a href="#pilier-sig" class="toc-link" data-toc-id="pilier-sig"><span class="toc-dot"></span><span class="toc-label">A &bull; SIG &amp; Data</span></a></li>
+      <li class="toc-sub"><a href="#pilier-ia" class="toc-link" data-toc-id="pilier-ia"><span class="toc-dot"></span><span class="toc-label">B &bull; IA locale</span></a></li>
+      <li class="toc-sub toc-kornati"><a href="#pilier-kornati" class="toc-link" data-toc-id="pilier-kornati"><span class="toc-dot"></span><span class="toc-label">C &bull; Kornati LoRa</span></a></li>
+      <li class="toc-sub"><a href="#pilier-formation" class="toc-link" data-toc-id="pilier-formation"><span class="toc-dot"></span><span class="toc-label">D &bull; Formations</span></a></li>
+      <li><a href="#demo-carte" class="toc-link" data-toc-id="demo-carte"><span class="toc-dot"></span><span class="toc-label">Démo carte</span></a></li>
+      <li><a href="#realisations" class="toc-link" data-toc-id="realisations"><span class="toc-dot"></span><span class="toc-label">Réalisations</span></a></li>
+      <li><a href="#parcours" class="toc-link" data-toc-id="parcours"><span class="toc-dot"></span><span class="toc-label">Parcours &amp; stack</span></a></li>
+      <li><a href="#contact" class="toc-link" data-toc-id="contact"><span class="toc-dot"></span><span class="toc-label">Contact B2B</span></a></li>
+    </ul>
+  </aside>
+
   <!-- ==================== 1. HERO & NAVIGATION PAR PROFIL ==================== -->
-  <section class="hero">
+  <section class="hero" id="accueil">
     <div class="container">
       <div class="hero-top">
         <div>
@@ -115,28 +132,28 @@
       <div class="entry-panel">
         <div class="entry-label">
           <span>Vous êtes... (accès direct à votre besoin)</span>
-          <span class="mono" style="font-size:0.72rem; color:var(--accent);">4 portes d'entrée dédiées</span>
+          <span class="mono" style="font-size:0.72rem; color:var(--accent);">4 piliers d'intervention (A à D)</span>
         </div>
         <div class="entry-grid">
           <a href="#pilier-sig" class="entry-btn" data-jump-pillar="pilier-sig" data-subject="Mission SIG / Python / PostGIS">
-            <span class="entry-tag">01 &bull; SIG &amp; Data</span>
+            <span class="entry-tag">PILIER A &bull; Ingénierie géospatiale &amp; data</span>
             <strong>Une entreprise ou collectivité</strong>
             <span class="sub">PostGIS, Python, WebSIG, FME, télédétection</span>
           </a>
           <a href="#pilier-ia" class="entry-btn" data-jump-pillar="pilier-ia" data-subject="Déploiement IA locale (RAG RGPD)">
-            <span class="entry-tag">02 &bull; IA Locale</span>
+            <span class="entry-tag">PILIER B &bull; IA souveraine on-premise</span>
             <strong>Une PME ou un cabinet</strong>
             <span class="sub">Assistant documentaire RAG 100 % hors-ligne RGPD</span>
           </a>
-          <a href="#pilier-formation" class="entry-btn" data-jump-pillar="pilier-formation" data-subject="Demande de formation (FR/EN)">
-            <span class="entry-tag">03 &bull; Formation</span>
-            <strong>Un organisme de formation</strong>
-            <span class="sub">Interventions FR/EN SQL, QGIS, Python, IA (Qualiopi)</span>
-          </a>
           <a href="#pilier-kornati" class="entry-btn kornati" data-jump-pillar="pilier-kornati" data-subject="Télémétrie LoRa Kornati">
-            <span class="entry-tag">04 &bull; Off-Grid</span>
+            <span class="entry-tag">PILIER C &bull; Produit &amp; ingénierie matérielle (Kornati)</span>
             <strong>Un acteur terrain ou agricole</strong>
             <span class="sub">Télémétrie solaire LoRa Kornati sans 4G</span>
+          </a>
+          <a href="#pilier-formation" class="entry-btn" data-jump-pillar="pilier-formation" data-subject="Demande de formation (FR/EN)">
+            <span class="entry-tag">PILIER D &bull; Formation technique &amp; pédagogie (FR / EN)</span>
+            <strong>Un organisme de formation</strong>
+            <span class="sub">Interventions FR/EN SQL, QGIS, Python, IA (Qualiopi)</span>
           </a>
         </div>
       </div>

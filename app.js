@@ -31,6 +31,45 @@
   window.preselectSubject = preselectSubject;
 
   // --------------------------------------------------------------------------
+  // 1B. SOMMAIRE LATÉRAL : SUIVI ACTIF AU DÉFILEMENT (SCROLL-SPY)
+  // --------------------------------------------------------------------------
+  (function initSideToc() {
+    const links = Array.from(document.querySelectorAll('.side-toc [data-toc-id]'));
+    if (!links.length) return;
+    const targets = links
+      .map((link) => ({ id: link.dataset.tocId, link, el: document.getElementById(link.dataset.tocId) }))
+      .filter((item) => item.el);
+
+    let ticking = false;
+    function updateActiveToc() {
+      ticking = false;
+      let activeId = targets[0].id;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (atBottom) {
+        activeId = targets[targets.length - 1].id;
+      } else {
+        for (let i = 0; i < targets.length; i++) {
+          const rect = targets[i].el.getBoundingClientRect();
+          if (rect.top <= 165) {
+            activeId = targets[i].id;
+          }
+        }
+      }
+      targets.forEach((item) => {
+        item.link.classList.toggle('active', item.id === activeId);
+      });
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveToc);
+      }
+    }, { passive: true });
+    updateActiveToc();
+  })();
+
+  // --------------------------------------------------------------------------
   // 2. COMPARATEUR INTERACTIF IA CLOUD VS IA LOCALE (RAG)
   // --------------------------------------------------------------------------
   const RAG_SCENARIOS = {
