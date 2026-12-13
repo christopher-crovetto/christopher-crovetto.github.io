@@ -472,9 +472,9 @@
   // --------------------------------------------------------------------------
   // 6. FORMULAIRE PRÉ-QUALIFIÉ (Prêt pour Supabase + repli mailto immédiat)
   // --------------------------------------------------------------------------
-  // À renseigner une fois la table Supabase public.portfolio_leads créée :
-  const SUPABASE_URL = '';
-  const SUPABASE_ANON_KEY = '';
+  // Connexion Supabase (projet Kornati 1 -> table public.portfolio_leads + alertes Telegram/Mail)
+  const SUPABASE_URL = 'https://ujiqjqrbzmfssbmtljkd.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_gtZBDp5CUD8Hk06Wz3Qr-w__ruJm8-g';
 
   const form = document.getElementById('portfolio-form');
   const statusEl = document.getElementById('form-status');
