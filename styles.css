@@ -975,7 +975,7 @@ table.clean-table tr:last-child td { border-bottom: none; }
 .fire-stage img {
   width: 100%;
   height: auto;
-  max-height: 390px;
+  max-height: 500px;
   object-fit: contain;
   display: block;
   border-radius: 4px;
@@ -1408,7 +1408,9 @@ dialog.lightbox {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1040px) {
-  .hero-top, .offer-grid, .map-demo-body, .case-card.featured, .lab-box, .bio-grid, .contact-grid {
+  .hero-top, .offer-grid, .map-demo-body, .case-card.featured,
+  .case-card.featured.map-single, .case-card.featured.fire-study,
+  .lab-box, .bio-grid, .contact-grid {
     grid-template-columns: 1fr;
   }
   .entry-grid, .trust-strip, .stack-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1433,7 +1435,8 @@ dialog.lightbox {
   }
   .case-card.featured .case-visual { grid-template-columns: 1fr; }
   .fire-play-btn { margin-left: 0; }
-  .fire-stage { min-height: 230px; }
+  .fire-stage { min-height: 220px; flex: 0 0 auto; }
+  .fire-stage img { max-height: 300px; }
   .offer-card { padding: 20px 18px; }
   form.contact-form { padding: 20px 18px; }
   .btn-sm { padding: 7px 10px; font-size: 0.74rem; }
