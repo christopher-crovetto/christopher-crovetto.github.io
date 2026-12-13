@@ -304,7 +304,144 @@
   })();
 
   // --------------------------------------------------------------------------
-  // 5. LIGHTBOX IMAGES & MODAL MENTIONS LÉGALES
+  // 5. GALERIE INTERACTIVE INCENDIES dNBR (VAR & GIRONDE 2026)
+  // --------------------------------------------------------------------------
+  (function initFireGallery() {
+    const stage = document.getElementById('fire-stage');
+    const img = document.getElementById('fire-img');
+    const caption = document.getElementById('fire-caption');
+    const statsBar = document.getElementById('fire-stats-bar');
+    const playBtn = document.getElementById('fire-play-btn');
+    const tabs = document.querySelectorAll('[data-fire-view]');
+    if (!stage || !img || !tabs.length) return;
+
+    const FIRE_VIEWS = {
+      'var-0724': {
+        src: 'assets/img/incendie-var-2026-07-24.jpg',
+        title: 'Carte de sévérité dNBR de l’incendie du Var au 24 juillet 2026 (2 608 ha brûlés, Sentinel-2 L2A)',
+        caption: 'Var, 24 juillet 2026 : 2 608 ha brûlés (clic pour agrandir)',
+        headLeft: 'Var au 24/07/2026 : 2 607,54 ha brûlés',
+        headRight: '59,4 % en sévérité forte',
+        pills: [
+          { color: '#FACC15', text: 'Faible : 550 ha (21,1 %)' },
+          { color: '#FB923C', text: 'Mod.-basse : 509 ha (19,5 %)' },
+          { color: '#EF4444', text: 'Mod.-haute : 724 ha (27,8 %)' },
+          { color: '#D900D9', text: 'Haute : 824 ha (31,6 %)' }
+        ]
+      },
+      'var-0727': {
+        src: 'assets/img/incendie-var-2026-07-27.jpg',
+        title: 'Carte de sévérité dNBR de l’incendie du Var au 27 juillet 2026 (3 819 ha brûlés, Sentinel-2 L2A)',
+        caption: 'Var, 27 juillet 2026 : 3 819 ha brûlés (clic pour agrandir)',
+        headLeft: 'Var au 27/07/2026 : 3 819,29 ha brûlés',
+        headRight: '60,7 % en sévérité forte',
+        pills: [
+          { color: '#FACC15', text: 'Faible : 839 ha (22,0 %)' },
+          { color: '#FB923C', text: 'Mod.-basse : 664 ha (17,4 %)' },
+          { color: '#EF4444', text: 'Mod.-haute : 846 ha (22,2 %)' },
+          { color: '#D900D9', text: 'Haute : 1 471 ha (38,5 %)' }
+        ]
+      },
+      'var-0801': {
+        src: 'assets/img/incendie-var-2026-08-01.jpg',
+        title: 'Carte de sévérité dNBR de l’incendie du Var au 1er août 2026 (5 446 ha brûlés, Sentinel-2 L2A)',
+        caption: 'Var, 1er août 2026 : 5 446 ha brûlés (clic pour agrandir)',
+        headLeft: 'Var au 01/08/2026 : 5 445,66 ha brûlés',
+        headRight: '60 % en sévérité forte',
+        pills: [
+          { color: '#FACC15', text: 'Faible : 1 179 ha (21,6 %)' },
+          { color: '#FB923C', text: 'Mod.-basse : 997 ha (18,3 %)' },
+          { color: '#EF4444', text: 'Mod.-haute : 1 418 ha (26,0 %)' },
+          { color: '#D900D9', text: 'Haute : 1 852 ha (34,0 %)' }
+        ]
+      },
+      'var-stats': {
+        src: 'assets/img/incendie-var-evolution-stats.jpg',
+        title: 'Évolution des surfaces brûlées par classe de sévérité dans le Var (24 juil. au 1er août 2026)',
+        caption: 'Var : évolution des surfaces par classe de sévérité (clic pour agrandir)',
+        headLeft: 'Progression Var (24/07 → 01/08/2026) : +109 %',
+        headRight: '2 608 ha → 3 819 ha → 5 446 ha',
+        pills: [
+          { color: '#D900D9', text: 'Haute sévérité : 34 % du total final' },
+          { color: '#EF4444', text: 'Mod.-haute : 26 % du total final' },
+          { color: '#0F5C78', text: 'Source : Sentinel-2 L2A / Python' }
+        ]
+      },
+      'gironde': {
+        src: 'assets/img/incendie-gironde-2026-07-26.jpg',
+        title: 'Carte de sévérité dNBR de l’incendie de Gironde au 26 juillet 2026 (images Sentinel-2 L2A du 21 et 26 juillet)',
+        caption: 'Gironde, 26 juillet 2026 : ≥ 31 235 ha parcourus (clic pour agrandir)',
+        headLeft: 'Gironde (21 → 26/07/2026) : bilan minimal hors nuages',
+        headRight: '70 517 ha masqués par les nuages',
+        pills: [
+          { color: '#FACC15', text: '≥ 31 235 ha parcourus (dNBR > 100)' },
+          { color: '#D900D9', text: '≥ 9 354 ha détruits (dNBR > 660)' },
+          { color: '#0F5C78', text: 'SentinelHub / NumPy / Rasterio' }
+        ]
+      }
+    };
+
+    const VAR_SEQ = ['var-0724', 'var-0727', 'var-0801'];
+    let playTimer = null;
+    let seqIdx = 0;
+
+    function stopPlay() {
+      if (playTimer) {
+        clearInterval(playTimer);
+        playTimer = null;
+      }
+      if (playBtn) {
+        playBtn.classList.remove('playing');
+        playBtn.textContent = '▶ Animer le Var';
+      }
+    }
+
+    function setFireView(key) {
+      const v = FIRE_VIEWS[key];
+      if (!v) return;
+      tabs.forEach((b) => b.classList.toggle('active', b.dataset.fireView === key));
+      img.src = v.src;
+      img.alt = v.title;
+      stage.dataset.zoomSrc = v.src;
+      stage.dataset.zoomTitle = v.title;
+      if (caption) caption.textContent = v.caption;
+      if (statsBar) {
+        const pillsHtml = v.pills.map((p) =>
+          `<span class="fire-stat-pill"><span class="dnbr-swatch" style="background:${p.color};"></span>${p.text}</span>`
+        ).join('');
+        statsBar.innerHTML =
+          `<div class="fire-stats-head"><span>${v.headLeft}</span><span class="mono" style="color:var(--copper);">${v.headRight}</span></div>` +
+          `<div class="fire-stats-pills">${pillsHtml}</div>`;
+      }
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        stopPlay();
+        setFireView(btn.dataset.fireView);
+      });
+    });
+
+    if (playBtn) {
+      playBtn.addEventListener('click', () => {
+        if (playTimer) {
+          stopPlay();
+          return;
+        }
+        seqIdx = 0;
+        setFireView(VAR_SEQ[seqIdx]);
+        playBtn.classList.add('playing');
+        playBtn.textContent = '⏸ Pause';
+        playTimer = setInterval(() => {
+          seqIdx = (seqIdx + 1) % VAR_SEQ.length;
+          setFireView(VAR_SEQ[seqIdx]);
+        }, 1500);
+      });
+    }
+  })();
+
+  // --------------------------------------------------------------------------
+  // 6. LIGHTBOX IMAGES & MODAL MENTIONS LÉGALES
   // --------------------------------------------------------------------------
   const lb = document.getElementById('lightbox-dialog');
   const lbImg = document.getElementById('lightbox-img');
