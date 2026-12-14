@@ -97,6 +97,23 @@
     fv_gir_p2: "≥ 9 354 ha détruits (dNBR > 660)",
     fv_gir_p3: "SentinelHub / NumPy / Rasterio",
 
+    fv_g0802_t: "Carte de sévérité dNBR de l’incendie de Gironde au 2 août 2026 (image libre de nuages, seuil min ≥ 200, 43 022 ha)",
+    fv_g0802_cap: "Gironde, 2 août 2026 (sans nuages, seuil ≥ 200) : 43 022 ha (clic pour agrandir)",
+    fv_g0802_hl: "Gironde au 02/08/2026 : 43 022 ha brûlés (~4× Paris)",
+    fv_g0802_hr: "Seuil ≥ 200 (filtre canicule) • 44,1 % haute sévérité",
+    fv_g0802_p1: "Faible (200-269) : 5 586 ha (13,0 %)",
+    fv_g0802_p2: "Mod.-basse : 7 256 ha (16,9 %)",
+    fv_g0802_p3: "Mod.-haute : 11 190 ha (26,0 %)",
+    fv_g0802_p4: "Haute (≥ 660) : 18 990 ha (44,1 %)",
+
+    fv_gstats_t: "Graphique de destruction des surfaces brûlées en Gironde au 2 août 2026 (seuil min ≥ 200)",
+    fv_gstats_cap: "Gironde 02/08/2026 : répartition par sévérité (clic pour agrandir)",
+    fv_gstats_hl: "Bilan Gironde (21/07 → 02/08/2026) : 430 km²",
+    fv_gstats_hr: "37 436 ha dans les 3 classes supérieures",
+    fv_gstats_p1: "Haute sévérité : 18 990 ha (44,1 %)",
+    fv_gstats_p2: "Mod.-haute + haute : 70,1 % du total",
+    fv_gstats_p3: "Pare-feu bulldozer visibles sur la carte",
+
     f_sending: "Envoi en cours...",
     f_ok_hp: "Merci, votre message a bien été pris en compte.",
     f_err_req: "Merci de remplir tous les champs obligatoires (*).",
@@ -149,7 +166,7 @@
   }
 
   function applyLanguage(lang, saveManual) {
-    const next = ALL_LANGS[lang] ? lang : 'fr';
+    const next = ALL_LANGS[lang] ? lang : 'en';
     currentLang = next;
     document.documentElement.lang = next;
 
@@ -199,7 +216,7 @@
       try { localStorage.setItem('portfolio_lang', next); } catch (_) {}
       try {
         const url = new URL(window.location.href);
-        if (next === 'fr') url.searchParams.delete('lang');
+        if (next === 'en') url.searchParams.delete('lang');
         else url.searchParams.set('lang', next);
         window.history.replaceState({}, '', url.toString());
       } catch (_) {}
@@ -233,8 +250,8 @@
       if (ALL_LANGS[base]) return base;
     }
 
-    // 4. Langue par défaut : français
-    return 'fr';
+    // 4. Langue par défaut : anglais
+    return 'en';
   }
 
   // Menu déroulant de changement de langue
@@ -655,6 +672,25 @@
           { color: '#FACC15', k: 'fv_gir_p1' },
           { color: '#D900D9', k: 'fv_gir_p2' },
           { color: '#0F5C78', k: 'fv_gir_p3' }
+        ]
+      },
+      'gironde-0802': {
+        src: 'assets/img/incendie-gironde-2026-08-02.jpg',
+        pfx: 'fv_g0802',
+        pills: [
+          { color: '#FACC15', k: 'fv_g0802_p1' },
+          { color: '#FB923C', k: 'fv_g0802_p2' },
+          { color: '#EF4444', k: 'fv_g0802_p3' },
+          { color: '#D900D9', k: 'fv_g0802_p4' }
+        ]
+      },
+      'gironde-stats': {
+        src: 'assets/img/incendie-gironde-stats-0802.jpg',
+        pfx: 'fv_gstats',
+        pills: [
+          { color: '#D900D9', k: 'fv_gstats_p1' },
+          { color: '#EF4444', k: 'fv_gstats_p2' },
+          { color: '#0F5C78', k: 'fv_gstats_p3' }
         ]
       }
     };

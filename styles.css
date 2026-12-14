@@ -238,9 +238,10 @@ nav {
   opacity: 0.75;
 }
 
-/* ==================== BANDEAU SOMMAIRE DÉPLIABLE (HAUT DE PAGE) ==================== */
+/* ==================== BANDEAU SOMMAIRE DÉPLIABLE (MOBILE / TABLETTE UNIQUEMENT) ==================== */
 .top-toc-bar {
-  background: rgba(255, 255, 255, 0.86);
+  display: none;
+  background: rgba(255, 255, 255, 0.90);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
   position: relative;
@@ -740,6 +741,7 @@ article[id] { scroll-margin-top: 86px; }
 @media (max-width: 1179px) {
   .side-toc { display: none; }
   .top-toc-bar {
+    display: block;
     position: sticky;
     top: 70px;
   }

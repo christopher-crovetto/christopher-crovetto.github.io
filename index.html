@@ -761,6 +761,8 @@
               <button type="button" class="fire-tab active" data-fire-view="var-0801" data-i18n="ft_3">Var : 1er août</button>
               <button type="button" class="fire-tab" data-fire-view="var-stats" data-i18n="ft_4">Stats Var</button>
               <button type="button" class="fire-tab" data-fire-view="gironde" data-i18n="ft_5">Gironde : 26 juil.</button>
+              <button type="button" class="fire-tab" data-fire-view="gironde-0802" data-i18n="ft_6">Gironde : 2 août</button>
+              <button type="button" class="fire-tab" data-fire-view="gironde-stats" data-i18n="ft_7">Stats Gironde</button>
               <button type="button" class="fire-play-btn" id="fire-play-btn" title="Animer la progression de l'incendie du Var">▶ Animer le Var</button>
             </div>
 
@@ -788,13 +790,14 @@
             <h3 data-i18n="c7_h3">Cartographie de sévérité d'incendies (dNBR) : suivis Var et Gironde 2026</h3>
             <div class="psr-list">
               <div data-i18n-html="c7_p"><strong>Problème :</strong> aller au-delà des chiffres bruts de « surface parcourue » annoncés lors des grands feux (qui mélangent litière roussie et forêt calcinée) afin de qualifier la sévérité réelle par zone, donnée clé pour la régénération forestière.</div>
-              <div data-i18n-html="c7_s"><strong>Stack &amp; méthode :</strong> comparaison d'images satellites <strong>Sentinel-2 (L2A)</strong> pré et post-incendie en Python (<strong>SentinelHub, NumPy, Rasterio, Matplotlib</strong>), calcul de l'indice spectral <code>dNBR</code> (bandes PIR / SWIR), classification normalisée et prise en compte des zones masquées par les nuages.</div>
-              <div data-i18n-html="c7_r"><strong>Résultats clés :</strong> suivi multi-dates de la reprise du feu dans le <strong>Var</strong> (2 608 ha le 24/07 → 3 819 ha le 27/07 → <strong>5 446 ha</strong> le 01/08, dont 60 % en sévérité modérée-haute ou haute) et analyse de la <strong>Gironde</strong> (21 → 26/07 : au moins <strong>31 235 ha</strong> parcourus dont <strong>9 354 ha</strong> détruits, hors 70 517 ha sous les nuages).</div>
+              <div data-i18n-html="c7_s"><strong>Stack &amp; méthode :</strong> comparaison d'images satellites <strong>Sentinel-2 (L2A)</strong> pré et post-incendie en Python (<strong>SentinelHub, NumPy, Rasterio, Matplotlib</strong>), calcul de l'indice <code>dNBR</code> (NIR / SWIR), classification USGS et ajustement du seuil bas de <code>100</code> à <code>200</code> sur l'image du 2 août pour filtrer le biais spectral de stress hydrique lié à la canicule.</div>
+              <div data-i18n-html="c7_r"><strong>Résultats clés :</strong> suivi multi-dates dans le <strong>Var</strong> (2 608 → 3 819 → <strong>5 446 ha</strong> au 01/08, 60 % en sévérité forte) et bilan complet sans nuages en <strong>Gironde</strong> au 02/08 : <strong>43 022 ha</strong> brûlés (430 km², 4× Paris intra-muros), dont <strong>44,1 %</strong> en haute sévérité (18 990 ha) et 37 436 ha sur les 3 classes supérieures, avec pare-feu au bulldozer visibles.</div>
             </div>
 
             <div class="dnbr-scale">
               <span class="dnbr-scale-title" data-i18n="dnbr_t">Lecture de l'indice dNBR (× 1000)</span>
-              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FACC15;"></span><span data-i18n-html="dnbr_1"><strong>100 à 270 (Faible) :</strong> feu rapide au sol (litière, herbes sèches), canopée verte intacte.</span></div>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#9EB863;"></span><span data-i18n-html="dnbr_0"><strong>&lt; 200 (Filtré / non brûlé) :</strong> bruit phénologique de sécheresse caniculaire (baisse NIR / hausse SWIR) exclu sur la carte Gironde du 02/08 pour éviter les faux positifs.</span></div>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FACC15;"></span><span data-i18n-html="dnbr_1"><strong>100/200 à 270 (Faible) :</strong> feu rapide au sol (litière, herbes sèches), canopée verte intacte.</span></div>
               <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FB923C;"></span><span data-i18n-html="dnbr_2"><strong>270 à 440 (Modérée) :</strong> sous-bois et maquis détruits, survie partielle des arbres (chênes-lièges protégés par leur écorce).</span></div>
               <div class="dnbr-row"><span class="dnbr-swatch" style="background:#EF4444;"></span><span data-i18n-html="dnbr_3"><strong>440 à 660 (Modérée-forte) :</strong> atteinte majeure des houppiers résineux, mortalité élevée à moyen terme.</span></div>
               <div class="dnbr-row"><span class="dnbr-swatch" style="background:#D900D9;"></span><span data-i18n-html="dnbr_4"><strong>&gt; 660 (Haute / destruction totale) :</strong> végétation anéantie du sol à la canopée, sol minéral à nu et cendres sèches (pics 1000 à 1300).</span></div>
