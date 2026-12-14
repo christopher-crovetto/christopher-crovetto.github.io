@@ -410,43 +410,47 @@ nav {
 .eyebrow {
   display: inline-flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 6px 13px;
   border-radius: 999px;
   background: var(--surface);
   border: 1px solid var(--border);
-  font-size: 0.8rem;
+  font-size: 0.79rem;
   font-weight: 600;
   color: var(--accent);
   margin-bottom: 16px;
 }
+.eyebrow strong { color: var(--ink); font-weight: 700; }
 .eyebrow-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 0 3px var(--green-soft);
+  flex-shrink: 0;
 }
 
 h1 {
-  font-size: clamp(2rem, 3.8vw, 3.05rem);
-  line-height: 1.12;
+  font-size: clamp(1.75rem, 3.1vw, 2.52rem);
+  line-height: 1.14;
   letter-spacing: -0.025em;
   font-weight: 800;
   color: var(--ink);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
+h1 span { color: var(--accent); }
 .hero-role {
-  font-size: clamp(1rem, 1.55vw, 1.18rem);
+  font-size: clamp(0.94rem, 1.3vw, 1.04rem);
   font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 16px;
+  color: var(--ink-2);
+  margin-bottom: 12px;
   line-height: 1.45;
 }
 .hero-lead {
-  font-size: 1.02rem;
-  color: var(--ink-2);
-  max-width: 720px;
+  font-size: 0.98rem;
+  color: var(--muted);
+  max-width: 680px;
   margin-bottom: 24px;
 }
 .hero-ctas {
