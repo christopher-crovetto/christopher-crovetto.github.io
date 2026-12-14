@@ -388,9 +388,9 @@
 
           <div class="offer-grid">
             <ul class="offer-list">
-              <li data-i18n-html="pc_li1"><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes (Heltec T114 / V3, RAK4631, panneaux solaires ETFE, régulation de charge, batteries 18650, boîtiers IP66 avec évent Gore-Tex M12, antennes 868 / 869,5 MHz vérifiées au NanoVNA).</li>
-              <li data-i18n-html="pc_li2"><strong>Firmware &amp; résilience radio :</strong> développement C++ sous <strong>RadioLib</strong> avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
-              <li data-i18n-html="pc_li3"><strong>Pipeline de données souverain :</strong> passerelle locale (<strong>SQLite</strong>, 0 €/mois) ou cloud (<strong>PostgreSQL / Supabase</strong>) + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
+              <li data-i18n-html="pc_li1"><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes, alimentation solaire haute durabilité avec gestion intelligente de batterie, boîtiers étanches IP66 respirants et contrôle radio individuel en bande 868 MHz.</li>
+              <li data-i18n-html="pc_li2"><strong>Firmware &amp; résilience radio :</strong> firmware embarqué sur mesure (C++) avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
+              <li data-i18n-html="pc_li3"><strong>Pipeline de données souverain :</strong> collecte 100 % locale au bureau (0 €/mois) ou accès distant sécurisé en option + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
               <li data-i18n-html="pc_li4"><strong>Maturité industrielle :</strong> élaboration du <strong>Dossier Technique de Construction (DTC)</strong>, démarche d'<strong>auto-certification CE</strong> et documentation utilisateur complète.</li>
               <li data-i18n-html="pc_li5"><strong>Cas d'usage terrain :</strong> surveillance de cuves et abreuvoirs agricoles, suivi de niveaux d'eau / alertes crues, détection d'intrusion sur sites isolés.</li>
             </ul>
@@ -398,9 +398,9 @@
             <div class="deliverables-box">
               <h4 data-i18n="pc_deliv_h4">Chaîne complète maîtrisée</h4>
               <ul>
-                <li data-i18n="pc_d1">Électronique, dimensionnement solaire &amp; RF (NanoVNA)</li>
-                <li data-i18n="pc_d2">Firmware C++ basse consommation chiffré AES-256</li>
-                <li data-i18n="pc_d3">Base SQLite / PostgreSQL &amp; alertes email / Telegram</li>
+                <li data-i18n="pc_d1">Électronique, autonomie solaire &amp; calibration radio</li>
+                <li data-i18n="pc_d2">Firmware embarqué basse consommation chiffré AES-256</li>
+                <li data-i18n="pc_d3">Stockage local ou distant &amp; alertes email / Telegram</li>
                 <li data-i18n="pc_d4">DTC, conformité CE et déploiement terrain clé en main</li>
               </ul>
               <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:700; color:var(--copper);" data-i18n="pc_link">Découvrir l'offre dédiée Kornati →</a>
@@ -558,11 +558,11 @@
             <h3 data-i18n="c1_h3">Kornati : télémétrie solaire LoRa du capteur terrain au dashboard web</h3>
             <div class="psr-list">
               <div data-i18n-html="c1_p"><strong>Problème :</strong> surveiller des cuves, abreuvoirs et accès en zone blanche ou fond de vallon sans payer de cartes SIM ni dépendre des réseaux 2G/3G/4G.</div>
-              <div data-i18n-html="c1_s"><strong>Stack &amp; architecture :</strong> nœuds solaires IP66 prêts à poser (Heltec T114 / V3, ETFE, 18650, évent Gore-Tex M12), firmware C++ RadioLib chiffré AES-256 + LBT, passerelle Wi-Fi, base SQLite locale ou PostgreSQL / Supabase, alertes automatiques et conformité CE / DTC.</div>
+              <div data-i18n-html="c1_s"><strong>Approche &amp; fonctionnalités :</strong> boîtiers solaires étanches IP66 prêts à poser, firmware embarqué basse consommation chiffré AES-256 avec routage multi-sauts, passerelle locale (0 €/mois) ou accès distant sécurisé, alertes automatiques et conformité CE / DTC.</div>
               <div data-i18n-html="c1_r"><strong>Résultat :</strong> chaîne opérationnelle de bout en bout, 0 €/mois en mode local souverain, relais multi-sauts validés sur le terrain et interface web active.</div>
             </div>
             <div class="tags-row">
-              <span class="tag">C++ / RadioLib</span><span class="tag">LoRa 868 MHz</span><span class="tag">AES-256</span><span class="tag">SQLite / Supabase</span><span class="tag">CE / DTC</span>
+              <span class="tag" data-i18n="tag_fw">Firmware embarqué</span><span class="tag">LoRa 868 MHz</span><span class="tag">AES-256</span><span class="tag" data-i18n="tag_loc_cloud">Local ou distant</span><span class="tag">CE / DTC</span>
             </div>
             <div class="case-links">
               <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" data-i18n="c1_l1">Voir la landing page Kornati ↗</a>
@@ -867,8 +867,8 @@
         <div class="stack-card">
           <h3 data-i18n="st_4">IoT, hardware &amp; radio</h3>
           <div class="stack-pills">
-            <span class="tag">C++ / Arduino</span><span class="tag">RadioLib</span><span class="tag">LoRa 868 MHz</span>
-            <span class="tag">Heltec T114 / V3</span><span class="tag">RAK4631</span><span class="tag">Reticulum</span>
+            <span class="tag" data-i18n="tag_emb_cpp">C++ embarqué</span><span class="tag">LoRa 868 MHz</span><span class="tag" data-i18n="tag_mesh">Réseaux maillés</span>
+            <span class="tag" data-i18n="tag_rf">Radiofréquences &amp; antennes</span><span class="tag">Reticulum</span>
             <span class="tag">RTL-SDR</span><span class="tag">NanoVNA</span><span class="tag" data-i18n="tag_solar">Solaire autonome</span>
           </div>
         </div>
