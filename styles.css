@@ -145,8 +145,212 @@ nav {
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-shrink: 0;
+}
+.cta-short { display: none; }
+
+/* Sélecteur de langue (FR / EN / ES / PT / RU) */
+.lang-switcher {
+  position: relative;
+  flex-shrink: 0;
+}
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.lang-btn svg {
+  width: 14px;
+  height: 14px;
+  stroke: var(--accent);
+  flex-shrink: 0;
+}
+.lang-btn:hover,
+.lang-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFFFFF;
+}
+.lang-caret {
+  font-size: 0.68rem;
+  opacity: 0.75;
+}
+.lang-menu {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 158px;
+  padding: 5px;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  z-index: 120;
+}
+.lang-menu.open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.lang-option:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+.lang-option.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.lang-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+/* ==================== BANDEAU SOMMAIRE DÉPLIABLE (HAUT DE PAGE) ==================== */
+.top-toc-bar {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 48;
+}
+.top-toc-inner {
+  display: flex;
+  flex-direction: column;
+}
+.top-toc-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.top-toc-toggle:hover { color: var(--accent); }
+.top-toc-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.top-toc-left svg {
+  width: 15px;
+  height: 15px;
+  stroke: var(--accent);
+  flex-shrink: 0;
+}
+.top-toc-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.top-toc-current {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.71rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.top-toc-caret {
+  font-size: 0.75rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+.top-toc-toggle[aria-expanded="true"] .top-toc-caret {
+  transform: rotate(180deg);
+}
+.top-toc-drawer {
+  display: none;
+  padding: 6px 0 14px;
+  border-top: 1px dashed var(--border);
+}
+.top-toc-drawer.open {
+  display: block;
+}
+.top-toc-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 6px;
+}
+.top-toc-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 0.77rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.top-toc-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFFFFF;
+  text-decoration: none;
+}
+.top-toc-pill.kornati-pill:hover,
+.top-toc-pill.kornati-pill.active {
+  border-color: var(--copper);
+  color: var(--copper);
+  background: var(--copper-soft);
+}
+.top-toc-pill.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
 }
 
 /* ==================== BUTTONS ==================== */
@@ -535,6 +739,12 @@ article[id] { scroll-margin-top: 86px; }
 
 @media (max-width: 1179px) {
   .side-toc { display: none; }
+  .top-toc-bar {
+    position: sticky;
+    top: 70px;
+  }
+  section { scroll-margin-top: 112px; }
+  article[id] { scroll-margin-top: 120px; }
 }
 .section-alt {
   background: rgba(255, 255, 255, 0.78);
@@ -1575,12 +1785,16 @@ dialog.lightbox {
 }
 
 @media (max-width: 640px) {
-  .container { padding: 0 14px; }
-  .nav-inner { min-height: 60px; gap: 8px; }
-  .brand { gap: 8px; min-width: 0; }
-  .brand-mark { width: 30px; height: 30px; font-size: 0.82rem; flex-shrink: 0; }
-  .brand-text strong { font-size: 0.84rem; white-space: nowrap; }
+  .container { padding: 0 12px; }
+  .nav-inner { min-height: 60px; gap: 6px; }
+  .top-toc-bar { top: 60px; }
+  .brand { gap: 7px; min-width: 0; }
+  .brand-mark { width: 28px; height: 28px; font-size: 0.78rem; flex-shrink: 0; }
+  .brand-text strong { font-size: 0.8rem; white-space: nowrap; }
   .brand-text span { display: none; }
+  .lang-btn { padding: 5px 7px; font-size: 0.72rem; gap: 4px; }
+  .cta-full { display: none; }
+  .cta-short { display: inline; }
   section { padding: 48px 0; }
   .hero { padding: 34px 0 32px; }
   .entry-grid, .trust-strip, .modules-grid, .cases-grid, .stack-grid, .lab-items, .form-row, .lang-grid {
@@ -1592,5 +1806,5 @@ dialog.lightbox {
   .fire-stage img { max-height: 300px; }
   .offer-card { padding: 20px 18px; }
   form.contact-form { padding: 20px 18px; }
-  .btn-sm { padding: 7px 10px; font-size: 0.74rem; }
+  .btn-sm { padding: 6px 9px; font-size: 0.73rem; }
 }

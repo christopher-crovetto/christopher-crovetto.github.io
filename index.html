@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Du capteur terrain et de la base spatiale jusqu'à l'IA souveraine et la formation des équipes (FR/EN)." />
   <meta name="twitter:image" content="https://christopher-crovetto.github.io/assets/img/og-preview.jpg" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (Latin + Cyrillic) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -40,40 +40,95 @@
   <!-- ==================== HEADER ==================== -->
   <header>
     <div class="container nav-inner">
-      <a href="#" class="brand" aria-label="Accueil Christopher Crovetto">
+      <a href="#accueil" class="brand" aria-label="Accueil Christopher Crovetto">
         <span class="brand-mark" aria-hidden="true">CC</span>
         <span class="brand-text">
           <strong>Christopher Crovetto</strong>
-          <span>SIG &bull; Data Python &bull; IA Locale &bull; IoT LoRa</span>
+          <span data-i18n="brand_sub">SIG • Data Python • IA Locale • IoT LoRa</span>
         </span>
       </a>
 
       <nav>
-        <a href="#offres" class="nav-link">Offres</a>
-        <a href="#demo-carte" class="nav-link">Démo carte</a>
-        <a href="#realisations" class="nav-link">Réalisations</a>
-        <a href="#parcours" class="nav-link">Parcours &amp; stack</a>
+        <a href="#offres" class="nav-link" data-i18n="nav_offers">Offres</a>
+        <a href="#demo-carte" class="nav-link" data-i18n="nav_map">Démo carte</a>
+        <a href="#realisations" class="nav-link" data-i18n="nav_cases">Réalisations</a>
+        <a href="#parcours" class="nav-link" data-i18n="nav_bio">Parcours &amp; stack</a>
         <div class="nav-actions">
-          <a href="#contact" class="btn btn-primary btn-sm">Parler de votre besoin</a>
+          <div class="lang-switcher">
+            <button type="button" class="lang-btn" id="lang-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Choisir la langue" data-i18n-aria="lang_aria">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span id="lang-current">FR</span>
+              <span class="lang-caret" aria-hidden="true">▾</span>
+            </button>
+            <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Langues disponibles">
+              <button type="button" class="lang-option active" data-lang="fr" role="option" aria-selected="true"><span>Français</span><span class="lang-code">FR</span></button>
+              <button type="button" class="lang-option" data-lang="en" role="option" aria-selected="false"><span>English</span><span class="lang-code">EN</span></button>
+              <button type="button" class="lang-option" data-lang="es" role="option" aria-selected="false"><span>Español</span><span class="lang-code">ES</span></button>
+              <button type="button" class="lang-option" data-lang="pt" role="option" aria-selected="false"><span>Português</span><span class="lang-code">PT</span></button>
+              <button type="button" class="lang-option" data-lang="ru" role="option" aria-selected="false"><span>Русский</span><span class="lang-code">RU</span></button>
+            </div>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm">
+            <span class="cta-full" data-i18n="nav_cta">Parler de votre besoin</span>
+            <span class="cta-short" data-i18n="nav_cta_short">Contact</span>
+          </a>
         </div>
       </nav>
     </div>
   </header>
 
+  <!-- ==================== BANDEAU SOMMAIRE DÉPLIABLE (HAUT DE PAGE) ==================== -->
+  <div class="top-toc-bar" id="top-toc-bar">
+    <div class="container top-toc-inner">
+      <button type="button" class="top-toc-toggle" id="top-toc-toggle" aria-expanded="false" aria-controls="top-toc-drawer">
+        <span class="top-toc-left">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="14" y2="12"></line>
+            <line x1="4" y1="18" x2="18" y2="18"></line>
+          </svg>
+          <span data-i18n="top_toc_btn">Sommaire de la page</span>
+        </span>
+        <span class="top-toc-right">
+          <span class="top-toc-current" id="top-toc-current" data-i18n="toc_home">Accueil</span>
+          <span class="top-toc-caret" aria-hidden="true">▾</span>
+        </span>
+      </button>
+      <div class="top-toc-drawer" id="top-toc-drawer">
+        <div class="top-toc-grid">
+          <a href="#accueil" class="top-toc-pill active" data-toc-id="accueil" data-i18n="toc_home">Accueil</a>
+          <a href="#offres" class="top-toc-pill" data-toc-id="offres" data-i18n="toc_offers">Offres (A à D)</a>
+          <a href="#pilier-sig" class="top-toc-pill" data-toc-id="pilier-sig" data-i18n="toc_a">A • SIG &amp; Data</a>
+          <a href="#pilier-ia" class="top-toc-pill" data-toc-id="pilier-ia" data-i18n="toc_b">B • IA locale</a>
+          <a href="#pilier-kornati" class="top-toc-pill kornati-pill" data-toc-id="pilier-kornati" data-i18n="toc_c">C • Kornati LoRa</a>
+          <a href="#pilier-formation" class="top-toc-pill" data-toc-id="pilier-formation" data-i18n="toc_d">D • Formations</a>
+          <a href="#demo-carte" class="top-toc-pill" data-toc-id="demo-carte" data-i18n="toc_map">Démo carte</a>
+          <a href="#realisations" class="top-toc-pill" data-toc-id="realisations" data-i18n="toc_cases">Réalisations</a>
+          <a href="#parcours" class="top-toc-pill" data-toc-id="parcours" data-i18n="toc_bio">Parcours &amp; stack</a>
+          <a href="#contact" class="top-toc-pill" data-toc-id="contact" data-i18n="toc_contact">Contact B2B</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Sommaire latéral adaptatif (déplié sur grand écran, rail discret au survol sur écran moyen) -->
-  <aside class="side-toc" aria-label="Sommaire de la page">
-    <div class="toc-title">Sommaire</div>
+  <aside class="side-toc" aria-label="Sommaire de la page" data-i18n-aria="top_toc_btn">
+    <div class="toc-title" data-i18n="toc_title">Sommaire</div>
     <ul class="toc-list">
-      <li><a href="#accueil" class="toc-link active" data-toc-id="accueil"><span class="toc-dot"></span><span class="toc-label">Accueil</span></a></li>
-      <li><a href="#offres" class="toc-link" data-toc-id="offres"><span class="toc-dot"></span><span class="toc-label">Offres (A à D)</span></a></li>
-      <li class="toc-sub"><a href="#pilier-sig" class="toc-link" data-toc-id="pilier-sig"><span class="toc-dot"></span><span class="toc-label">A &bull; SIG &amp; Data</span></a></li>
-      <li class="toc-sub"><a href="#pilier-ia" class="toc-link" data-toc-id="pilier-ia"><span class="toc-dot"></span><span class="toc-label">B &bull; IA locale</span></a></li>
-      <li class="toc-sub toc-kornati"><a href="#pilier-kornati" class="toc-link" data-toc-id="pilier-kornati"><span class="toc-dot"></span><span class="toc-label">C &bull; Kornati LoRa</span></a></li>
-      <li class="toc-sub"><a href="#pilier-formation" class="toc-link" data-toc-id="pilier-formation"><span class="toc-dot"></span><span class="toc-label">D &bull; Formations</span></a></li>
-      <li><a href="#demo-carte" class="toc-link" data-toc-id="demo-carte"><span class="toc-dot"></span><span class="toc-label">Démo carte</span></a></li>
-      <li><a href="#realisations" class="toc-link" data-toc-id="realisations"><span class="toc-dot"></span><span class="toc-label">Réalisations</span></a></li>
-      <li><a href="#parcours" class="toc-link" data-toc-id="parcours"><span class="toc-dot"></span><span class="toc-label">Parcours &amp; stack</span></a></li>
-      <li><a href="#contact" class="toc-link" data-toc-id="contact"><span class="toc-dot"></span><span class="toc-label">Contact B2B</span></a></li>
+      <li><a href="#accueil" class="toc-link active" data-toc-id="accueil"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_home">Accueil</span></a></li>
+      <li><a href="#offres" class="toc-link" data-toc-id="offres"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_offers">Offres (A à D)</span></a></li>
+      <li class="toc-sub"><a href="#pilier-sig" class="toc-link" data-toc-id="pilier-sig"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_a">A • SIG &amp; Data</span></a></li>
+      <li class="toc-sub"><a href="#pilier-ia" class="toc-link" data-toc-id="pilier-ia"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_b">B • IA locale</span></a></li>
+      <li class="toc-sub toc-kornati"><a href="#pilier-kornati" class="toc-link" data-toc-id="pilier-kornati"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_c">C • Kornati LoRa</span></a></li>
+      <li class="toc-sub"><a href="#pilier-formation" class="toc-link" data-toc-id="pilier-formation"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_d">D • Formations</span></a></li>
+      <li><a href="#demo-carte" class="toc-link" data-toc-id="demo-carte"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_map">Démo carte</span></a></li>
+      <li><a href="#realisations" class="toc-link" data-toc-id="realisations"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_cases">Réalisations</span></a></li>
+      <li><a href="#parcours" class="toc-link" data-toc-id="parcours"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_bio">Parcours &amp; stack</span></a></li>
+      <li><a href="#contact" class="toc-link" data-toc-id="contact"><span class="toc-dot"></span><span class="toc-label" data-i18n="toc_contact">Contact B2B</span></a></li>
     </ul>
   </aside>
 
@@ -84,52 +139,52 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Disponible dès janvier 2027 &bull; Rennes / Grand Ouest &amp; distanciel FR/EN
+            <span data-i18n="hero_eyebrow">Disponible dès janvier 2027 • Rennes / Grand Ouest &amp; distanciel FR/EN</span>
           </div>
           <h1>Christopher Crovetto</h1>
-          <p class="hero-role">
+          <p class="hero-role" data-i18n="hero_role">
             Ingénieur SIG &amp; Data Python | Architecte IA locale (RAG) &amp; télémétrie off-grid | Formateur technique (FR/EN)
           </p>
-          <p class="hero-lead">
+          <p class="hero-lead" data-i18n-html="hero_lead">
             Conception de pipelines géospatiaux et d'automatisations data, déploiement d'assistants IA 100 % locaux conformes RGPD, solutions de télémétrie solaire autonome longue portée (<strong>Kornati</strong>) et animation de formations opérationnelles.
           </p>
 
           <div class="hero-ctas">
-            <a href="#contact" class="btn btn-primary">Parler de votre besoin</a>
-            <a href="#realisations" class="btn btn-outline">Voir mes réalisations</a>
+            <a href="#contact" class="btn btn-primary" data-i18n="hero_cta1">Parler de votre besoin</a>
+            <a href="#realisations" class="btn btn-outline" data-i18n="hero_cta2">Voir mes réalisations</a>
           </div>
         </div>
 
         <aside class="hero-aside" aria-label="Fil rouge d'ingénierie">
-          <span class="hero-aside-kicker">Fil rouge d'ingénierie</span>
-          <h2>La chaîne complète de la donnée : du capteur terrain jusqu'à la décision et la formation</h2>
+          <span class="hero-aside-kicker" data-i18n="pipe_kicker">Fil rouge d'ingénierie</span>
+          <h2 data-i18n="pipe_h2">La chaîne complète de la donnée : du capteur terrain jusqu'à la décision et la formation</h2>
           <div class="pipeline-steps">
             <div class="pipe-step">
               <span class="pipe-num">01</span>
               <div>
-                <strong>Collecte &amp; terrain</strong>
-                <span>Capteurs solaires LoRa 868 MHz, imagerie Sentinel-2, données SIG</span>
+                <strong data-i18n="pipe_1_t">Collecte &amp; terrain</strong>
+                <span data-i18n="pipe_1_d">Capteurs solaires LoRa 868 MHz, imagerie Sentinel-2, données SIG</span>
               </div>
             </div>
             <div class="pipe-step">
               <span class="pipe-num">02</span>
               <div>
-                <strong>Structuration &amp; automatisation</strong>
-                <span>PostgreSQL / PostGIS, SQLite, Python, FME, tuiles .pmtiles</span>
+                <strong data-i18n="pipe_2_t">Structuration &amp; automatisation</strong>
+                <span data-i18n="pipe_2_d">PostgreSQL / PostGIS, SQLite, Python, FME, tuiles .pmtiles</span>
               </div>
             </div>
             <div class="pipe-step">
               <span class="pipe-num">03</span>
               <div>
-                <strong>Valorisation &amp; IA souveraine</strong>
-                <span>Dashboards cartographiques, assistants RAG hors-ligne RGPD</span>
+                <strong data-i18n="pipe_3_t">Valorisation &amp; IA souveraine</strong>
+                <span data-i18n="pipe_3_d">Dashboards cartographiques, assistants RAG hors-ligne RGPD</span>
               </div>
             </div>
             <div class="pipe-step">
               <span class="pipe-num">04</span>
               <div>
-                <strong>Transfert de compétences</strong>
-                <span>Formations techniques FR/EN, documentation &amp; autonomie équipes</span>
+                <strong data-i18n="pipe_4_t">Transfert de compétences</strong>
+                <span data-i18n="pipe_4_d">Formations techniques FR/EN, documentation &amp; autonomie équipes</span>
               </div>
             </div>
           </div>
@@ -139,48 +194,48 @@
       <!-- Sélecteur d'entrée rapide : Vous êtes... -->
       <div class="entry-panel">
         <div class="entry-label">
-          <span>Vous êtes... (accès direct à votre besoin)</span>
-          <span class="mono" style="font-size:0.72rem; color:var(--accent);">4 piliers d'intervention (A à D)</span>
+          <span data-i18n="entry_lbl">Vous êtes... (accès direct à votre besoin)</span>
+          <span class="mono" style="font-size:0.72rem; color:var(--accent);" data-i18n="entry_count">4 piliers d'intervention (A à D)</span>
         </div>
         <div class="entry-grid">
           <a href="#pilier-sig" class="entry-btn" data-jump-pillar="pilier-sig" data-subject="Mission SIG / Python / PostGIS">
-            <span class="entry-tag">PILIER A &bull; Ingénierie géospatiale &amp; data</span>
-            <strong>Une entreprise ou collectivité</strong>
-            <span class="sub">PostGIS, Python, WebSIG, FME, télédétection</span>
+            <span class="entry-tag" data-i18n="pa_code">PILIER A • Ingénierie géospatiale &amp; data</span>
+            <strong data-i18n="entry_a_t">Une entreprise ou collectivité</strong>
+            <span class="sub" data-i18n="entry_a_d">PostGIS, Python, WebSIG, FME, télédétection</span>
           </a>
           <a href="#pilier-ia" class="entry-btn" data-jump-pillar="pilier-ia" data-subject="Déploiement IA locale (RAG RGPD)">
-            <span class="entry-tag">PILIER B &bull; IA souveraine on-premise</span>
-            <strong>Une PME ou un cabinet</strong>
-            <span class="sub">Assistant documentaire RAG 100 % hors-ligne RGPD</span>
+            <span class="entry-tag" data-i18n="pb_code">PILIER B • IA souveraine on-premise</span>
+            <strong data-i18n="entry_b_t">Une PME ou un cabinet</strong>
+            <span class="sub" data-i18n="entry_b_d">Assistant documentaire RAG 100 % hors-ligne RGPD</span>
           </a>
           <a href="#pilier-kornati" class="entry-btn kornati" data-jump-pillar="pilier-kornati" data-subject="Télémétrie LoRa Kornati">
-            <span class="entry-tag">PILIER C &bull; Produit &amp; ingénierie matérielle (Kornati)</span>
-            <strong>Un acteur terrain ou agricole</strong>
-            <span class="sub">Télémétrie solaire LoRa Kornati sans 4G</span>
+            <span class="entry-tag" data-i18n="pc_code">PILIER C • Produit &amp; ingénierie matérielle (Kornati)</span>
+            <strong data-i18n="entry_c_t">Un acteur terrain ou agricole</strong>
+            <span class="sub" data-i18n="entry_c_d">Télémétrie solaire LoRa Kornati sans 4G</span>
           </a>
           <a href="#pilier-formation" class="entry-btn" data-jump-pillar="pilier-formation" data-subject="Demande de formation (FR/EN)">
-            <span class="entry-tag">PILIER D &bull; Formation technique &amp; pédagogie (FR / EN)</span>
-            <strong>Un organisme de formation</strong>
-            <span class="sub">Interventions FR/EN SQL, QGIS, Python, IA (Qualiopi)</span>
+            <span class="entry-tag" data-i18n="pd_code">PILIER D • Formation technique &amp; pédagogie (FR / EN)</span>
+            <strong data-i18n="entry_d_t">Un organisme de formation</strong>
+            <span class="sub" data-i18n="entry_d_d">Interventions FR/EN SQL, QGIS, Python, IA (Qualiopi)</span>
           </a>
         </div>
       </div>
 
       <!-- Bandeau de réassurance immédiate -->
       <div class="trust-strip">
-        <div class="trust-item">
+        <div class="trust-item" data-i18n-html="trust_1">
           <strong>4 ans d'expérience terrain</strong>
           Éditeur WebSIG (Ciril GROUP), collectivité, agence GES, recherche CNRS &bull; Double Master (Télédétection &amp; Langues/Amériques).
         </div>
-        <div class="trust-item">
+        <div class="trust-item" data-i18n-html="trust_2">
           <strong>Facturation B2B dès janvier 2027</strong>
           Porté par Astrolabe CAE (Rennes) : RC Pro conseil, formation &amp; matériel + certification Qualiopi.
         </div>
-        <div class="trust-item">
+        <div class="trust-item" data-i18n-html="trust_3">
           <strong>Intervention bilingue FR / EN</strong>
           Présentiel à Rennes et dans le Grand Ouest, distanciel France entière et international.
         </div>
-        <div class="trust-item">
+        <div class="trust-item" data-i18n-html="trust_4">
           <strong>Le Poool x French Tech</strong>
           Accompagné au sein du Parcours Entrepreneurs (French Tech Rennes St-Malo).
         </div>
@@ -192,9 +247,9 @@
   <section id="offres" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Ce que je réalise concrètement</span>
-        <h2>Quatre pôles d'expertise complémentaires, des livrables tangibles</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="off_kicker">Ce que je réalise concrètement</span>
+        <h2 data-i18n="off_h2">Quatre pôles d'expertise complémentaires, des livrables tangibles</h2>
+        <p class="section-sub" data-i18n="off_sub">
           Chaque intervention répond à un besoin opérationnel précis avec un périmètre clair, une documentation exploitable et un transfert de compétences pour laisser vos équipes autonomes.
         </p>
       </div>
@@ -204,31 +259,31 @@
         <article class="offer-card" id="pilier-sig">
           <div class="offer-head">
             <div>
-              <span class="offer-code">PILIER A &bull; INGÉNIERIE GÉOSPATIALE &amp; DATA</span>
-              <h3>Ingénierie SIG, télédétection et automatisation Python</h3>
-              <p class="offer-targets"><strong>Cibles :</strong> bureaux d'études (environnement, aménagement, VRD), collectivités territoriales, syndicats mixtes (eau, énergie), éditeurs logiciels SIG.</p>
+              <span class="offer-code" data-i18n="pa_code">PILIER A • INGÉNIERIE GÉOSPATIALE &amp; DATA</span>
+              <h3 data-i18n="pa_h3">Ingénierie SIG, télédétection et automatisation Python</h3>
+              <p class="offer-targets" data-i18n-html="pa_targets"><strong>Cibles :</strong> bureaux d'études (environnement, aménagement, VRD), collectivités territoriales, syndicats mixtes (eau, énergie), éditeurs logiciels SIG.</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Mission SIG / Python / PostGIS')">Discuter d'une mission</a>
+            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Mission SIG / Python / PostGIS')" data-i18n="pa_cta">Discuter d'une mission</a>
           </div>
 
           <div class="offer-grid">
             <ul class="offer-list">
-              <li><strong>Bases de données spatiales :</strong> audit, modélisation, structuration, migration et optimisation de requêtes complexes sous <strong>PostgreSQL / PostGIS</strong> et <strong>SQLite / SpatiaLite</strong>.</li>
-              <li><strong>Automatisation &amp; pipelines data :</strong> scripts <strong>Python</strong> (<code>PyQGIS</code>, <code>Pandas</code>, <code>GeoPandas</code>, <code>GDAL/Rasterio</code>) et traitements <strong>FME</strong> pour industrialiser des tâches manuelles répétitives.</li>
-              <li><strong>WebSIG &amp; cartographie web légère :</strong> déploiement et administration de solutions <strong>WebSIG</strong> (expérience éditeur Ciril GROUP), modèles d'impression avancés (<strong>HTML / Mustache</strong>) et diffusion de cartes web légères sans serveur lourd (tuiles vectorielles <strong>.pmtiles</strong>).</li>
-              <li><strong>Télédétection &amp; analyse environnementale :</strong> séries temporelles satellitaires (<strong>Sentinel-2</strong>), occupation des sols, observatoires fonciers (loi ZAN), îlots de chaleur urbains, sévérité incendie (<code>dNBR</code>).</li>
-              <li><strong>Support N2 &amp; administration Linux :</strong> diagnostic sur environnements On-Premise ou SaaS, analyse de logs, maintenance et documentation technique.</li>
+              <li data-i18n-html="pa_li1"><strong>Bases de données spatiales :</strong> audit, modélisation, structuration, migration et optimisation de requêtes complexes sous <strong>PostgreSQL / PostGIS</strong> et <strong>SQLite / SpatiaLite</strong>.</li>
+              <li data-i18n-html="pa_li2"><strong>Automatisation &amp; pipelines data :</strong> scripts <strong>Python</strong> (<code>PyQGIS</code>, <code>Pandas</code>, <code>GeoPandas</code>, <code>GDAL/Rasterio</code>) et traitements <strong>FME</strong> pour industrialiser des tâches manuelles répétitives.</li>
+              <li data-i18n-html="pa_li3"><strong>WebSIG &amp; cartographie web légère :</strong> déploiement et administration de solutions <strong>WebSIG</strong> (expérience éditeur Ciril GROUP), modèles d'impression avancés (<strong>HTML / Mustache</strong>) et diffusion de cartes web légères sans serveur lourd (tuiles vectorielles <strong>.pmtiles</strong>).</li>
+              <li data-i18n-html="pa_li4"><strong>Télédétection &amp; analyse environnementale :</strong> séries temporelles satellitaires (<strong>Sentinel-2</strong>), occupation des sols, observatoires fonciers (loi ZAN), îlots de chaleur urbains, sévérité incendie (<code>dNBR</code>).</li>
+              <li data-i18n-html="pa_li5"><strong>Support N2 &amp; administration Linux :</strong> diagnostic sur environnements On-Premise ou SaaS, analyse de logs, maintenance et documentation technique.</li>
             </ul>
 
             <div class="deliverables-box">
-              <h4>Livrables tangibles</h4>
+              <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
               <ul>
-                <li>Base PostGIS documentée, propre et indexée</li>
-                <li>Scripts Python versionnés sur Git avec guide d'usage</li>
-                <li>Cartes web interactives et gabarits d'impression</li>
-                <li>Cahier de procédures et transfert de compétences</li>
+                <li data-i18n="pa_d1">Base PostGIS documentée, propre et indexée</li>
+                <li data-i18n="pa_d2">Scripts Python versionnés sur Git avec guide d'usage</li>
+                <li data-i18n="pa_d3">Cartes web interactives et gabarits d'impression</li>
+                <li data-i18n="pa_d4">Cahier de procédures et transfert de compétences</li>
               </ul>
-              <span class="mono" style="font-size:0.74rem; color:var(--muted);">Sur devis : régie ou forfait</span>
+              <span class="mono" style="font-size:0.74rem; color:var(--muted);" data-i18n="pa_note">Sur devis : régie ou forfait</span>
             </div>
           </div>
         </article>
@@ -237,75 +292,75 @@
         <article class="offer-card" id="pilier-ia">
           <div class="offer-head">
             <div>
-              <span class="offer-code">PILIER B &bull; IA SOUVERAINE ON-PREMISE</span>
-              <h3>IA souveraine et assistants documentaires locaux (RAG)</h3>
-              <p class="offer-targets"><strong>Cibles :</strong> PME, cabinets juridiques et comptables, bureaux d'études, collectivités soumises à des contraintes strictes de confidentialité.</p>
+              <span class="offer-code" data-i18n="pb_code">PILIER B • IA SOUVERAINE ON-PREMISE</span>
+              <h3 data-i18n="pb_h3">IA souveraine et assistants documentaires locaux (RAG)</h3>
+              <p class="offer-targets" data-i18n-html="pb_targets"><strong>Cibles :</strong> PME, cabinets juridiques et comptables, bureaux d'études, collectivités soumises à des contraintes strictes de confidentialité.</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Déploiement IA locale (RAG RGPD)')">Cadrer un projet RAG</a>
+            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Déploiement IA locale (RAG RGPD)')" data-i18n="pb_cta">Cadrer un projet RAG</a>
           </div>
 
-          <div class="offer-promise">
+          <div class="offer-promise" data-i18n-html="pb_promise">
             <strong>Promesse centrale :</strong> interroger vos propres documents internes (contrats, CCTP, archives techniques, procédures) avec la puissance d'un modèle de langage, <strong>100 % hors-ligne, sans envoi de données dans le cloud et sans abonnement API récurrent</strong>.
           </div>
 
           <div class="offer-grid">
             <ul class="offer-list">
-              <li><strong>Cadrage &amp; audit RGPD :</strong> identification des cas d'usage rentables, tri du corpus documentaire et dimensionnement matériel (station GPU locale ou serveur interne).</li>
-              <li><strong>Déploiement clé en main :</strong> installation complète de la stack locale (<strong>Python, Ollama, ChromaDB</strong> et interface web locale dédiée), pipeline d'ingestion documentaire et gestion des droits d'accès.</li>
-              <li><strong>Gouvernance &amp; prise en main :</strong> rédaction de la charte d'usage IA interne et formation des équipes, appuyées sur mon expérience d'ancien référent RGPD en collectivité.</li>
+              <li data-i18n-html="pb_li1"><strong>Cadrage &amp; audit RGPD :</strong> identification des cas d'usage rentables, tri du corpus documentaire et dimensionnement matériel (station GPU locale ou serveur interne).</li>
+              <li data-i18n-html="pb_li2"><strong>Déploiement clé en main :</strong> installation complète de la stack locale (<strong>Python, Ollama, ChromaDB</strong> et interface web locale dédiée), pipeline d'ingestion documentaire et gestion des droits d'accès.</li>
+              <li data-i18n-html="pb_li3"><strong>Gouvernance &amp; prise en main :</strong> rédaction de la charte d'usage IA interne et formation des équipes, appuyées sur mon expérience d'ancien référent RGPD en collectivité.</li>
             </ul>
 
             <div class="deliverables-box">
-              <h4>Livrables tangibles</h4>
+              <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
               <ul>
-                <li>Instance RAG opérationnelle sur votre machine locale</li>
-                <li>Guide d'administration et de mise à jour du corpus</li>
-                <li>Charte d'usage IA interne conforme RGPD</li>
-                <li>Atelier de prise en main pour les utilisateurs</li>
+                <li data-i18n="pb_d1">Instance RAG opérationnelle sur votre machine locale</li>
+                <li data-i18n="pb_d2">Guide d'administration et de mise à jour du corpus</li>
+                <li data-i18n="pb_d3">Charte d'usage IA interne conforme RGPD</li>
+                <li data-i18n="pb_d4">Atelier de prise en main pour les utilisateurs</li>
               </ul>
-              <span class="mono" style="font-size:0.74rem; color:var(--muted);">0 octet envoyé vers un cloud tiers</span>
+              <span class="mono" style="font-size:0.74rem; color:var(--muted);" data-i18n="pb_note">0 octet envoyé vers un cloud tiers</span>
             </div>
           </div>
 
           <!-- Module interactif #2 : Comparateur IA Cloud vs IA Locale -->
           <div class="rag-compare">
             <div class="rag-compare-top">
-              <strong>Comparateur : IA Cloud classique vs IA Locale (RAG on-premise)</strong>
+              <strong data-i18n="rag_title">Comparateur : IA Cloud classique vs IA Locale (RAG on-premise)</strong>
               <div class="rag-size-tabs" role="tablist" aria-label="Taille d'organisation">
-                <button type="button" class="rag-tab active" data-rag-size="small">PME (5 à 10 pers.)</button>
-                <button type="button" class="rag-tab" data-rag-size="mid">Structure (20 à 50 pers.)</button>
-                <button type="button" class="rag-tab" data-rag-size="cabinet">Cabinet sensible (RGPD)</button>
+                <button type="button" class="rag-tab active" data-rag-size="small" data-i18n="rag_tab_s">PME (5 à 10 pers.)</button>
+                <button type="button" class="rag-tab" data-rag-size="mid" data-i18n="rag_tab_m">Structure (20 à 50 pers.)</button>
+                <button type="button" class="rag-tab" data-rag-size="cabinet" data-i18n="rag_tab_c">Cabinet sensible (RGPD)</button>
               </div>
             </div>
             <div class="table-wrap">
               <table class="clean-table">
                 <thead>
                   <tr>
-                    <th>Critère dirigeant</th>
-                    <th>IA Cloud (licences / API)</th>
-                    <th class="col-win">Assistant IA Local (RAG)</th>
+                    <th data-i18n="rag_th1">Critère dirigeant</th>
+                    <th data-i18n="rag_th2">IA Cloud (licences / API)</th>
+                    <th class="col-win" data-i18n="rag_th3">Assistant IA Local (RAG)</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td><strong>Confidentialité des documents</strong></td>
-                    <td>Données transmises sur serveurs tiers externes</td>
-                    <td class="col-win">100 % hébergé dans vos locaux, aucune fuite externe</td>
+                    <td><strong data-i18n="rag_r1_k">Confidentialité des documents</strong></td>
+                    <td data-i18n="rag_r1_c">Données transmises sur serveurs tiers externes</td>
+                    <td class="col-win" data-i18n="rag_r1_l">100 % hébergé dans vos locaux, aucune fuite externe</td>
                   </tr>
                   <tr>
-                    <td><strong>Coût API &amp; licences sur 2 ans</strong></td>
+                    <td><strong data-i18n="rag_r2_k">Coût API &amp; licences sur 2 ans</strong></td>
                     <td id="rag-cost-cloud">~1 400 à 2 400 € sur 2 ans (abonnements par siège + tokens API)</td>
                     <td class="col-win" id="rag-cost-local">0 € d'abonnement API (investissement matériel amorti dès l'année 1)</td>
                   </tr>
                   <tr>
-                    <td><strong>Fonctionnement hors-ligne</strong></td>
-                    <td>Impossible en cas de coupure Internet ou site isolé</td>
-                    <td class="col-win">Opérationnel 100 % hors-ligne sur votre réseau local</td>
+                    <td><strong data-i18n="rag_r3_k">Fonctionnement hors-ligne</strong></td>
+                    <td data-i18n="rag_r3_c">Impossible en cas de coupure Internet ou site isolé</td>
+                    <td class="col-win" data-i18n="rag_r3_l">Opérationnel 100 % hors-ligne sur votre réseau local</td>
                   </tr>
                   <tr>
-                    <td><strong>Conformité RGPD &amp; audit</strong></td>
-                    <td>Transferts hors UE possibles, DPA complexe à maintenir</td>
-                    <td class="col-win">Souveraineté native, traçabilité simple, charte interne claire</td>
+                    <td><strong data-i18n="rag_r4_k">Conformité RGPD &amp; audit</strong></td>
+                    <td data-i18n="rag_r4_c">Transferts hors UE possibles, DPA complexe à maintenir</td>
+                    <td class="col-win" data-i18n="rag_r4_l">Souveraineté native, traçabilité simple, charte interne claire</td>
                   </tr>
                 </tbody>
               </table>
@@ -317,38 +372,38 @@
         <article class="offer-card kornati-card" id="pilier-kornati">
           <div class="offer-head">
             <div>
-              <span class="offer-code">PILIER C &bull; PRODUIT &amp; INGÉNIERIE MATÉRIELLE (KORNATI)</span>
-              <h3>Télémétrie off-grid, réseaux LoRa et SIG tactique (Kornati)</h3>
-              <p class="offer-targets"><strong>Cibles :</strong> exploitations agricoles (France, Brésil, Argentine, Australie), gestionnaires d'espaces naturels et forestiers, collectivités (suivi hydrologique / crues), sites isolés sans 4G.</p>
+              <span class="offer-code" data-i18n="pc_code">PILIER C • PRODUIT &amp; INGÉNIERIE MATÉRIELLE (KORNATI)</span>
+              <h3 data-i18n="pc_h3">Télémétrie off-grid, réseaux LoRa et SIG tactique (Kornati)</h3>
+              <p class="offer-targets" data-i18n-html="pc_targets"><strong>Cibles :</strong> exploitations agricoles (France, Brésil, Argentine, Australie), gestionnaires d'espaces naturels et forestiers, collectivités (suivi hydrologique / crues), sites isolés sans 4G.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm">Visiter le site Kornati ↗</a>
-              <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Portail télémétrie ↗</a>
+              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-i18n="pc_cta1">Visiter le site Kornati ↗</a>
+              <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="pc_cta2">Portail télémétrie ↗</a>
             </div>
           </div>
 
-          <div class="offer-promise">
+          <div class="offer-promise" data-i18n-html="pc_promise">
             <strong>Vitrine de maîtrise de bout en bout :</strong> conception complète du capteur solaire étanche et de la radiofréquence jusqu'au firmware C++, à la base spatiale et au tableau de bord cartographique web.
           </div>
 
           <div class="offer-grid">
             <ul class="offer-list">
-              <li><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes (Heltec T114 / V3, RAK4631, panneaux solaires ETFE, régulation de charge, batteries 18650, boîtiers IP66 avec évent Gore-Tex M12, antennes 868 / 869,5 MHz vérifiées au NanoVNA).</li>
-              <li><strong>Firmware &amp; résilience radio :</strong> développement C++ sous <strong>RadioLib</strong> avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
-              <li><strong>Pipeline de données souverain :</strong> passerelle locale (<strong>SQLite</strong>, 0 €/mois) ou cloud (<strong>PostgreSQL / Supabase</strong>) + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
-              <li><strong>Maturité industrielle :</strong> élaboration du <strong>Dossier Technique de Construction (DTC)</strong>, démarche d'<strong>auto-certification CE</strong> et documentation utilisateur complète.</li>
-              <li><strong>Cas d'usage terrain :</strong> surveillance de cuves et abreuvoirs agricoles, suivi de niveaux d'eau / alertes crues, détection d'intrusion sur sites isolés.</li>
+              <li data-i18n-html="pc_li1"><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes (Heltec T114 / V3, RAK4631, panneaux solaires ETFE, régulation de charge, batteries 18650, boîtiers IP66 avec évent Gore-Tex M12, antennes 868 / 869,5 MHz vérifiées au NanoVNA).</li>
+              <li data-i18n-html="pc_li2"><strong>Firmware &amp; résilience radio :</strong> développement C++ sous <strong>RadioLib</strong> avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
+              <li data-i18n-html="pc_li3"><strong>Pipeline de données souverain :</strong> passerelle locale (<strong>SQLite</strong>, 0 €/mois) ou cloud (<strong>PostgreSQL / Supabase</strong>) + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
+              <li data-i18n-html="pc_li4"><strong>Maturité industrielle :</strong> élaboration du <strong>Dossier Technique de Construction (DTC)</strong>, démarche d'<strong>auto-certification CE</strong> et documentation utilisateur complète.</li>
+              <li data-i18n-html="pc_li5"><strong>Cas d'usage terrain :</strong> surveillance de cuves et abreuvoirs agricoles, suivi de niveaux d'eau / alertes crues, détection d'intrusion sur sites isolés.</li>
             </ul>
 
             <div class="deliverables-box">
-              <h4>Chaîne complète maîtrisée</h4>
+              <h4 data-i18n="pc_deliv_h4">Chaîne complète maîtrisée</h4>
               <ul>
-                <li>Électronique, dimensionnement solaire &amp; RF (NanoVNA)</li>
-                <li>Firmware C++ basse consommation chiffré AES-256</li>
-                <li>Base SQLite / PostgreSQL &amp; alertes email / Telegram</li>
-                <li>DTC, conformité CE et déploiement terrain clé en main</li>
+                <li data-i18n="pc_d1">Électronique, dimensionnement solaire &amp; RF (NanoVNA)</li>
+                <li data-i18n="pc_d2">Firmware C++ basse consommation chiffré AES-256</li>
+                <li data-i18n="pc_d3">Base SQLite / PostgreSQL &amp; alertes email / Telegram</li>
+                <li data-i18n="pc_d4">DTC, conformité CE et déploiement terrain clé en main</li>
               </ul>
-              <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:700; color:var(--copper);">Découvrir l'offre dédiée Kornati →</a>
+              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:700; color:var(--copper);" data-i18n="pc_link">Découvrir l'offre dédiée Kornati →</a>
             </div>
           </div>
         </article>
@@ -357,54 +412,54 @@
         <article class="offer-card" id="pilier-formation">
           <div class="offer-head">
             <div>
-              <span class="offer-code">PILIER D &bull; FORMATION TECHNIQUE &amp; PÉDAGOGIE (FR / EN)</span>
-              <h3>Formation technique et accompagnement utilisateurs (Qualiopi)</h3>
-              <p class="offer-targets"><strong>Cibles :</strong> organismes de formation (sous-traitance Qualiopi), entreprises, collectivités, équipes techniques internationales.</p>
+              <span class="offer-code" data-i18n="pd_code">PILIER D • FORMATION TECHNIQUE &amp; PÉDAGOGIE (FR / EN)</span>
+              <h3 data-i18n="pd_h3">Formation technique et accompagnement utilisateurs (Qualiopi)</h3>
+              <p class="offer-targets" data-i18n-html="pd_targets"><strong>Cibles :</strong> organismes de formation (sous-traitance Qualiopi), entreprises, collectivités, équipes techniques internationales.</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Demande de formation (FR/EN)', 'Vacation formation')">Demander un programme</a>
+            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Demande de formation (FR/EN)', 'Vacation formation')" data-i18n="pd_cta">Demander un programme</a>
           </div>
 
-          <p style="font-size:0.9rem; color:var(--ink-2); margin-bottom:14px;">
+          <p style="font-size:0.9rem; color:var(--ink-2); margin-bottom:14px;" data-i18n-html="pd_intro">
             Programmes conçus sur mesure de <strong>1 à 5 jours</strong> (présentiel ou classe virtuelle), en <strong>français et en anglais</strong>, sur les technologies que je pratique au quotidien (expérience confirmée en formation clients chez un éditeur WebSIG en France et à l'international, dont l'Inde, ainsi qu'en ateliers collectivité).
           </p>
 
           <div class="tabs-bar" role="tablist" aria-label="Filtrer les thèmes de formation">
-            <button type="button" class="tab-pill active" data-train-filter data-filter="all">Tous les thèmes</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="data">Data &amp; SIG</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="ia">IA opérationnelle &amp; RAG</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="collab">Collaboratif &amp; IT</button>
+            <button type="button" class="tab-pill active" data-train-filter data-filter="all" data-i18n="pd_f_all">Tous les thèmes</button>
+            <button type="button" class="tab-pill" data-train-filter data-filter="data" data-i18n="pd_f_data">Data &amp; SIG</button>
+            <button type="button" class="tab-pill" data-train-filter data-filter="ia" data-i18n="pd_f_ia">IA opérationnelle &amp; RAG</button>
+            <button type="button" class="tab-pill" data-train-filter data-filter="collab" data-i18n="pd_f_collab">Collaboratif &amp; IT</button>
           </div>
 
           <div class="modules-grid">
             <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat">DATA &amp; SIG</span><span class="module-dur">2 à 4 jours</span></div>
-              <h4>SQL &amp; PostgreSQL / PostGIS</h4>
-              <p>Des fondamentaux aux requêtes spatiales complexes, indexation, modélisation et bonnes pratiques d'audit.</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m1_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m1_dur">2 à 4 jours</span></div>
+              <h4 data-i18n="pd_m1_t">SQL &amp; PostgreSQL / PostGIS</h4>
+              <p data-i18n="pd_m1_d">Des fondamentaux aux requêtes spatiales complexes, indexation, modélisation et bonnes pratiques d'audit.</p>
             </div>
             <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat">DATA &amp; SIG</span><span class="module-dur">2 à 5 jours</span></div>
-              <h4>QGIS, PyQGIS &amp; Python Data</h4>
-              <p>Automatisation de traitements géospatiaux et tabulaires avec PyQGIS, Pandas, GeoPandas et scripts reproductibles.</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m2_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m2_dur">2 à 5 jours</span></div>
+              <h4 data-i18n="pd_m2_t">QGIS, PyQGIS &amp; Python Data</h4>
+              <p data-i18n="pd_m2_d">Automatisation de traitements géospatiaux et tabulaires avec PyQGIS, Pandas, GeoPandas et scripts reproductibles.</p>
             </div>
             <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat">DATA &amp; SIG</span><span class="module-dur">1 à 3 jours</span></div>
-              <h4>WebSIG (administration &amp; usages métiers)</h4>
-              <p>Prise en main métier (réseaux, urbanisme, générateur), paramétrage et gabarits d'impression HTML / Mustache (FR/EN).</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m3_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m3_dur">1 à 3 jours</span></div>
+              <h4 data-i18n="pd_m3_t">WebSIG (administration &amp; usages métiers)</h4>
+              <p data-i18n="pd_m3_d">Prise en main métier (réseaux, urbanisme, générateur), paramétrage et gabarits d'impression HTML / Mustache (FR/EN).</p>
             </div>
             <div class="module-card" data-train-cat="ia">
-              <div class="module-meta"><span class="module-cat">IA OPÉRATIONNELLE</span><span class="module-dur">1 à 2 jours</span></div>
-              <h4>Sensibilisation &amp; prise en main IA en entreprise</h4>
-              <p>Usages concrets par métier, cadrage des bonnes pratiques internes et prise en main raisonnée (Claude, ChatGPT, Mistral, Gemini, Copilot).</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m4_c">IA OPÉRATIONNELLE</span><span class="module-dur" data-i18n="pd_m4_dur">1 à 2 jours</span></div>
+              <h4 data-i18n="pd_m4_t">Sensibilisation &amp; prise en main IA en entreprise</h4>
+              <p data-i18n="pd_m4_d">Usages concrets par métier, cadrage des bonnes pratiques internes et prise en main raisonnée (Claude, ChatGPT, Mistral, Gemini, Copilot).</p>
             </div>
             <div class="module-card" data-train-cat="ia">
-              <div class="module-meta"><span class="module-cat">IA SOUVERAINE</span><span class="module-dur">2 à 3 jours</span></div>
-              <h4>Concevoir un assistant documentaire local (RAG)</h4>
-              <p>Mise en pratique complète sur cas réels : Ollama, ChromaDB, ingestion documentaire Python et déploiement hors-ligne.</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m5_c">IA SOUVERAINE</span><span class="module-dur" data-i18n="pd_m5_dur">2 à 3 jours</span></div>
+              <h4 data-i18n="pd_m5_t">Concevoir un assistant documentaire local (RAG)</h4>
+              <p data-i18n="pd_m5_d">Mise en pratique complète sur cas réels : Ollama, ChromaDB, ingestion documentaire Python et déploiement hors-ligne.</p>
             </div>
             <div class="module-card" data-train-cat="collab">
-              <div class="module-meta"><span class="module-cat">COLLABORATIF &amp; IT</span><span class="module-dur">1 à 2 jours</span></div>
-              <h4>Microsoft 365, Teams &amp; administration Azure AD</h4>
-              <p>Ateliers utilisateurs opérationnels, structuration des espaces collaboratifs et administration des comptes et droits.</p>
+              <div class="module-meta"><span class="module-cat" data-i18n="pd_m6_c">COLLABORATIF &amp; IT</span><span class="module-dur" data-i18n="pd_m6_dur">1 à 2 jours</span></div>
+              <h4 data-i18n="pd_m6_t">Microsoft 365, Teams &amp; administration Azure AD</h4>
+              <p data-i18n="pd_m6_d">Ateliers utilisateurs opérationnels, structuration des espaces collaboratifs et administration des comptes et droits.</p>
             </div>
           </div>
         </article>
@@ -416,17 +471,17 @@
   <section id="demo-carte">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Démonstration interactive</span>
-        <h2>Simulez un réseau de capteurs LoRa maillé Kornati</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="map_kicker">Démonstration interactive</span>
+        <h2 data-i18n="map_h2">Simulez un réseau de capteurs LoRa maillé Kornati</h2>
+        <p class="section-sub" data-i18n-html="map_sub">
           Exemple interactif du fonctionnement d'un réseau radio <strong>Kornati</strong> sur un secteur rural : cliquez sur chaque point pour inspecter son état (batterie, signal radio, routage) et testez le contournement automatique en cas de coupure du relais solaire.
         </p>
       </div>
 
       <div class="map-demo-shell">
         <div class="map-demo-bar">
-          <strong style="font-size:0.9rem;">Démo réseau LoRa maillé (données simulées)</strong>
-          <span class="mono" style="font-size:0.75rem; color:#CBD5E1;">LoRa 868 MHz &bull; Routage multi-sauts</span>
+          <strong style="font-size:0.9rem;" data-i18n="map_bar_t">Démo réseau LoRa maillé (données simulées)</strong>
+          <span class="mono" style="font-size:0.75rem; color:#CBD5E1;" data-i18n="map_bar_sub">LoRa 868 MHz • Routage multi-sauts</span>
         </div>
 
         <div class="map-demo-body">
@@ -435,8 +490,8 @@
           <div class="map-sidebar">
             <div id="panel-kornati">
               <span class="sim-badge" id="sim-status-badge">● Routage nominal : relais solaire actif</span>
-              <h3 style="margin-top:10px;">Inspecteur de nœud</h3>
-              <p>Cliquez sur un point de la carte pour afficher sa télémétrie simulée, puis testez la résilience du réseau en coupant le relais solaire.</p>
+              <h3 style="margin-top:10px;" data-i18n="map_insp_h3">Inspecteur de nœud</h3>
+              <p data-i18n="map_insp_p">Cliquez sur un point de la carte pour afficher sa télémétrie simulée, puis testez la résilience du réseau en coupant le relais solaire.</p>
               <button type="button" class="btn btn-outline btn-sm" id="btn-failover" style="width:100%; margin-top:10px;">
                 Simuler une coupure du relais #177
               </button>
@@ -447,19 +502,20 @@
             </div>
 
             <p style="font-size:0.75rem; margin-top:auto;">
-              Données simulées à titre de démonstration. Voir l'interface réelle sur <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer">kornati.github.io ↗</a>.
+              <span data-i18n="map_foot_prefix">Données simulées à titre de démonstration. Voir l'interface réelle sur</span>
+              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer">kornati.github.io ↗</a>.
             </p>
           </div>
         </div>
 
         <div class="map-legend" aria-label="Légende de la carte">
-          <span class="legend-item"><span class="legend-dot" style="background:#0F5C78;"></span> Base bureau (passerelle)</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> Relais solaire autonome</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#16794B;"></span> Capteur OK</span>
-          <span class="legend-item"><span class="legend-dot" style="background:#DC2626;"></span> Capteur en alerte (cuve vide)</span>
-          <span class="legend-item"><span class="legend-dot offline"></span> Nœud hors ligne</span>
-          <span class="legend-item"><span class="legend-line"></span> Liaison nominale</span>
-          <span class="legend-item"><span class="legend-line failover"></span> Routage de secours (failover)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0F5C78;"></span> <span data-i18n="leg_base">Base bureau (passerelle)</span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:#7C3AED;"></span> <span data-i18n="leg_relay">Relais solaire autonome</span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:#16794B;"></span> <span data-i18n="leg_ok">Capteur OK</span></span>
+          <span class="legend-item"><span class="legend-dot" style="background:#DC2626;"></span> <span data-i18n="leg_alert">Capteur en alerte (cuve vide)</span></span>
+          <span class="legend-item"><span class="legend-dot offline"></span> <span data-i18n="leg_offline">Nœud hors ligne</span></span>
+          <span class="legend-item"><span class="legend-line"></span> <span data-i18n="leg_link">Liaison nominale</span></span>
+          <span class="legend-item"><span class="legend-line failover"></span> <span data-i18n="leg_failover">Routage de secours (failover)</span></span>
         </div>
       </div>
     </div>
@@ -469,48 +525,48 @@
   <section id="realisations" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Études de cas &amp; R&amp;D</span>
-        <h2>Sept réalisations concrètes : problème, architecture et résultat</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="cases_kicker">Études de cas &amp; R&amp;D</span>
+        <h2 data-i18n="cases_h2">Sept réalisations concrètes : problème, architecture et résultat</h2>
+        <p class="section-sub" data-i18n="cases_sub">
           Projets menés en entreprise, en collectivité, en laboratoire CNRS et en R&amp;D indépendante. Cliquez sur les photos et cartes pour les agrandir en plein écran.
         </p>
       </div>
 
       <div class="tabs-bar" role="tablist" aria-label="Filtrer les études de cas">
-        <button type="button" class="tab-pill active" data-case-filter data-filter="all">Toutes (7)</button>
-        <button type="button" class="tab-pill" data-case-filter data-filter="sig">SIG &amp; Data Python</button>
-        <button type="button" class="tab-pill" data-case-filter data-filter="ia">IA Locale (RAG)</button>
-        <button type="button" class="tab-pill" data-case-filter data-filter="iot">IoT &amp; LoRa</button>
-        <button type="button" class="tab-pill" data-case-filter data-filter="formation">Formation &amp; WebSIG</button>
+        <button type="button" class="tab-pill active" data-case-filter data-filter="all" data-i18n="cf_all">Toutes (7)</button>
+        <button type="button" class="tab-pill" data-case-filter data-filter="sig" data-i18n="cf_sig">SIG &amp; Data Python</button>
+        <button type="button" class="tab-pill" data-case-filter data-filter="ia" data-i18n="cf_ia">IA Locale (RAG)</button>
+        <button type="button" class="tab-pill" data-case-filter data-filter="iot" data-i18n="cf_iot">IoT &amp; LoRa</button>
+        <button type="button" class="tab-pill" data-case-filter data-filter="formation" data-i18n="cf_form">Formation &amp; WebSIG</button>
       </div>
 
       <div class="cases-grid">
         <!-- Étude 1 (Featured) : Kornati -->
         <article class="case-card featured" data-case-cat="iot sig">
           <div class="case-visual">
-            <figure data-zoom-src="assets/img/kornati-capteur.jpg" data-zoom-title="Boîtier solaire étanche IP66 Kornati assemblé (LoRa 868 MHz)" role="button" tabindex="0">
+            <figure data-zoom-src="assets/img/kornati-capteur.jpg" data-zoom-title="Boîtier solaire étanche IP66 Kornati assemblé (LoRa 868 MHz)" data-i18n-zoom="c1_z1" role="button" tabindex="0">
               <img src="assets/img/kornati-capteur.jpg" alt="Boîtier solaire étanche IP66 Kornati prêt à l'emploi" />
-              <figcaption>Boîtier solaire IP66 (clic pour agrandir)</figcaption>
+              <figcaption data-i18n="c1_cap1">Boîtier solaire IP66 (clic pour agrandir)</figcaption>
             </figure>
-            <figure data-zoom-src="assets/img/kornati-dashboard.jpg" data-zoom-title="Tableau de bord cartographique web Kornati (carte réseau LoRa, états, courbes RSSI et batterie)" role="button" tabindex="0">
+            <figure data-zoom-src="assets/img/kornati-dashboard.jpg" data-zoom-title="Tableau de bord cartographique web Kornati (carte réseau LoRa, états, courbes RSSI et batterie)" data-i18n-zoom="c1_z2" role="button" tabindex="0">
               <img src="assets/img/kornati-dashboard.jpg" alt="Capture du dashboard cartographique Kornati" />
-              <figcaption>Dashboard cartographique (clic pour agrandir)</figcaption>
+              <figcaption data-i18n="c1_cap2">Dashboard cartographique (clic pour agrandir)</figcaption>
             </figure>
           </div>
           <div class="case-body">
-            <span class="case-kicker">01 &bull; Produit &amp; R&amp;D de bout en bout</span>
-            <h3>Kornati : télémétrie solaire LoRa du capteur terrain au dashboard web</h3>
+            <span class="case-kicker" data-i18n="c1_k">01 • Produit &amp; R&amp;D de bout en bout</span>
+            <h3 data-i18n="c1_h3">Kornati : télémétrie solaire LoRa du capteur terrain au dashboard web</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> surveiller des cuves, abreuvoirs et accès en zone blanche ou fond de vallon sans payer de cartes SIM ni dépendre des réseaux 2G/3G/4G.</div>
-              <div><strong>Stack &amp; architecture :</strong> nœuds solaires IP66 prêts à poser (Heltec T114 / V3, ETFE, 18650, évent Gore-Tex M12), firmware C++ RadioLib chiffré AES-256 + LBT, passerelle Wi-Fi, base SQLite locale ou PostgreSQL / Supabase, alertes automatiques et conformité CE / DTC.</div>
-              <div><strong>Résultat :</strong> chaîne opérationnelle de bout en bout, 0 €/mois en mode local souverain, relais multi-sauts validés sur le terrain et interface web active.</div>
+              <div data-i18n-html="c1_p"><strong>Problème :</strong> surveiller des cuves, abreuvoirs et accès en zone blanche ou fond de vallon sans payer de cartes SIM ni dépendre des réseaux 2G/3G/4G.</div>
+              <div data-i18n-html="c1_s"><strong>Stack &amp; architecture :</strong> nœuds solaires IP66 prêts à poser (Heltec T114 / V3, ETFE, 18650, évent Gore-Tex M12), firmware C++ RadioLib chiffré AES-256 + LBT, passerelle Wi-Fi, base SQLite locale ou PostgreSQL / Supabase, alertes automatiques et conformité CE / DTC.</div>
+              <div data-i18n-html="c1_r"><strong>Résultat :</strong> chaîne opérationnelle de bout en bout, 0 €/mois en mode local souverain, relais multi-sauts validés sur le terrain et interface web active.</div>
             </div>
             <div class="tags-row">
               <span class="tag">C++ / RadioLib</span><span class="tag">LoRa 868 MHz</span><span class="tag">AES-256</span><span class="tag">SQLite / Supabase</span><span class="tag">CE / DTC</span>
             </div>
             <div class="case-links">
-              <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer">Voir la landing page Kornati ↗</a>
-              <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer">Portail télémétrie ↗</a>
+              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" data-i18n="c1_l1">Voir la landing page Kornati ↗</a>
+              <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" data-i18n="c1_l2">Portail télémétrie ↗</a>
             </div>
           </div>
         </article>
@@ -521,46 +577,46 @@
             <div class="case-svg-box">
               <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Schéma du pipeline RAG 100% local">
                 <rect x="8" y="42" width="96" height="86" rx="10" fill="#FFFFFF" stroke="#0F5C78" stroke-width="1.6"/>
-                <text x="56" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Corpus interne</text>
-                <text x="56" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#5A6776">Contrats, CCTP,</text>
-                <text x="56" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#5A6776">PDF techniques</text>
+                <text x="56" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#15202B" data-i18n="svg2_1">Corpus interne</text>
+                <text x="56" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5A6776" data-i18n="svg2_2">Contrats, CCTP,</text>
+                <text x="56" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5A6776" data-i18n="svg2_3">PDF techniques</text>
 
                 <path d="M104 85 H132" stroke="#0F5C78" stroke-width="2" stroke-dasharray="4 3"/>
 
                 <rect x="132" y="42" width="102" height="86" rx="10" fill="#FFFFFF" stroke="#0F5C78" stroke-width="1.6"/>
-                <text x="183" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Ingestion Python</text>
+                <text x="183" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#15202B" data-i18n="svg2_4">Ingestion Python</text>
                 <text x="183" y="92" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#0F5C78">Embeddings</text>
                 <text x="183" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#15202B">ChromaDB</text>
 
                 <path d="M234 85 H262" stroke="#0F5C78" stroke-width="2" stroke-dasharray="4 3"/>
 
                 <rect x="262" y="42" width="92" height="86" rx="10" fill="#15202B"/>
-                <text x="308" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Ollama LLM</text>
-                <text x="308" y="93" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#DFC07A">100 % local</text>
-                <text x="308" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#CBD5E1">0 fuite cloud</text>
+                <text x="308" y="74" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Ollama LLM</text>
+                <text x="308" y="93" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8" fill="#DFC07A" data-i18n="svg2_5">100 % local</text>
+                <text x="308" y="109" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" fill="#CBD5E1" data-i18n="svg2_6">0 fuite cloud</text>
 
                 <path d="M354 85 H380" stroke="#C8531E" stroke-width="2"/>
 
                 <rect x="380" y="42" width="92" height="86" rx="10" fill="#FFFFFF" stroke="#16794B" stroke-width="1.6"/>
-                <text x="426" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Interface locale</text>
-                <text x="426" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#16794B">Réponses avec</text>
-                <text x="426" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#16794B">citations PDF</text>
+                <text x="426" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#15202B" data-i18n="svg2_7">Interface locale</text>
+                <text x="426" y="92" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#16794B" data-i18n="svg2_8">Réponses avec</text>
+                <text x="426" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#16794B" data-i18n="svg2_9">citations PDF</text>
 
-                <rect x="128" y="144" width="224" height="24" rx="12" fill="rgba(22,121,75,0.12)"/>
-                <text x="240" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#16794B">Réseau privé &bull; RGPD natif &bull; 0 € API</text>
+                <rect x="108" y="144" width="264" height="24" rx="12" fill="rgba(22,121,75,0.12)"/>
+                <text x="240" y="160" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.2" font-weight="700" fill="#16794B" data-i18n="svg2_10">Réseau privé • RGPD natif • 0 € API</text>
               </svg>
             </div>
           </div>
           <div class="case-body">
-            <span class="case-kicker">02 &bull; IA Souveraine &amp; Conformité</span>
-            <h3>Assistant documentaire IA 100 % local (RAG on-premise)</h3>
+            <span class="case-kicker" data-i18n="c2_k">02 • IA Souveraine &amp; Conformité</span>
+            <h3 data-i18n="c2_h3">Assistant documentaire IA 100 % local (RAG on-premise)</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> exploiter rapidement des dossiers techniques, CCTP ou contrats confidentiels sans envoyer un seul octet vers des API cloud américaines.</div>
-              <div><strong>Stack &amp; architecture :</strong> découpage et indexation vectorielle Python, stockage <strong>ChromaDB</strong>, exécution LLM locale via <strong>Ollama</strong> et interface web locale avec citations des pages sources.</div>
-              <div><strong>Résultat :</strong> interrogation documentaire instantanée entièrement hors-ligne, maîtrise des coûts récurrents et conformité RGPD directe.</div>
+              <div data-i18n-html="c2_p"><strong>Problème :</strong> exploiter rapidement des dossiers techniques, CCTP ou contrats confidentiels sans envoyer un seul octet vers des API cloud américaines.</div>
+              <div data-i18n-html="c2_s"><strong>Stack &amp; architecture :</strong> découpage et indexation vectorielle Python, stockage <strong>ChromaDB</strong>, exécution LLM locale via <strong>Ollama</strong> et interface web locale avec citations des pages sources.</div>
+              <div data-i18n-html="c2_r"><strong>Résultat :</strong> interrogation documentaire instantanée entièrement hors-ligne, maîtrise des coûts récurrents et conformité RGPD directe.</div>
             </div>
             <div class="tags-row">
-              <span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">ChromaDB</span><span class="tag">RAG local</span><span class="tag">RGPD</span>
+              <span class="tag">Python</span><span class="tag">Ollama</span><span class="tag">ChromaDB</span><span class="tag" data-i18n="tag_rag">RAG local</span><span class="tag" data-i18n="tag_gdpr">RGPD</span>
             </div>
           </div>
         </article>
@@ -572,30 +628,30 @@
               <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture cartographique légère PMTiles">
                 <rect x="14" y="34" width="114" height="96" rx="10" fill="#FFFFFF" stroke="#0F5C78" stroke-width="1.5"/>
                 <text x="71" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">QGIS / Python</text>
-                <text x="71" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#5A6776">Référentiel national</text>
-                <text x="71" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#5A6776">PLU + patrimoine</text>
+                <text x="71" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5A6776" data-i18n="svg3_1">Référentiel national</text>
+                <text x="71" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#5A6776" data-i18n="svg3_2">PLU + patrimoine</text>
 
                 <path d="M128 82 H166" stroke="#0F5C78" stroke-width="2"/>
                 <rect x="166" y="34" width="136" height="96" rx="10" fill="#15202B"/>
                 <text x="234" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#DFC07A">.pmtiles (MVT)</text>
-                <text x="234" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#FFFFFF">Archive vectorielle</text>
-                <text x="234" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="#CBD5E1">Sans serveur SIG lourd</text>
+                <text x="234" y="88" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" fill="#FFFFFF" data-i18n="svg3_3">Archive vectorielle</text>
+                <text x="234" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" fill="#CBD5E1" data-i18n="svg3_4">Sans serveur SIG lourd</text>
 
                 <path d="M302 82 H342" stroke="#C8531E" stroke-width="2"/>
                 <rect x="342" y="34" width="124" height="96" rx="10" fill="#FFFFFF" stroke="#C8531E" stroke-width="1.5"/>
-                <text x="404" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Carte web légère</text>
-                <text x="404" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#5A6776">MapLibre GL JS</text>
-                <text x="404" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" fill="#C8531E">Accès Supabase</text>
+                <text x="404" y="64" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#15202B" data-i18n="svg3_5">Carte web légère</text>
+                <text x="404" y="84" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" fill="#5A6776">MapLibre GL JS</text>
+                <text x="404" y="100" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.2" fill="#C8531E" data-i18n="svg3_6">Accès Supabase</text>
               </svg>
             </div>
           </div>
           <div class="case-body">
-            <span class="case-kicker">03 &bull; Architecture Cartographique Légère</span>
-            <h3>Carte web réglementaire nationale en tuiles vectorielles (.pmtiles)</h3>
+            <span class="case-kicker" data-i18n="c3_k">03 • Architecture Cartographique Légère</span>
+            <h3 data-i18n="c3_h3">Carte web réglementaire nationale en tuiles vectorielles (.pmtiles)</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> diffuser un référentiel vectoriel national dense (données publiques PLU et zones patrimoniales) avec un zoom fluide, sans payer un serveur SIG permanent coûteux.</div>
-              <div><strong>Stack &amp; architecture :</strong> structuration sous QGIS, compilation d'archives vectorielles <strong>.pmtiles</strong>, affichage fluide dans le navigateur via <strong>MapLibre</strong> et gestion d'accès via <strong>Supabase</strong>.</div>
-              <div><strong>Résultat :</strong> consultation fluide sur l'ensemble du territoire pour un coût d'hébergement minimal.</div>
+              <div data-i18n-html="c3_p"><strong>Problème :</strong> diffuser un référentiel vectoriel national dense (données publiques PLU et zones patrimoniales) avec un zoom fluide, sans payer un serveur SIG permanent coûteux.</div>
+              <div data-i18n-html="c3_s"><strong>Stack &amp; architecture :</strong> structuration sous QGIS, compilation d'archives vectorielles <strong>.pmtiles</strong>, affichage fluide dans le navigateur via <strong>MapLibre</strong> et gestion d'accès via <strong>Supabase</strong>.</div>
+              <div data-i18n-html="c3_r"><strong>Résultat :</strong> consultation fluide sur l'ensemble du territoire pour un coût d'hébergement minimal.</div>
             </div>
             <div class="tags-row">
               <span class="tag">QGIS</span><span class="tag">.pmtiles</span><span class="tag">MapLibre</span><span class="tag">Supabase</span>
@@ -609,7 +665,7 @@
             <div class="case-svg-box">
               <svg viewBox="0 0 480 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Extrait schématique d'un modèle d'impression HTML Mustache et formations WebSIG">
                 <rect x="20" y="18" width="235" height="144" rx="10" fill="#15202B"/>
-                <text x="34" y="42" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#DFC07A">&lt;!-- Gabarit HTML / Mustache --&gt;</text>
+                <text x="34" y="42" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#DFC07A" data-i18n="svg4_1">&lt;!-- Gabarit HTML / Mustache --&gt;</text>
                 <text x="34" y="64" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E2E8F0">&lt;h2&gt;Fiche Parcelle {{code_insee}}&lt;/h2&gt;</text>
                 <text x="34" y="84" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#93C5FD">{{#zones_plu}}</text>
                 <text x="44" y="102" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#E2E8F0">&lt;li&gt;{{libelle}} ({{surface_m2}} m²)&lt;/li&gt;</text>
@@ -617,21 +673,21 @@
                 <text x="34" y="144" font-family="JetBrains Mono, monospace" font-size="9" fill="#86EFAC">PostGIS → FME → WebSIG</text>
 
                 <rect x="272" y="18" width="188" height="144" rx="10" fill="#FFFFFF" stroke="#0F5C78" stroke-width="1.5"/>
-                <text x="288" y="46" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Formations &amp; N2</text>
-                <text x="288" y="72" font-family="Inter, sans-serif" font-size="10" fill="#334155">✓ Formations clients FR / EN</text>
-                <text x="288" y="92" font-family="Inter, sans-serif" font-size="10" fill="#334155">✓ Équipes en France &amp; Inde</text>
-                <text x="288" y="112" font-family="Inter, sans-serif" font-size="10" fill="#334155">✓ Support N2 FR / EN / ES</text>
-                <text x="288" y="132" font-family="Inter, sans-serif" font-size="10" fill="#334155">✓ Admin Linux On-Prem / SaaS</text>
+                <text x="288" y="46" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B" data-i18n="svg4_2">Formations &amp; N2</text>
+                <text x="288" y="72" font-family="Inter, sans-serif" font-size="9.5" fill="#334155" data-i18n="svg4_3">✓ Formations clients FR / EN</text>
+                <text x="288" y="92" font-family="Inter, sans-serif" font-size="9.5" fill="#334155" data-i18n="svg4_4">✓ Équipes en France &amp; Inde</text>
+                <text x="288" y="112" font-family="Inter, sans-serif" font-size="9.5" fill="#334155" data-i18n="svg4_5">✓ Support N2 FR / EN / ES</text>
+                <text x="288" y="132" font-family="Inter, sans-serif" font-size="9.5" fill="#334155" data-i18n="svg4_6">✓ Admin Linux On-Prem / SaaS</text>
               </svg>
             </div>
           </div>
           <div class="case-body">
-            <span class="case-kicker">04 &bull; Éditeur Logiciel WebSIG (Ciril GROUP)</span>
-            <h3>Formations internationales, audit PostGIS et gabarits WebSIG</h3>
+            <span class="case-kicker" data-i18n="c4_k">04 • Éditeur Logiciel WebSIG (Ciril GROUP)</span>
+            <h3 data-i18n="c4_h3">Formations internationales, audit PostGIS et gabarits WebSIG</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> accompagner des collectivités, syndicats d'énergie, bureaux d'études et équipes internationales sur la montée en compétence et le maintien en condition opérationnelle d'environnements WebSIG critiques.</div>
-              <div><strong>Stack &amp; architecture :</strong> solution WebSIG (réseaux, urbanisme, générateur), audit <strong>PostGIS / FME</strong>, modèles d'impression <strong>HTML / Mustache</strong>, JavaScript, administration système Linux et support N2 trilingue (FR/EN/ES).</div>
-              <div><strong>Résultat :</strong> formations animées en français et en anglais (dont clients en Inde), traduction de supports et d'environnements web, résolution d'incidents complexes et transfert de compétences durable.</div>
+              <div data-i18n-html="c4_p"><strong>Problème :</strong> accompagner des collectivités, syndicats d'énergie, bureaux d'études et équipes internationales sur la montée en compétence et le maintien en condition opérationnelle d'environnements WebSIG critiques.</div>
+              <div data-i18n-html="c4_s"><strong>Stack &amp; architecture :</strong> solution WebSIG (réseaux, urbanisme, générateur), audit <strong>PostGIS / FME</strong>, modèles d'impression <strong>HTML / Mustache</strong>, JavaScript, administration système Linux et support N2 trilingue (FR/EN/ES).</div>
+              <div data-i18n-html="c4_r"><strong>Résultat :</strong> formations animées en français et en anglais (dont clients en Inde), traduction de supports et d'environnements web, résolution d'incidents complexes et transfert de compétences durable.</div>
             </div>
             <div class="tags-row">
               <span class="tag">WebSIG</span><span class="tag">PostGIS / FME</span><span class="tag">HTML / Mustache</span><span class="tag">Linux</span><span class="tag">FR / EN / ES</span>
@@ -648,28 +704,28 @@
                 <path d="M40 130 C75 75, 110 110, 155 60 C180 42, 200 55, 220 42" stroke="#0F5C78" stroke-width="3" fill="none"/>
                 <polygon points="55,48 115,40 125,84 62,92" fill="rgba(22,121,75,0.28)" stroke="#16794B" stroke-width="1.4"/>
                 <polygon points="135,96 205,86 212,138 142,144" fill="rgba(200,83,30,0.22)" stroke="#C8531E" stroke-width="1.4"/>
-                <text x="89" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#14532D">Trame verte</text>
-                <text x="174" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#9A3412">Suivi ZAN</text>
+                <text x="89" y="70" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#14532D" data-i18n="svg5_1">Trame verte</text>
+                <text x="174" y="118" text-anchor="middle" font-family="Inter, sans-serif" font-size="8.8" font-weight="700" fill="#9A3412" data-i18n="svg5_2">Suivi ZAN</text>
 
                 <rect x="252" y="18" width="204" height="144" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
-                <text x="268" y="45" font-family="Inter, sans-serif" font-size="11" font-weight="700" fill="#15202B">Double mission collectivité</text>
-                <text x="268" y="72" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">• Observatoire foncier Loi ZAN</text>
-                <text x="268" y="92" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">• Télédétection végétation urbaine</text>
-                <text x="268" y="112" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">• Ateliers Microsoft 365 / Teams</text>
-                <text x="268" y="132" font-family="Inter, sans-serif" font-size="9.5" fill="#334155">• Azure AD &amp; Référent RGPD</text>
+                <text x="268" y="45" font-family="Inter, sans-serif" font-size="10.5" font-weight="700" fill="#15202B" data-i18n="svg5_3">Double mission collectivité</text>
+                <text x="268" y="72" font-family="Inter, sans-serif" font-size="9.2" fill="#334155" data-i18n="svg5_4">• Observatoire foncier Loi ZAN</text>
+                <text x="268" y="92" font-family="Inter, sans-serif" font-size="9.2" fill="#334155" data-i18n="svg5_5">• Télédétection végétation urbaine</text>
+                <text x="268" y="112" font-family="Inter, sans-serif" font-size="9.2" fill="#334155" data-i18n="svg5_6">• Ateliers Microsoft 365 / Teams</text>
+                <text x="268" y="132" font-family="Inter, sans-serif" font-size="9.2" fill="#334155" data-i18n="svg5_7">• Azure AD &amp; Référent RGPD</text>
               </svg>
             </div>
           </div>
           <div class="case-body">
-            <span class="case-kicker">05 &bull; Collectivité Territoriale (CC Saint-Méen Montauban)</span>
-            <h3>Observatoire foncier Loi ZAN, ateliers M365 et gouvernance RGPD</h3>
+            <span class="case-kicker" data-i18n="c5_k">05 • Collectivité Territoriale (CC Saint-Méen Montauban)</span>
+            <h3 data-i18n="c5_h3">Observatoire foncier Loi ZAN, ateliers M365 et gouvernance RGPD</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> doter une intercommunalité d'indicateurs spatiaux fiables (sobriété foncière ZAN, végétation urbaine) tout en sécurisant les pratiques numériques et la conformité RGPD des agents.</div>
-              <div><strong>Stack &amp; architecture :</strong> WebSIG, QGIS, télédétection de la végétation urbaine, administration <strong>Azure AD</strong>, ateliers <strong>Microsoft 365 / Teams</strong> et utilitaire maison de protection des données sur postes publics.</div>
-              <div><strong>Résultat :</strong> observatoire de consommation foncière opérationnel, montée en compétence des agents et mise en conformité des terminaux publics.</div>
+              <div data-i18n-html="c5_p"><strong>Problème :</strong> doter une intercommunalité d'indicateurs spatiaux fiables (sobriété foncière ZAN, végétation urbaine) tout en sécurisant les pratiques numériques et la conformité RGPD des agents.</div>
+              <div data-i18n-html="c5_s"><strong>Stack &amp; architecture :</strong> WebSIG, QGIS, télédétection de la végétation urbaine, administration <strong>Azure AD</strong>, ateliers <strong>Microsoft 365 / Teams</strong> et utilitaire maison de protection des données sur postes publics.</div>
+              <div data-i18n-html="c5_r"><strong>Résultat :</strong> observatoire de consommation foncière opérationnel, montée en compétence des agents et mise en conformité des terminaux publics.</div>
             </div>
             <div class="tags-row">
-              <span class="tag">Loi ZAN</span><span class="tag">WebSIG</span><span class="tag">Microsoft 365</span><span class="tag">Azure AD</span><span class="tag">RGPD</span>
+              <span class="tag" data-i18n="tag_zan">Loi ZAN</span><span class="tag">WebSIG</span><span class="tag">Microsoft 365</span><span class="tag">Azure AD</span><span class="tag" data-i18n="tag_gdpr">RGPD</span>
             </div>
           </div>
         </article>
@@ -677,21 +733,21 @@
         <!-- Étude 6 : CNRS LETG Brésil -->
         <article class="case-card featured map-single" data-case-cat="sig">
           <div class="case-visual case-visual-map">
-            <figure data-zoom-src="assets/img/mato-grosso-lst-anim.gif" data-zoom-title="Évolution diachronique des îlots de chaleur urbains à Alta Floresta, Mato Grosso (série satellite 30 ans, CNRS LETG)" role="button" tabindex="0">
+            <figure data-zoom-src="assets/img/mato-grosso-lst-anim.gif" data-zoom-title="Évolution diachronique des îlots de chaleur urbains à Alta Floresta, Mato Grosso (série satellite 30 ans, CNRS LETG)" data-i18n-zoom="c6_z" role="button" tabindex="0">
               <img src="assets/img/mato-grosso-lst-anim.gif" loading="lazy" alt="Animation diachronique des anomalies thermiques de surface à Alta Floresta, Mato Grosso (CNRS LETG)" />
-              <figcaption>Série thermique 30 ans, Mato Grosso (clic pour agrandir)</figcaption>
+              <figcaption data-i18n="c6_cap">Série thermique 30 ans, Mato Grosso (clic pour agrandir)</figcaption>
             </figure>
           </div>
           <div class="case-body">
-            <span class="case-kicker">06 &bull; Recherche CNRS LETG Rennes (Mission Brésil)</span>
-            <h3>Télédétection climatique et îlots de chaleur en Amazonie (Mato Grosso)</h3>
+            <span class="case-kicker" data-i18n="c6_k">06 • Recherche CNRS LETG Rennes (Mission Brésil)</span>
+            <h3 data-i18n="c6_h3">Télédétection climatique et îlots de chaleur en Amazonie (Mato Grosso)</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> quantifier l'évolution sur 30 ans des îlots de chaleur urbains en milieu tropical face à la transformation de l'occupation du sol.</div>
-              <div><strong>Stack &amp; architecture :</strong> scripts <strong>Python</strong> d'analyse statistique de séries météorologiques tabulaires et de 30 ans d'images satellites (température de surface), complétés par l'installation et l'inspection in-situ de stations météo à Alta Floresta (Brésil).</div>
-              <div><strong>Résultat :</strong> jeu de données diachroniques calibré croisant mesures terrain et télédétection dans le cadre du Master TELENVI (Mention).</div>
+              <div data-i18n-html="c6_p"><strong>Problème :</strong> quantifier l'évolution sur 30 ans des îlots de chaleur urbains en milieu tropical face à la transformation de l'occupation du sol.</div>
+              <div data-i18n-html="c6_s"><strong>Stack &amp; architecture :</strong> scripts <strong>Python</strong> d'analyse statistique de séries météorologiques tabulaires et de 30 ans d'images satellites (température de surface), complétés par l'installation et l'inspection in-situ de stations météo à Alta Floresta (Brésil).</div>
+              <div data-i18n-html="c6_r"><strong>Résultat :</strong> jeu de données diachroniques calibré croisant mesures terrain et télédétection dans le cadre du Master TELENVI (Mention).</div>
             </div>
             <div class="tags-row">
-              <span class="tag">Python</span><span class="tag">Télédétection 30 ans</span><span class="tag">Stations météo</span><span class="tag">CNRS LETG</span><span class="tag">Mato Grosso</span>
+              <span class="tag">Python</span><span class="tag" data-i18n="tag_rs30">Télédétection 30 ans</span><span class="tag" data-i18n="tag_wx">Stations météo</span><span class="tag">CNRS LETG</span><span class="tag">Mato Grosso</span>
             </div>
           </div>
         </article>
@@ -700,11 +756,11 @@
         <article class="case-card featured fire-study" data-case-cat="sig">
           <div class="case-visual fire-visual">
             <div class="fire-tabs" role="tablist" aria-label="Sélectionner une carte d'incendie dNBR">
-              <button type="button" class="fire-tab" data-fire-view="var-0724">Var : 24 juil.</button>
-              <button type="button" class="fire-tab" data-fire-view="var-0727">Var : 27 juil.</button>
-              <button type="button" class="fire-tab active" data-fire-view="var-0801">Var : 1er août</button>
-              <button type="button" class="fire-tab" data-fire-view="var-stats">Stats Var</button>
-              <button type="button" class="fire-tab" data-fire-view="gironde">Gironde : 26 juil.</button>
+              <button type="button" class="fire-tab" data-fire-view="var-0724" data-i18n="ft_1">Var : 24 juil.</button>
+              <button type="button" class="fire-tab" data-fire-view="var-0727" data-i18n="ft_2">Var : 27 juil.</button>
+              <button type="button" class="fire-tab active" data-fire-view="var-0801" data-i18n="ft_3">Var : 1er août</button>
+              <button type="button" class="fire-tab" data-fire-view="var-stats" data-i18n="ft_4">Stats Var</button>
+              <button type="button" class="fire-tab" data-fire-view="gironde" data-i18n="ft_5">Gironde : 26 juil.</button>
               <button type="button" class="fire-play-btn" id="fire-play-btn" title="Animer la progression de l'incendie du Var">▶ Animer le Var</button>
             </div>
 
@@ -728,20 +784,20 @@
           </div>
 
           <div class="case-body">
-            <span class="case-kicker">07 &bull; Télédétection &amp; Python Environnemental (Sentinel-2)</span>
-            <h3>Cartographie de sévérité d'incendies (dNBR) : suivis Var et Gironde 2026</h3>
+            <span class="case-kicker" data-i18n="c7_k">07 • Télédétection &amp; Python Environnemental (Sentinel-2)</span>
+            <h3 data-i18n="c7_h3">Cartographie de sévérité d'incendies (dNBR) : suivis Var et Gironde 2026</h3>
             <div class="psr-list">
-              <div><strong>Problème :</strong> aller au-delà des chiffres bruts de « surface parcourue » annoncés lors des grands feux (qui mélangent litière roussie et forêt calcinée) afin de qualifier la sévérité réelle par zone, donnée clé pour la régénération forestière.</div>
-              <div><strong>Stack &amp; méthode :</strong> comparaison d'images satellites <strong>Sentinel-2 (L2A)</strong> pré et post-incendie en Python (<strong>SentinelHub, NumPy, Rasterio, Matplotlib</strong>), calcul de l'indice spectral <code>dNBR</code> (bandes PIR / SWIR), classification normalisée et prise en compte des zones masquées par les nuages.</div>
-              <div><strong>Résultats clés :</strong> suivi multi-dates de la reprise du feu dans le <strong>Var</strong> (2 608 ha le 24/07 → 3 819 ha le 27/07 → <strong>5 446 ha</strong> le 01/08, dont 60 % en sévérité modérée-haute ou haute) et analyse de la <strong>Gironde</strong> (21 → 26/07 : au moins <strong>31 235 ha</strong> parcourus dont <strong>9 354 ha</strong> détruits, hors 70 517 ha sous les nuages).</div>
+              <div data-i18n-html="c7_p"><strong>Problème :</strong> aller au-delà des chiffres bruts de « surface parcourue » annoncés lors des grands feux (qui mélangent litière roussie et forêt calcinée) afin de qualifier la sévérité réelle par zone, donnée clé pour la régénération forestière.</div>
+              <div data-i18n-html="c7_s"><strong>Stack &amp; méthode :</strong> comparaison d'images satellites <strong>Sentinel-2 (L2A)</strong> pré et post-incendie en Python (<strong>SentinelHub, NumPy, Rasterio, Matplotlib</strong>), calcul de l'indice spectral <code>dNBR</code> (bandes PIR / SWIR), classification normalisée et prise en compte des zones masquées par les nuages.</div>
+              <div data-i18n-html="c7_r"><strong>Résultats clés :</strong> suivi multi-dates de la reprise du feu dans le <strong>Var</strong> (2 608 ha le 24/07 → 3 819 ha le 27/07 → <strong>5 446 ha</strong> le 01/08, dont 60 % en sévérité modérée-haute ou haute) et analyse de la <strong>Gironde</strong> (21 → 26/07 : au moins <strong>31 235 ha</strong> parcourus dont <strong>9 354 ha</strong> détruits, hors 70 517 ha sous les nuages).</div>
             </div>
 
             <div class="dnbr-scale">
-              <span class="dnbr-scale-title">Lecture de l'indice dNBR (&times; 1000)</span>
-              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FACC15;"></span><span><strong>100 à 270 (Faible) :</strong> feu rapide au sol (litière, herbes sèches), canopée verte intacte.</span></div>
-              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FB923C;"></span><span><strong>270 à 440 (Modérée) :</strong> sous-bois et maquis détruits, survie partielle des arbres (chênes-lièges protégés par leur écorce).</span></div>
-              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#EF4444;"></span><span><strong>440 à 660 (Modérée-forte) :</strong> atteinte majeure des houppiers résineux, mortalité élevée à moyen terme.</span></div>
-              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#D900D9;"></span><span><strong>&gt; 660 (Haute / destruction totale) :</strong> végétation anéantie du sol à la canopée, sol minéral à nu et cendres sèches (pics 1000 à 1300).</span></div>
+              <span class="dnbr-scale-title" data-i18n="dnbr_t">Lecture de l'indice dNBR (× 1000)</span>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FACC15;"></span><span data-i18n-html="dnbr_1"><strong>100 à 270 (Faible) :</strong> feu rapide au sol (litière, herbes sèches), canopée verte intacte.</span></div>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#FB923C;"></span><span data-i18n-html="dnbr_2"><strong>270 à 440 (Modérée) :</strong> sous-bois et maquis détruits, survie partielle des arbres (chênes-lièges protégés par leur écorce).</span></div>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#EF4444;"></span><span data-i18n-html="dnbr_3"><strong>440 à 660 (Modérée-forte) :</strong> atteinte majeure des houppiers résineux, mortalité élevée à moyen terme.</span></div>
+              <div class="dnbr-row"><span class="dnbr-swatch" style="background:#D900D9;"></span><span data-i18n-html="dnbr_4"><strong>&gt; 660 (Haute / destruction totale) :</strong> végétation anéantie du sol à la canopée, sol minéral à nu et cendres sèches (pics 1000 à 1300).</span></div>
             </div>
 
             <div class="tags-row">
@@ -754,18 +810,18 @@
       <!-- Encart Lab & Veille Ingénierie -->
       <div class="lab-box">
         <div>
-          <span class="hero-aside-kicker">Lab &amp; veille ingénierie</span>
-          <h3>Approche first-principles : système, physique et résilience</h3>
-          <p>Au-delà des outils métiers, j'explore les couches basses (spectre radio, antennes, réseaux décentralisés) pour concevoir des architectures fiables quand les réseaux standards tombent.</p>
+          <span class="hero-aside-kicker" data-i18n="lab_k">Lab &amp; veille ingénierie</span>
+          <h3 data-i18n="lab_h3">Approche first-principles : système, physique et résilience</h3>
+          <p data-i18n="lab_p">Au-delà des outils métiers, j'explore les couches basses (spectre radio, antennes, réseaux décentralisés) pour concevoir des architectures fiables quand les réseaux standards tombent.</p>
         </div>
         <div class="lab-items">
           <div class="lab-card">
-            <strong>Radiofréquences &amp; SDR</strong>
-            <span>Monitoring VHF/UHF, décodage ACARS / VDL2 et réception de satellites météo LEO (RTL-SDR Blog V4, SpyServer sur Raspberry Pi Zero 2 W, mesures d'antennes au NanoVNA).</span>
+            <strong data-i18n="lab_1_t">Radiofréquences &amp; SDR</strong>
+            <span data-i18n="lab_1_d">Monitoring VHF/UHF, décodage ACARS / VDL2 et réception de satellites météo LEO (RTL-SDR Blog V4, SpyServer sur Raspberry Pi Zero 2 W, mesures d'antennes au NanoVNA).</span>
           </div>
           <div class="lab-card">
-            <strong>Protocoles résilients hors-réseau</strong>
-            <span>Expérimentation de réseaux maillés et cryptographiques décentralisés sans infrastructure centrale : Reticulum, Meshtastic et MeshCore.</span>
+            <strong data-i18n="lab_2_t">Protocoles résilients hors-réseau</strong>
+            <span data-i18n="lab_2_d">Expérimentation de réseaux maillés et cryptographiques décentralisés sans infrastructure centrale : Reticulum, Meshtastic et MeshCore.</span>
           </div>
         </div>
       </div>
@@ -776,22 +832,22 @@
   <section id="parcours">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Stack technique &amp; parcours</span>
-        <h2>Compétences opérationnelles, trajectoire et langues</h2>
+        <span class="section-kicker" data-i18n="bio_kicker">Stack technique &amp; parcours</span>
+        <h2 data-i18n="bio_h2">Compétences opérationnelles, trajectoire et langues</h2>
       </div>
 
       <!-- Matrice 4 blocs -->
       <div class="stack-grid">
         <div class="stack-card">
-          <h3>SIG &amp; télédétection</h3>
+          <h3 data-i18n="st_1">SIG &amp; télédétection</h3>
           <div class="stack-pills">
             <span class="tag">QGIS</span><span class="tag">PyQGIS</span><span class="tag">WebSIG</span>
             <span class="tag">FME</span><span class="tag">GDAL / Rasterio</span><span class="tag">.pmtiles</span>
-            <span class="tag">Sentinel-2</span><span class="tag">Cartographie</span>
+            <span class="tag">Sentinel-2</span><span class="tag" data-i18n="tag_carto">Cartographie</span>
           </div>
         </div>
         <div class="stack-card">
-          <h3>Data, dev &amp; web</h3>
+          <h3 data-i18n="st_2">Data, dev &amp; web</h3>
           <div class="stack-pills">
             <span class="tag">Python</span><span class="tag">Pandas / GeoPandas</span>
             <span class="tag">PostgreSQL / PostGIS</span><span class="tag">SQLite</span><span class="tag">JavaScript</span>
@@ -799,18 +855,18 @@
           </div>
         </div>
         <div class="stack-card">
-          <h3>IA locale &amp; conformité</h3>
+          <h3 data-i18n="st_3">IA locale &amp; conformité</h3>
           <div class="stack-pills">
             <span class="tag">Ollama</span><span class="tag">ChromaDB</span>
-            <span class="tag">Architectures RAG</span><span class="tag">Prompting métier</span><span class="tag">Gouvernance RGPD</span>
+            <span class="tag" data-i18n="tag_rag_arch">Architectures RAG</span><span class="tag" data-i18n="tag_prompt">Prompting métier</span><span class="tag" data-i18n="tag_gdpr_gov">Gouvernance RGPD</span>
           </div>
         </div>
         <div class="stack-card">
-          <h3>IoT, hardware &amp; radio</h3>
+          <h3 data-i18n="st_4">IoT, hardware &amp; radio</h3>
           <div class="stack-pills">
             <span class="tag">C++ / Arduino</span><span class="tag">RadioLib</span><span class="tag">LoRa 868 MHz</span>
             <span class="tag">Heltec T114 / V3</span><span class="tag">RAK4631</span><span class="tag">Reticulum</span>
-            <span class="tag">RTL-SDR</span><span class="tag">NanoVNA</span><span class="tag">Solaire autonome</span>
+            <span class="tag">RTL-SDR</span><span class="tag">NanoVNA</span><span class="tag" data-i18n="tag_solar">Solaire autonome</span>
           </div>
         </div>
       </div>
@@ -818,64 +874,64 @@
       <!-- Parcours + Diplômes & Langues -->
       <div class="bio-grid">
         <div class="bio-panel">
-          <h3>Parcours synthétique</h3>
+          <h3 data-i18n="tl_h3">Parcours synthétique</h3>
           <div class="timeline">
             <div class="tl-item current">
-              <span class="tl-date">2027 – Présent</span>
-              <strong>Entrepreneur indépendant (Astrolabe CAE) &amp; Fondateur de Kornati</strong>
-              <span>Missions SIG / Data Python, déploiement d'IA locale RAG, formations techniques FR/EN et télémétrie solaire LoRa off-grid.</span>
+              <span class="tl-date" data-i18n="tl_1_date">2027 – Présent</span>
+              <strong data-i18n="tl_1_t">Entrepreneur indépendant (Astrolabe CAE) &amp; Fondateur de Kornati</strong>
+              <span data-i18n="tl_1_d">Missions SIG / Data Python, déploiement d'IA locale RAG, formations techniques FR/EN et télémétrie solaire LoRa off-grid.</span>
             </div>
             <div class="tl-item">
-              <span class="tl-date">Nov. 2024 – Juil. 2026</span>
-              <strong>Spécialiste WebSIG &amp; Formateur logiciel &bull; Ciril GROUP</strong>
-              <span>Formations clients FR/EN (France &amp; Inde), support N2 FR/EN/ES, audit PostGIS/FME, gabarits HTML/Mustache et administration Linux.</span>
+              <span class="tl-date" data-i18n="tl_2_date">Nov. 2024 – Juil. 2026</span>
+              <strong data-i18n="tl_2_t">Spécialiste WebSIG &amp; Formateur logiciel • Ciril GROUP</strong>
+              <span data-i18n="tl_2_d">Formations clients FR/EN (France &amp; Inde), support N2 FR/EN/ES, audit PostGIS/FME, gabarits HTML/Mustache et administration Linux.</span>
             </div>
             <div class="tl-item">
-              <span class="tl-date">Août 2024 – Oct. 2024</span>
-              <strong>Ingénieur Technico-Commercial &amp; Formation SaaS GES &bull; TK'Blue Agency</strong>
-              <span>Accompagnement chargeurs et transporteurs au reporting GES / Bilan Carbone, support technique et traduction de documentations FR/EN.</span>
+              <span class="tl-date" data-i18n="tl_3_date">Août 2024 – Oct. 2024</span>
+              <strong data-i18n="tl_3_t">Ingénieur Technico-Commercial &amp; Formation SaaS GES • TK'Blue Agency</strong>
+              <span data-i18n="tl_3_d">Accompagnement chargeurs et transporteurs au reporting GES / Bilan Carbone, support technique et traduction de documentations FR/EN.</span>
             </div>
             <div class="tl-item">
-              <span class="tl-date">Fév. 2023 – Août 2024</span>
-              <strong>Spécialiste SIG, Informatique &amp; Référent RGPD &bull; CC Saint-Méen Montauban</strong>
-              <span>Observatoire foncier Loi ZAN, télédétection végétation urbaine, ateliers Microsoft 365 / Teams, Azure AD et protection postes publics.</span>
+              <span class="tl-date" data-i18n="tl_4_date">Fév. 2023 – Août 2024</span>
+              <strong data-i18n="tl_4_t">Spécialiste SIG, Informatique &amp; Référent RGPD • CC Saint-Méen Montauban</strong>
+              <span data-i18n="tl_4_d">Observatoire foncier Loi ZAN, télédétection végétation urbaine, ateliers Microsoft 365 / Teams, Azure AD et protection postes publics.</span>
             </div>
             <div class="tl-item">
-              <span class="tl-date">2022 (6 mois)</span>
-              <strong>Chercheur stagiaire en télédétection &bull; CNRS LETG Rennes (mission Brésil)</strong>
-              <span>Analyse Python de 30 ans d'images satellites sur les îlots de chaleur urbains et installation de stations météo au Mato Grosso.</span>
+              <span class="tl-date" data-i18n="tl_5_date">2022 (6 mois)</span>
+              <strong data-i18n="tl_5_t">Chercheur stagiaire en télédétection • CNRS LETG Rennes (mission Brésil)</strong>
+              <span data-i18n="tl_5_d">Analyse Python de 30 ans d'images satellites sur les îlots de chaleur urbains et installation de stations météo au Mato Grosso.</span>
             </div>
           </div>
         </div>
 
         <div class="bio-panel">
-          <h3>Diplômes clés</h3>
+          <h3 data-i18n="edu_h3">Diplômes clés</h3>
           <ul class="edu-list">
-            <li>
+            <li data-i18n-html="edu_1">
               <strong>POE Développeur Full Stack</strong>
               ENI École Informatique (2022 – 2023)
             </li>
-            <li>
+            <li data-i18n-html="edu_2">
               <strong>Master Télédétection &amp; Environnement (GAED TELENVI, Mention)</strong>
               Université Rennes 2 &amp; Institut Agro Rennes-Angers (2020 – 2022)
             </li>
-            <li>
+            <li data-i18n-html="edu_3">
               <strong>Master Langues &amp; Sociétés : Les Amériques</strong>
               Université Rennes 2 (2018 – 2020)
             </li>
-            <li>
+            <li data-i18n-html="edu_4">
               <strong>Licence LLCER Anglais + semestre universitaire au Québec (UQTR)</strong>
               Université Rennes 2 &amp; Université du Québec à Trois-Rivières
             </li>
           </ul>
 
-          <h3 style="margin-bottom:10px;">Langues en contexte professionnel</h3>
+          <h3 style="margin-bottom:10px;" data-i18n="langs_h3">Langues en contexte professionnel</h3>
           <div class="lang-grid">
-            <div class="lang-chip"><strong>Français</strong><span>Natif</span></div>
-            <div class="lang-chip"><strong>Anglais</strong><span>Bilingue (formations &amp; docs int.)</span></div>
-            <div class="lang-chip"><strong>Espagnol</strong><span>Professionnel (support N2)</span></div>
-            <div class="lang-chip"><strong>Portugais</strong><span>Notions (A2, en progression)</span></div>
-            <div class="lang-chip"><strong>Russe</strong><span>Notions (A2)</span></div>
+            <div class="lang-chip"><strong data-i18n="lg_fr_n">Français</strong><span data-i18n="lg_fr_l">Natif</span></div>
+            <div class="lang-chip"><strong data-i18n="lg_en_n">Anglais</strong><span data-i18n="lg_en_l">Bilingue (formations &amp; docs int.)</span></div>
+            <div class="lang-chip"><strong data-i18n="lg_es_n">Espagnol</strong><span data-i18n="lg_es_l">Professionnel (support N2)</span></div>
+            <div class="lang-chip"><strong data-i18n="lg_pt_n">Portugais</strong><span data-i18n="lg_pt_l">Notions (A2, en progression)</span></div>
+            <div class="lang-chip"><strong data-i18n="lg_ru_n">Russe</strong><span data-i18n="lg_ru_l">Notions (A2)</span></div>
           </div>
         </div>
       </div>
@@ -886,9 +942,9 @@
   <section id="contact" class="section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Travailler ensemble</span>
-        <h2>Cadre B2B sécurisé et prise de contact directe</h2>
-        <p class="section-sub">
+        <span class="section-kicker" data-i18n="cnt_kicker">Travailler ensemble</span>
+        <h2 data-i18n="cnt_h2">Cadre B2B sécurisé et prise de contact directe</h2>
+        <p class="section-sub" data-i18n="cnt_sub">
           Tarification sur devis selon le format (régie, forfait ou vacation de formation). Réponse directe sous 24 à 48h ouvrées.
         </p>
       </div>
@@ -897,25 +953,25 @@
         <div class="b2b-box">
           <!-- Module interactif #3 : Disponibilité & Agenda -->
           <div class="avail-banner">
-            <strong>● Disponible dès janvier 2027 pour missions et vacations</strong>
-            <p>Un premier échange visio de 20 minutes pour cadrer votre besoin, vérifier la faisabilité technique et estimer le format adapté.</p>
-            <button type="button" class="btn btn-primary btn-sm" onclick="preselectSubject('Mission SIG / Python / PostGIS', 'Échange visio 20 min'); document.getElementById('nom').focus();">
+            <strong data-i18n="av_t">● Disponible dès janvier 2027 pour missions et vacations</strong>
+            <p data-i18n="av_p">Un premier échange visio de 20 minutes pour cadrer votre besoin, vérifier la faisabilité technique et estimer le format adapté.</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="preselectSubject('Mission SIG / Python / PostGIS', 'Échange visio 20 min'); document.getElementById('nom').focus();" data-i18n="av_btn">
               Demander un créneau visio (20 min)
             </button>
           </div>
 
           <ul class="b2b-facts">
-            <li><strong>Statut &amp; facturation B2B :</strong> activité portée par <strong>Astrolabe CAE</strong> (Rennes, SIRET <span class="mono">851 726 588 00029</span>), contrat CAPE à compter du 1er janvier 2027. Devis et factures B2B standards avec TVA récupérable, aucun risque de requalification.</li>
-            <li><strong>Assurances &amp; certifications :</strong> <strong>RC Pro Hiscox</strong> couvrant le conseil, la formation et les matériels électroniques ; <strong>certification Qualiopi</strong> via la coopérative pour les organismes de formation et financements OPCO.</li>
-            <li><strong>Modalités d'intervention :</strong> régie (sur site ou distanciel), forfait sur cahier des charges, ou vacations de formation (journée / demi-journée).</li>
-            <li><strong>Mobilité :</strong> basé à Rennes (35), déplacements Grand Ouest et interventions à distance en France et à l'international (FR/EN).</li>
+            <li data-i18n-html="b2b_1"><strong>Statut &amp; facturation B2B :</strong> activité portée par <strong>Astrolabe CAE</strong> (Rennes, SIRET <span class="mono">851 726 588 00029</span>), contrat CAPE à compter du 1er janvier 2027. Devis et factures B2B standards avec TVA récupérable, aucun risque de requalification.</li>
+            <li data-i18n-html="b2b_2"><strong>Assurances &amp; certifications :</strong> <strong>RC Pro Hiscox</strong> couvrant le conseil, la formation et les matériels électroniques ; <strong>certification Qualiopi</strong> via la coopérative pour les organismes de formation et financements OPCO.</li>
+            <li data-i18n-html="b2b_3"><strong>Modalités d'intervention :</strong> régie (sur site ou distanciel), forfait sur cahier des charges, ou vacations de formation (journée / demi-journée).</li>
+            <li data-i18n-html="b2b_4"><strong>Mobilité :</strong> basé à Rennes (35), déplacements Grand Ouest et interventions à distance en France et à l'international (FR/EN).</li>
           </ul>
 
           <div class="direct-links">
-            <div>Email : <a href="mailto:christopher.crovetto@hotmail.com">christopher.crovetto@hotmail.com</a></div>
+            <div><span data-i18n="dl_email">Email :</span> <a href="mailto:christopher.crovetto@hotmail.com">christopher.crovetto@hotmail.com</a></div>
             <div>LinkedIn : <a href="https://www.linkedin.com/in/christopher-crovetto-geo" target="_blank" rel="noopener noreferrer">linkedin.com/in/christopher-crovetto-geo ↗</a></div>
             <div>GitHub : <a href="https://github.com/christopher-crovetto" target="_blank" rel="noopener noreferrer">github.com/christopher-crovetto ↗</a></div>
-            <div>Télémétrie LoRa : <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer">kornati.github.io ↗</a></div>
+            <div><span data-i18n="dl_lora">Télémétrie LoRa :</span> <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer">kornati.github.io ↗</a></div>
           </div>
         </div>
 
@@ -927,62 +983,62 @@
 
           <div class="form-row">
             <div class="field">
-              <label for="nom">Nom et prénom *</label>
-              <input type="text" id="nom" name="nom" required placeholder="Camille Laurent" />
+              <label for="nom" data-i18n="f_nom_l">Nom et prénom *</label>
+              <input type="text" id="nom" name="nom" required placeholder="Camille Laurent" data-i18n-placeholder="f_nom_ph" />
             </div>
             <div class="field">
-              <label for="organisation">Entreprise / organisme / collectivité</label>
-              <input type="text" id="organisation" name="organisation" placeholder="Bureau d'études, OF, mairie..." />
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="field">
-              <label for="email">Email professionnel *</label>
-              <input type="email" id="email" name="email" required placeholder="vous@organisation.fr" />
-            </div>
-            <div class="field">
-              <label for="telephone">Téléphone (optionnel)</label>
-              <input type="tel" id="telephone" name="telephone" placeholder="+33 6 00 00 00 00" />
+              <label for="organisation" data-i18n="f_org_l">Entreprise / organisme / collectivité</label>
+              <input type="text" id="organisation" name="organisation" placeholder="Bureau d'études, OF, mairie..." data-i18n-placeholder="f_org_ph" />
             </div>
           </div>
 
           <div class="form-row">
             <div class="field">
-              <label for="objet">Objet de votre demande *</label>
+              <label for="email" data-i18n="f_email_l">Email professionnel *</label>
+              <input type="email" id="email" name="email" required placeholder="vous@organisation.fr" data-i18n-placeholder="f_email_ph" />
+            </div>
+            <div class="field">
+              <label for="telephone" data-i18n="f_tel_l">Téléphone (optionnel)</label>
+              <input type="tel" id="telephone" name="telephone" placeholder="+33 6 00 00 00 00" data-i18n-placeholder="f_tel_ph" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="objet" data-i18n="f_obj_l">Objet de votre demande *</label>
               <select id="objet" name="objet" required>
-                <option value="" disabled selected>Sélectionnez un axe...</option>
-                <option value="Mission SIG / Python / PostGIS">Mission SIG / Python / PostGIS</option>
-                <option value="Déploiement IA locale (RAG RGPD)">Déploiement IA locale (RAG RGPD)</option>
-                <option value="Demande de formation (FR/EN)">Demande de formation (FR/EN)</option>
-                <option value="Télémétrie LoRa Kornati">Télémétrie LoRa Kornati</option>
-                <option value="Autre besoin Data / Géomatique">Autre besoin Data / Géomatique</option>
+                <option value="" disabled selected data-i18n="f_obj_0">Sélectionnez un axe...</option>
+                <option value="Mission SIG / Python / PostGIS" data-i18n="f_obj_1">Mission SIG / Python / PostGIS</option>
+                <option value="Déploiement IA locale (RAG RGPD)" data-i18n="f_obj_2">Déploiement IA locale (RAG RGPD)</option>
+                <option value="Demande de formation (FR/EN)" data-i18n="f_obj_3">Demande de formation (FR/EN)</option>
+                <option value="Télémétrie LoRa Kornati" data-i18n="f_obj_4">Télémétrie LoRa Kornati</option>
+                <option value="Autre besoin Data / Géomatique" data-i18n="f_obj_5">Autre besoin Data / Géomatique</option>
               </select>
             </div>
             <div class="field">
-              <label for="format">Format envisagé</label>
+              <label for="format" data-i18n="f_fmt_l">Format envisagé</label>
               <select id="format" name="format">
-                <option value="">À définir ensemble</option>
-                <option value="Échange visio 20 min">Échange visio de cadrage (20 min)</option>
-                <option value="Régie (sur site ou distanciel)">Régie (sur site ou distanciel)</option>
-                <option value="Forfait sur cahier des charges">Forfait sur cahier des charges</option>
-                <option value="Vacation formation">Vacation de formation (Qualiopi)</option>
+                <option value="" data-i18n="f_fmt_0">À définir ensemble</option>
+                <option value="Échange visio 20 min" data-i18n="f_fmt_1">Échange visio de cadrage (20 min)</option>
+                <option value="Régie (sur site ou distanciel)" data-i18n="f_fmt_2">Régie (sur site ou distanciel)</option>
+                <option value="Forfait sur cahier des charges" data-i18n="f_fmt_3">Forfait sur cahier des charges</option>
+                <option value="Vacation formation" data-i18n="f_fmt_4">Vacation de formation (Qualiopi)</option>
               </select>
             </div>
           </div>
 
           <div class="field">
-            <label for="message">Décrivez brièvement votre besoin ou vos dates *</label>
-            <textarea id="message" name="message" required placeholder="Contexte, outils utilisés (PostGIS, QGIS, Python, documents à indexer, public à former...) et échéance souhaitée."></textarea>
+            <label for="message" data-i18n="f_msg_l">Décrivez brièvement votre besoin ou vos dates *</label>
+            <textarea id="message" name="message" required placeholder="Contexte, outils utilisés (PostGIS, QGIS, Python, documents à indexer, public à former...) et échéance souhaitée." data-i18n-placeholder="f_msg_ph"></textarea>
           </div>
 
-          <button type="submit" id="submit-btn" class="btn btn-primary" style="width:100%;">
+          <button type="submit" id="submit-btn" class="btn btn-primary" style="width:100%;" data-i18n="f_submit">
             Envoyer ma demande
           </button>
 
           <div id="form-status" class="form-status" role="alert"></div>
 
-          <p class="rgpd-note">
+          <p class="rgpd-note" data-i18n="f_rgpd">
             Vos informations servent uniquement à répondre à votre demande (RGPD). Aucun cookie publicitaire ni traceur tiers n'est déposé sur ce site.
           </p>
         </form>
@@ -993,34 +1049,35 @@
   <!-- ==================== FOOTER ==================== -->
   <footer>
     <div class="container footer-inner">
-      <div>© <span id="year"></span> <strong>Christopher Crovetto</strong> &bull; Ingénierie SIG, Data Python, IA Locale &amp; Télémétrie (Rennes)</div>
+      <div data-i18n-html="ftr_copy">© <span id="year"></span> <strong>Christopher Crovetto</strong> &bull; Ingénierie SIG, Data Python, IA Locale &amp; Télémétrie (Rennes)</div>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/christopher-crovetto-geo" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://github.com/christopher-crovetto" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://kornati.github.io/" target="_blank" rel="noopener noreferrer">Kornati</a>
-        <a id="open-legal">Mentions légales &amp; RGPD</a>
+        <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer">Kornati</a>
+        <a id="open-legal" data-i18n="ftr_legal">Mentions légales &amp; RGPD</a>
       </div>
     </div>
   </footer>
 
   <!-- Modal Mentions Légales -->
   <dialog id="legal-dialog">
-    <h3>Mentions légales et données personnelles</h3>
-    <p><strong>Éditeur :</strong> Christopher Crovetto (Rennes, France), activité portée dans le cadre d'un Contrat d'Appui au Projet d'Entreprise (CAPE) au sein d'Astrolabe CAE (SIRET 851 726 588 00029, Rennes), couverte en RC Pro Hiscox et certifiée Qualiopi pour les actions de formation.</p>
-    <p><strong>Hébergement :</strong> site statique hébergé via GitHub Pages (GitHub, Inc.).</p>
-    <p><strong>Données personnelles (RGPD) :</strong> aucune donnée personnelle n'est cédée ni vendue et aucun cookie publicitaire n'est utilisé. Contact : <a href="mailto:christopher.crovetto@hotmail.com">christopher.crovetto@hotmail.com</a>.</p>
-    <button type="button" class="btn btn-outline btn-sm" id="close-legal" style="margin-top:10px;">Fermer</button>
+    <h3 data-i18n="leg_h3">Mentions légales et données personnelles</h3>
+    <p data-i18n-html="leg_p1"><strong>Éditeur :</strong> Christopher Crovetto (Rennes, France), activité portée dans le cadre d'un Contrat d'Appui au Projet d'Entreprise (CAPE) au sein d'Astrolabe CAE (SIRET 851 726 588 00029, Rennes), couverte en RC Pro Hiscox et certifiée Qualiopi pour les actions de formation.</p>
+    <p data-i18n-html="leg_p2"><strong>Hébergement :</strong> site statique hébergé via GitHub Pages (GitHub, Inc.).</p>
+    <p data-i18n-html="leg_p3"><strong>Données personnelles (RGPD) :</strong> aucune donnée personnelle n'est cédée ni vendue et aucun cookie publicitaire n'est utilisé. Contact : <a href="mailto:christopher.crovetto@hotmail.com">christopher.crovetto@hotmail.com</a>.</p>
+    <button type="button" class="btn btn-outline btn-sm" id="close-legal" style="margin-top:10px;" data-i18n="leg_close">Fermer</button>
   </dialog>
 
   <!-- Lightbox visuels -->
-  <dialog id="lightbox-dialog" class="lightbox" aria-label="Aperçu agrandi">
+  <dialog id="lightbox-dialog" class="lightbox" aria-label="Aperçu agrandi" data-i18n-aria="lb_aria">
     <div class="lightbox-top">
       <strong id="lightbox-title"></strong>
-      <button type="button" class="btn btn-outline btn-sm" id="lightbox-close">Fermer (Échap)</button>
+      <button type="button" class="btn btn-outline btn-sm" id="lightbox-close" data-i18n="lb_close">Fermer (Échap)</button>
     </div>
     <img id="lightbox-img" src="" alt="" />
   </dialog>
 
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
