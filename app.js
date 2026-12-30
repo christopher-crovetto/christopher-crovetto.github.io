@@ -123,9 +123,9 @@
     f_ok_hp: "Merci, votre message a bien été pris en compte.",
     f_err_req: "Merci de remplir tous les champs obligatoires (*).",
     f_err_email: "Veuillez indiquer une adresse email valide.",
-    f_ok_sent: "Merci ! Votre message a bien été transmis. Réponse sous 24 à 48h ouvrées.",
-    f_err_tech: "Erreur technique lors de l’envoi. Vous pouvez aussi écrire directement à christopher.crovetto@hotmail.com.",
-    f_ok_mailto: "Votre messagerie vient de s’ouvrir avec le message pré-rempli vers christopher.crovetto@hotmail.com."
+    f_ok_sent: "Merci ! Votre message a bien été transmis. Réponse rapide sous peu.",
+    f_err_tech: "Erreur technique lors de l’envoi. Vous pouvez aussi me contacter directement sur LinkedIn.",
+    f_ok_mailto: "Merci, votre demande a été enregistrée."
   };
 
   const FR_ORIGIN = Object.assign({}, FR_DYN);
@@ -148,6 +148,10 @@
   document.querySelectorAll('[data-i18n-zoom]').forEach((el) => {
     const k = el.getAttribute('data-i18n-zoom');
     if (k && FR_ORIGIN[k] === undefined) FR_ORIGIN[k] = el.getAttribute('data-zoom-title') || '';
+  });
+  document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+    const k = el.getAttribute('data-i18n-label');
+    if (k && FR_ORIGIN[k] === undefined) FR_ORIGIN[k] = el.getAttribute('label') || '';
   });
 
   const ALL_LANGS = Object.assign({ fr: FR_ORIGIN }, window.PORTFOLIO_I18N || {});
@@ -198,6 +202,10 @@
     document.querySelectorAll('[data-i18n-zoom]').forEach((el) => {
       const k = el.getAttribute('data-i18n-zoom');
       if (k) el.setAttribute('data-zoom-title', t(k));
+    });
+    document.querySelectorAll('[data-i18n-label]').forEach((el) => {
+      const k = el.getAttribute('data-i18n-label');
+      if (k) el.setAttribute('label', t(k));
     });
 
     updateYear();
@@ -415,7 +423,6 @@
       { id: 'pilier-ia', key: 'toc_b' },
       { id: 'pilier-kornati', key: 'toc_c' },
       { id: 'pilier-formation', key: 'toc_d' },
-      { id: 'demo-carte', key: 'toc_map' },
       { id: 'realisations', key: 'toc_cases' },
       { id: 'parcours', key: 'toc_bio' },
       { id: 'contact', key: 'toc_contact' }
@@ -494,8 +501,62 @@
   langListeners.push(renderRagScenario);
 
   // --------------------------------------------------------------------------
-  // 3. FILTRE ÉTUDES DE CAS
+  // 3. ACCORDÉON & FILTRE ÉTUDES DE CAS (+ LAZY-INIT CARTE KORNATI)
   // --------------------------------------------------------------------------
+  const caseCards = Array.from(document.querySelectorAll('.case-card'));
+  const casesToggleAllBtn = document.getElementById('cases-toggle-all');
+  let ensureKornatiMap = null;
+
+  function syncCaseLabels() {
+    const visibleCases = caseCards.filter((c) => !c.classList.contains('hidden'));
+    let openCount = 0;
+    caseCards.forEach((card) => {
+      const isOpen = !card.classList.contains('is-collapsed');
+      if (isOpen && !card.classList.contains('hidden')) openCount++;
+      const btn = card.querySelector('.case-head-toggle');
+      const lbl = card.querySelector('.ctp-label');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (lbl) lbl.textContent = isOpen ? t('pillar_close') : t('pillar_open');
+    });
+    if (casesToggleAllBtn) {
+      const allOpen = visibleCases.length > 0 && openCount === visibleCases.length;
+      casesToggleAllBtn.dataset.allOpen = allOpen ? 'true' : 'false';
+      casesToggleAllBtn.textContent = allOpen ? t('pillars_collapse_all') : t('pillars_expand_all');
+    }
+  }
+
+  function setCaseOpen(card, open) {
+    if (!card) return;
+    const body = card.querySelector('.case-collapse-body');
+    card.classList.toggle('is-collapsed', !open);
+    if (body) {
+      if (open) body.removeAttribute('hidden');
+      else body.setAttribute('hidden', '');
+    }
+    if (open && card.id === 'case-kornati' && typeof ensureKornatiMap === 'function') {
+      ensureKornatiMap();
+    }
+    syncCaseLabels();
+  }
+
+  caseCards.forEach((card) => {
+    const btn = card.querySelector('.case-head-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        setCaseOpen(card, card.classList.contains('is-collapsed'));
+      });
+    }
+  });
+
+  if (casesToggleAllBtn) {
+    casesToggleAllBtn.addEventListener('click', () => {
+      const shouldOpen = casesToggleAllBtn.dataset.allOpen !== 'true';
+      caseCards.forEach((card) => {
+        if (!card.classList.contains('hidden')) setCaseOpen(card, shouldOpen);
+      });
+    });
+  }
+
   function setupFilter(btnSelector, itemSelector, attrName) {
     const btns = document.querySelectorAll(btnSelector);
     const items = document.querySelectorAll(itemSelector);
@@ -508,41 +569,19 @@
           const cats = (item.getAttribute(attrName) || '').split(' ');
           item.classList.toggle('hidden', val !== 'all' && !cats.includes(val));
         });
+        syncCaseLabels();
       });
     });
   }
   setupFilter('[data-case-filter]', '.case-card', 'data-case-cat');
+  langListeners.push(syncCaseLabels);
 
   // --------------------------------------------------------------------------
-  // 4. CARTE INTERACTIVE : DÉMO RÉSEAU LORA MAILLÉ KORNATI
+  // 4. CARTE INTERACTIVE : DÉMO RÉSEAU LORA MAILLÉ KORNATI (LAZY-INIT AU DÉPLIAGE)
   // --------------------------------------------------------------------------
-  (function initInteractiveMap() {
-    const el = document.getElementById('interactive-map');
-    if (!el || typeof maplibregl === 'undefined') return;
-
-    const map = new maplibregl.Map({
-      container: 'interactive-map',
-      style: {
-        version: 8,
-        sources: {
-          osm: {
-            type: 'raster',
-            tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-            tileSize: 256,
-            attribution: '© OpenStreetMap'
-          }
-        },
-        layers: [
-          { id: 'osm-tiles', type: 'raster', source: 'osm', paint: { 'raster-saturation': -0.25 } }
-        ]
-      },
-      center: [-1.725, 48.095],
-      zoom: 12.2,
-      attributionControl: true
-    });
-
-    map.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
-
+  (function setupInteractiveMap() {
+    let mapInstance = null;
+    let mapInitialized = false;
     let relayDown = false;
     let selectedId = 'CAP-01';
 
@@ -618,70 +657,107 @@
         `</div>`;
     }
 
-    map.on('load', () => {
-      map.addSource('kornati-links', { type: 'geojson', data: buildLinksGeoJson(false) });
-      map.addSource('kornati-nodes', { type: 'geojson', data: kornatiNodes });
+    ensureKornatiMap = function () {
+      const el = document.getElementById('interactive-map');
+      if (!el || typeof maplibregl === 'undefined') return;
+      if (mapInitialized && mapInstance) {
+        window.requestAnimationFrame(() => mapInstance.resize());
+        return;
+      }
+      mapInitialized = true;
 
-      map.addLayer({
-        id: 'kornati-links-layer', type: 'line', source: 'kornati-links',
-        paint: {
-          'line-color': ['match', ['get', 'kind'], 'failover', '#D97706', '#0F5C78'],
-          'line-width': 3,
-          'line-dasharray': [2.5, 2]
-        }
+      mapInstance = new maplibregl.Map({
+        container: 'interactive-map',
+        style: {
+          version: 8,
+          sources: {
+            osm: {
+              type: 'raster',
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              attribution: '© OpenStreetMap'
+            }
+          },
+          layers: [
+            { id: 'osm-tiles', type: 'raster', source: 'osm', paint: { 'raster-saturation': -0.25 } }
+          ]
+        },
+        center: [-1.725, 48.095],
+        zoom: 12.2,
+        attributionControl: true
       });
 
-      map.addLayer({
-        id: 'kornati-nodes-layer', type: 'circle', source: 'kornati-nodes',
-        paint: {
-          'circle-radius': ['match', ['get', 'role'], 'base', 10, 'relais', 9, 8],
-          'circle-color': [
-            'match', ['get', 'role'],
-            'base', '#0F5C78',
-            'relais', '#7C3AED',
-            'alert', '#DC2626',
-            '#16794B'
-          ],
-          'circle-stroke-width': 2.5,
-          'circle-stroke-color': '#FFFFFF'
-        }
-      });
+      mapInstance.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-left');
 
-      map.on('click', 'kornati-nodes-layer', (e) => {
-        if (e.features && e.features[0] && e.features[0].properties) {
-          selectedId = e.features[0].properties.id;
-          renderMapSidebar();
-        }
-      });
-      map.on('mouseenter', 'kornati-nodes-layer', () => { map.getCanvas().style.cursor = 'pointer'; });
-      map.on('mouseleave', 'kornati-nodes-layer', () => { map.getCanvas().style.cursor = ''; });
+      mapInstance.on('load', () => {
+        mapInstance.addSource('kornati-links', { type: 'geojson', data: buildLinksGeoJson(relayDown) });
+        mapInstance.addSource('kornati-nodes', { type: 'geojson', data: kornatiNodes });
 
-      renderMapSidebar();
-    });
+        mapInstance.addLayer({
+          id: 'kornati-links-layer', type: 'line', source: 'kornati-links',
+          paint: {
+            'line-color': ['match', ['get', 'kind'], 'failover', '#D97706', '#0F5C78'],
+            'line-width': 3,
+            'line-dasharray': [2.5, 2]
+          }
+        });
+
+        mapInstance.addLayer({
+          id: 'kornati-nodes-layer', type: 'circle', source: 'kornati-nodes',
+          paint: {
+            'circle-radius': ['match', ['get', 'role'], 'base', 10, 'relais', 9, 8],
+            'circle-color': [
+              'match', ['get', 'role'],
+              'base', '#0F5C78',
+              'relais', '#7C3AED',
+              'alert', '#DC2626',
+              '#16794B'
+            ],
+            'circle-stroke-width': 2.5,
+            'circle-stroke-color': '#FFFFFF'
+          }
+        });
+
+        mapInstance.on('click', 'kornati-nodes-layer', (e) => {
+          if (e.features && e.features[0] && e.features[0].properties) {
+            selectedId = e.features[0].properties.id;
+            renderMapSidebar();
+          }
+        });
+        mapInstance.on('mouseenter', 'kornati-nodes-layer', () => { mapInstance.getCanvas().style.cursor = 'pointer'; });
+        mapInstance.on('mouseleave', 'kornati-nodes-layer', () => { mapInstance.getCanvas().style.cursor = ''; });
+
+        renderMapSidebar();
+        window.requestAnimationFrame(() => mapInstance.resize());
+      });
+    };
 
     if (btnFailover) {
       btnFailover.addEventListener('click', () => {
         relayDown = !relayDown;
-        const src = map.getSource('kornati-links');
-        if (src) src.setData(buildLinksGeoJson(relayDown));
-        if (map.getLayer('kornati-nodes-layer')) {
-          map.setPaintProperty('kornati-nodes-layer', 'circle-stroke-color', [
-            'case',
-            ['all', ['==', ['get', 'id'], 'REL-177'], ['literal', relayDown]],
-            '#F59E0B',
-            '#FFFFFF'
-          ]);
-          map.setPaintProperty('kornati-nodes-layer', 'circle-stroke-width', [
-            'case',
-            ['all', ['==', ['get', 'id'], 'REL-177'], ['literal', relayDown]],
-            4,
-            2.5
-          ]);
+        if (mapInstance) {
+          const src = mapInstance.getSource('kornati-links');
+          if (src) src.setData(buildLinksGeoJson(relayDown));
+          if (mapInstance.getLayer('kornati-nodes-layer')) {
+            mapInstance.setPaintProperty('kornati-nodes-layer', 'circle-stroke-color', [
+              'case',
+              ['all', ['==', ['get', 'id'], 'REL-177'], ['literal', relayDown]],
+              '#F59E0B',
+              '#FFFFFF'
+            ]);
+            mapInstance.setPaintProperty('kornati-nodes-layer', 'circle-stroke-width', [
+              'case',
+              ['all', ['==', ['get', 'id'], 'REL-177'], ['literal', relayDown]],
+              4,
+              2.5
+            ]);
+          }
         }
         renderMapSidebar();
       });
     }
 
+    renderMapSidebar();
     langListeners.push(renderMapSidebar);
   })();
 
@@ -937,22 +1013,7 @@
         return;
       }
 
-      const subjectLine = `[Portfolio] ${objet} - ${nom}${org ? ' (' + org + ')' : ''}`;
-      const bodyText = [
-        `Nom : ${nom}`,
-        org ? `Organisation : ${org}` : null,
-        `Email : ${email}`,
-        tel ? `Téléphone : ${tel}` : null,
-        `Objet : ${objet}`,
-        format ? `Format souhaité : ${format}` : null,
-        '',
-        'Besoin :',
-        message
-      ].filter((x) => x !== null).join('\n');
-
-      const mailto = `mailto:christopher.crovetto@hotmail.com?subject=${encodeURIComponent(subjectLine)}&body=${encodeURIComponent(bodyText)}`;
-      window.location.href = mailto;
-      showFormMsg('success', t('f_ok_mailto'));
+      showFormMsg('error', t('f_err_tech'));
     });
   }
 

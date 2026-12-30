@@ -1577,11 +1577,11 @@ table.clean-table tr:last-child td { border-bottom: none; }
   color: var(--copper);
 }
 
-/* ==================== ÉTUDES DE CAS ==================== */
-.cases-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 22px;
+/* ==================== ÉTUDES DE CAS (ACCORDÉON + DÉMO KORNATI) ==================== */
+.cases-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 .case-card {
   background: var(--surface);
@@ -1591,23 +1591,124 @@ table.clean-table tr:last-child td { border-bottom: none; }
   display: flex;
   flex-direction: column;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.22s, box-shadow 0.22s;
 }
-.case-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1.05fr 0.95fr; }
 .case-card.hidden { display: none; }
+.case-card.is-collapsed:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+.case-card.kornati-case {
+  border-left: 4px solid var(--copper);
+}
+.case-card.kornati-case.is-collapsed:hover {
+  border-color: rgba(200, 83, 30, 0.55);
+}
+.case-head-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  transition: background 0.18s;
+}
+.case-head-toggle:hover {
+  background: rgba(247, 246, 242, 0.55);
+}
+.case-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.case-head-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.case-kicker-pill {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  margin-bottom: 7px;
+}
+.case-head-badges .case-kicker-pill {
+  margin-bottom: 0;
+}
+.kornati-case .case-kicker-pill {
+  background: var(--copper-soft);
+  color: var(--copper);
+}
+.kornati-demo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--copper);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+.case-head-toggle h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+}
+.case-head-toggle:hover .pillar-toggle-pill,
+.case-card:not(.is-collapsed) .pillar-toggle-pill {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.kornati-case .case-head-toggle:hover .pillar-toggle-pill,
+.kornati-case:not(.is-collapsed) .pillar-toggle-pill {
+  border-color: var(--copper);
+  color: var(--copper);
+  background: var(--copper-soft);
+}
+.case-card:not(.is-collapsed) .ptp-caret {
+  transform: rotate(180deg);
+}
+.case-collapse-body {
+  border-top: 1px solid var(--border);
+}
+.case-collapse-body[hidden] {
+  display: none;
+}
+.case-content-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+}
+.case-content-split.fire-split {
+  grid-template-columns: 1.15fr 0.85fr;
+}
 
 .case-visual {
   background: #ECEAE1;
-  border-bottom: 1px solid var(--border);
-  min-height: 215px;
+  border-right: 1px solid var(--border);
+  min-height: 230px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
 }
-.case-card.featured .case-visual {
-  border-bottom: none;
-  border-right: 1px solid var(--border);
+.case-visual.case-visual-dual {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 3px;
@@ -1638,20 +1739,14 @@ table.clean-table tr:last-child td { border-bottom: none; }
   padding: 3px 8px;
   border-radius: 6px;
 }
-.case-card.featured.map-single {
-  grid-template-columns: 1.05fr 0.95fr;
-}
-.case-card.featured.map-single .case-visual.case-visual-map {
+.case-visual.case-visual-map {
   display: flex;
   align-items: center;
   justify-content: center;
   background: #FFFFFF;
-  border-right: 1px solid var(--border);
-  border-bottom: none;
   min-height: 270px;
-  max-height: none;
 }
-.case-card.featured.map-single .case-visual.case-visual-map figure {
+.case-visual.case-visual-map figure {
   width: 100%;
   height: 100%;
   min-height: 270px;
@@ -1661,26 +1756,64 @@ table.clean-table tr:last-child td { border-bottom: none; }
   padding: 12px;
   background: #FFFFFF;
 }
-.case-card.featured.map-single .case-visual.case-visual-map img {
+.case-visual.case-visual-map img {
   object-fit: contain;
   max-height: 310px;
   width: 100%;
   height: auto;
 }
 
-/* Étude 07 : Galerie interactive dNBR (Var & Gironde) */
-.case-card.featured.fire-study {
-  grid-template-columns: 1.15fr 0.85fr;
+/* Bloc démo LoRa Kornati intégré dans l'étude de cas 01 */
+.kornati-demo-embed {
+  padding: 24px 26px 26px;
+  border-top: 2px solid rgba(200, 83, 30, 0.25);
+  background: linear-gradient(180deg, rgba(200, 83, 30, 0.045) 0%, var(--bg) 35%);
 }
-.case-card.featured.fire-study .case-visual.fire-visual {
+.kornati-demo-intro {
+  max-width: 780px;
+  margin-bottom: 16px;
+}
+.kornati-embed-kicker {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+  background: var(--copper-soft);
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+.kornati-demo-intro h4 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.25;
+}
+.kornati-demo-intro p {
+  font-size: 0.89rem;
+  color: var(--ink-2);
+  line-height: 1.52;
+}
+.map-demo-bar.kornati-bar {
+  background: #1C252E;
+  border-bottom: 2px solid var(--copper);
+}
+.kornati-case .case-links a {
+  color: var(--copper);
+}
+
+/* Étude 07 : Galerie interactive dNBR (Var & Gironde) */
+.case-visual.fire-visual {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   justify-content: flex-start;
   background: #FFFFFF;
   gap: 0;
-  border-right: 1px solid var(--border);
-  border-bottom: none;
 }
 .fire-tabs {
   display: flex;
@@ -2173,15 +2306,13 @@ dialog.lightbox {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1040px) {
-  .hero-top, .offer-grid, .flash-grid, .trainer-bottom-grid, .map-demo-body, .case-card.featured,
-  .case-card.featured.map-single, .case-card.featured.fire-study,
+  .hero-top, .offer-grid, .flash-grid, .trainer-bottom-grid, .map-demo-body,
+  .case-content-split, .case-content-split.fire-split,
   .lab-box, .bio-grid, .contact-grid {
     grid-template-columns: 1fr;
   }
   .entry-grid, .trust-strip, .stack-grid { grid-template-columns: repeat(2, 1fr); }
-  .case-card.featured .case-visual,
-  .case-card.featured.map-single .case-visual.case-visual-map,
-  .case-card.featured.fire-study .case-visual.fire-visual { border-right: none; border-bottom: 1px solid var(--border); }
+  .case-visual { border-right: none; border-bottom: 1px solid var(--border); }
   .map-sidebar { border-left: none; border-top: 1px solid var(--border); }
   nav .nav-link { display: none; }
 }
@@ -2199,10 +2330,12 @@ dialog.lightbox {
   .cta-short { display: inline; }
   section { padding: 48px 0; }
   .hero { padding: 34px 0 32px; }
-  .entry-grid, .trust-strip, .modules-grid, .cases-grid, .stack-grid, .lab-items, .form-row, .lang-grid {
+  .entry-grid, .trust-strip, .modules-grid, .stack-grid, .lab-items, .form-row, .lang-grid {
     grid-template-columns: 1fr;
   }
-  .case-card.featured .case-visual { grid-template-columns: 1fr; }
+  .case-visual.case-visual-dual { grid-template-columns: 1fr; }
+  .case-head-toggle { padding: 15px 16px; flex-wrap: wrap; gap: 10px; }
+  .kornati-demo-embed { padding: 16px; }
   .fire-play-btn { margin-left: 0; }
   .fire-stage { min-height: 220px; flex: 0 0 auto; }
   .fire-stage img { max-height: 300px; }
