@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Christopher Crovetto : Portfolio & LinkedIn</title>
+  <meta name="description" content="Liens directs vers le portfolio et le profil LinkedIn de Christopher Crovetto (SIG, Python, IA locale RAG, Télémétrie LoRa, Formation FR/EN)." />
+  <meta name="theme-color" content="#F7F6F2" />
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://christopher-crovetto.github.io/go/" />
+  <meta property="og:title" content="Christopher Crovetto : Portfolio & LinkedIn" />
+  <meta property="og:description" content="SIG & Python • IA locale (RAG) • Télémétrie solaire LoRa • Formation technique (FR/EN)" />
+  <meta property="og:image" content="https://christopher-crovetto.github.io/assets/img/og-preview.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --ink: #15202B;
+      --ink-2: #334155;
+      --muted: #5A6776;
+      --accent: #0F5C78;
+      --accent-soft: rgba(15, 92, 120, 0.09);
+      --copper: #C8531E;
+      --linkedin: #0A66C2;
+      --border: rgba(21, 32, 43, 0.12);
+      --shadow: 0 18px 40px rgba(21, 32, 43, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 85% 10%, rgba(15, 92, 120, 0.08), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(200, 83, 30, 0.06), transparent 44%),
+        linear-gradient(rgba(21, 32, 43, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(21, 32, 43, 0.032) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 22px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .loc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .loc-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #16794B;
+    }
+
+    .lang-bar {
+      display: inline-flex;
+      gap: 2px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn.active { background: var(--ink); color: #FFFFFF; }
+
+    .identity {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .brand-mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: #F8F7F4;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: -0.04em;
+      position: relative;
+      border: 1px solid rgba(201, 162, 85, 0.55);
+      margin-bottom: 14px;
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--copper);
+      position: absolute;
+      top: 6px;
+      right: 6px;
+    }
+
+    h1 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .tagline {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 16px;
+      border-radius: 14px;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(21, 32, 43, 0.10);
+    }
+
+    .link-btn.primary {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+    }
+    .link-btn.primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .link-btn.linkedin {
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .link-btn.linkedin:hover {
+      border-color: var(--linkedin);
+      background: rgba(10, 102, 194, 0.04);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .link-btn.primary .icon-box {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+    .link-btn.linkedin .icon-box {
+      background: rgba(10, 102, 194, 0.10);
+      color: var(--linkedin);
+    }
+
+    .link-text {
+      flex: 1;
+      min-width: 0;
+    }
+    .link-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .link-text span {
+      display: block;
+      font-size: 0.78rem;
+      margin-top: 2px;
+      opacity: 0.78;
+    }
+    .link-btn.linkedin .link-text span {
+      color: var(--muted);
+      opacity: 1;
+    }
+
+    .arrow {
+      font-size: 1.1rem;
+      font-weight: 700;
+      opacity: 0.7;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .link-btn:hover .arrow {
+      transform: translateX(3px);
+      opacity: 1;
+    }
+
+    .foot {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    .foot a {
+      color: var(--ink-2);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .foot a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="top-row">
+      <span class="loc-pill"><span class="loc-dot" aria-hidden="true"></span><span id="loc-txt">Rennes • FR / EN</span></span>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="fr">FR</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="es">ES</button>
+        <button type="button" class="lang-btn" data-lang="pt">PT</button>
+        <button type="button" class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+
+    <div class="identity">
+      <div class="brand-mark" aria-hidden="true">CC</div>
+      <h1>Christopher Crovetto</h1>
+      <p class="tagline" id="tagline">GIS &amp; Python Engineer • Local AI (RAG) • Off-Grid LoRa Telemetry • Technical Trainer (FR/EN)</p>
+    </div>
+
+    <div class="links">
+      <a href="https://christopher-crovetto.github.io/" id="portfolio-link" class="link-btn primary">
+        <span class="icon-box" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+        </span>
+        <span class="link-text">
+          <strong id="p-title">Portfolio &amp; services</strong>
+          <span id="p-sub">Case studies, interactive map &amp; contact</span>
+        </span>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
+
+      <a href="https://www.linkedin.com/in/christopher-crovetto-geo" target="_blank" rel="noopener noreferrer" class="link-btn linkedin">
+        <span class="icon-box" aria-hidden="true">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+          </svg>
+        </span>
+        <span class="link-text">
+          <strong id="l-title">LinkedIn</strong>
+          <span id="l-sub">Experience, posts &amp; direct messages</span>
+        </span>
+        <span class="arrow" aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="foot">
+      <a href="mailto:christopher.crovetto@hotmail.com">christopher.crovetto@hotmail.com</a>
+      <a href="https://kornati.github.io/?lang=en" id="kornati-link" target="_blank" rel="noopener noreferrer">Kornati IoT ↗</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const DICT = {
+        fr: {
+          title: 'Christopher Crovetto : Portfolio & LinkedIn',
+          loc: 'Rennes • FR / EN',
+          tagline: 'Ingénieur SIG & Python • IA locale (RAG) • Télémétrie solaire LoRa • Formateur technique',
+          pTitle: 'Portfolio & services',
+          pSub: 'Réalisations, carte interactive & contact B2B',
+          lTitle: 'Profil LinkedIn',
+          lSub: 'Parcours, publications & messages directs',
+          kLang: 'fr'
+        },
+        en: {
+          title: 'Christopher Crovetto : Portfolio & LinkedIn',
+          loc: 'Rennes, France • FR / EN',
+          tagline: 'GIS & Python Engineer • Local AI (RAG) • Off-Grid LoRa Telemetry • Technical Trainer',
+          pTitle: 'Portfolio & services',
+          pSub: 'Case studies, interactive map & B2B contact',
+          lTitle: 'LinkedIn Profile',
+          lSub: 'Experience, posts & direct messages',
+          kLang: 'en'
+        },
+        es: {
+          title: 'Christopher Crovetto : Portfolio y LinkedIn',
+          loc: 'Rennes, Francia • FR / EN',
+          tagline: 'Ingeniero SIG y Python • IA local (RAG) • Telemetría solar LoRa • Formador técnico',
+          pTitle: 'Portfolio y servicios',
+          pSub: 'Proyectos, mapa interactivo y contacto B2B',
+          lTitle: 'Perfil LinkedIn',
+          lSub: 'Trayectoria, publicaciones y mensajes',
+          kLang: 'es'
+        },
+        pt: {
+          title: 'Christopher Crovetto : Portfólio e LinkedIn',
+          loc: 'Rennes, França • FR / EN',
+          tagline: 'Engenheiro SIG e Python • IA local (RAG) • Telemetria solar LoRa • Formador técnico',
+          pTitle: 'Portfólio e serviços',
+          pSub: 'Projetos, mapa interativo e contato B2B',
+          lTitle: 'Perfil LinkedIn',
+          lSub: 'Trajetória, publicações e mensagens',
+          kLang: 'pt'
+        },
+        ru: {
+          title: 'Christopher Crovetto : Портфолио и LinkedIn',
+          loc: 'Ренн, Франция • FR / EN',
+          tagline: 'Инженер ГИС и Python • Локальный ИИ (RAG) • LoRa-телеметрия • Преподаватель',
+          pTitle: 'Портфолио и услуги',
+          pSub: 'Кейсы, интерактивная карта и B2B-контакт',
+          lTitle: 'Профиль LinkedIn',
+          lSub: 'Опыт, публикации и сообщения',
+          kLang: 'en'
+        }
+      };
+
+      function detectLang() {
+        try {
+          const u = new URLSearchParams(window.location.search).get('lang');
+          if (u && DICT[u.toLowerCase()]) return u.toLowerCase();
+        } catch (_) {}
+        try {
+          const s = localStorage.getItem('portfolio_lang');
+          if (s && DICT[s]) return s;
+        } catch (_) {}
+        const langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+        for (let i = 0; i < langs.length; i++) {
+          const base = String(langs[i] || '').toLowerCase().split('-')[0];
+          if (DICT[base]) return base;
+        }
+        return 'en';
+      }
+
+      function apply(lang, save) {
+        const l = DICT[lang] ? lang : 'en';
+        const d = DICT[l];
+        document.documentElement.lang = l;
+        document.title = d.title;
+        document.getElementById('loc-txt').textContent = d.loc;
+        document.getElementById('tagline').textContent = d.tagline;
+        document.getElementById('p-title').textContent = d.pTitle;
+        document.getElementById('p-sub').textContent = d.pSub;
+        document.getElementById('l-title').textContent = d.lTitle;
+        document.getElementById('l-sub').textContent = d.lSub;
+
+        const pLink = document.getElementById('portfolio-link');
+        pLink.href = l === 'en' ? 'https://christopher-crovetto.github.io/' : 'https://christopher-crovetto.github.io/?lang=' + l;
+        document.getElementById('kornati-link').href = 'https://kornati.github.io/?lang=' + d.kLang;
+
+        document.querySelectorAll('.lang-btn').forEach((b) => {
+          b.classList.toggle('active', b.dataset.lang === l);
+        });
+        if (save) {
+          try { localStorage.setItem('portfolio_lang', l); } catch (_) {}
+        }
+      }
+
+      document.querySelectorAll('.lang-btn').forEach((b) => {
+        b.addEventListener('click', () => apply(b.dataset.lang, true));
+      });
+      apply(detectLang(), false);
+    })();
+  </script>
+</body>
+</html>
