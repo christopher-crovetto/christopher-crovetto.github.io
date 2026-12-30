@@ -784,20 +784,57 @@ h2 {
   color: var(--muted);
 }
 
-/* ==================== 4 PILIERS D'OFFRE ==================== */
+/* ==================== 4 PILIERS D'OFFRE (ACCORDÉON) ==================== */
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.section-header-row .section-header {
+  margin-bottom: 0;
+}
+.pillars-toggle-all {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.pillars-toggle-all:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #FFFFFF;
+}
 .pillars-stack {
   display: flex;
   flex-direction: column;
-  gap: 26px;
+  gap: 16px;
 }
 .offer-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 28px 30px;
+  padding: 0;
   box-shadow: var(--shadow-sm);
   scroll-margin-top: 86px;
-  transition: border-color 0.25s, box-shadow 0.25s;
+  overflow: hidden;
+  transition: border-color 0.22s, box-shadow 0.22s;
+}
+.offer-card.is-collapsed:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow);
+}
+.offer-card.kornati-card.is-collapsed:hover {
+  border-color: rgba(200, 83, 30, 0.45);
 }
 .offer-card.is-highlighted {
   border-color: var(--accent);
@@ -806,15 +843,68 @@ h2 {
 .offer-card.kornati-card {
   border-left: 4px solid var(--copper);
 }
-.offer-head {
+.offer-head-toggle {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   gap: 18px;
-  flex-wrap: wrap;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--border);
+  padding: 22px 28px;
+  transition: background 0.18s;
+}
+.offer-head-toggle:hover {
+  background: rgba(247, 246, 242, 0.55);
+}
+.offer-head-main {
+  flex: 1;
+  min-width: 0;
+}
+.pillar-toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: border-color 0.18s, color 0.18s, background 0.18s;
+}
+.offer-head-toggle:hover .pillar-toggle-pill,
+.offer-card:not(.is-collapsed) .pillar-toggle-pill {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.kornati-card .offer-head-toggle:hover .pillar-toggle-pill,
+.kornati-card:not(.is-collapsed) .pillar-toggle-pill {
+  border-color: var(--copper);
+  color: var(--copper);
+  background: var(--copper-soft);
+}
+.ptp-caret {
+  display: inline-block;
+  font-size: 0.85rem;
+  transition: transform 0.2s ease;
+}
+.offer-card:not(.is-collapsed) .ptp-caret {
+  transform: rotate(180deg);
+}
+.offer-body {
+  padding: 22px 28px 28px;
+  border-top: 1px solid var(--border);
+}
+.offer-body[hidden] {
+  display: none;
 }
 .offer-code {
   display: inline-block;
@@ -832,14 +922,320 @@ h2 {
   color: var(--copper);
 }
 .offer-head h3 {
-  font-size: 1.32rem;
+  font-size: 1.24rem;
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 4px;
+  line-height: 1.25;
+}
+.offer-targets {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Bouton discret de téléchargement PDF dynamique (Google Docs) */
+.btn-pdf-discrete {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.16s, color 0.16s, background 0.16s;
+}
+.btn-pdf-discrete:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+  text-decoration: none;
+}
+
+/* Offres Flash SIG dans le Pilier A */
+.flash-section {
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 1px dashed var(--border);
+}
+.flash-section-head {
+  margin-bottom: 16px;
+}
+.flash-section-head h4 {
+  font-size: 1.08rem;
   font-weight: 800;
   color: var(--ink);
   margin-bottom: 4px;
 }
-.offer-targets {
+.flash-section-head p {
   font-size: 0.86rem;
   color: var(--muted);
+}
+.flash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+.flash-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.flash-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 5px;
+  margin-bottom: 7px;
+}
+.flash-card h5 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 6px;
+}
+.flash-lead {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  line-height: 1.48;
+  margin-bottom: 6px;
+}
+.flash-who {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.42;
+}
+.flash-mini-title {
+  display: block;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.flash-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.flash-list li {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  padding-left: 15px;
+  position: relative;
+  line-height: 1.45;
+}
+.flash-list li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.flash-steps-line {
+  font-size: 0.81rem;
+  color: var(--ink-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+  line-height: 1.45;
+}
+.flash-price-wrap {
+  margin-top: auto;
+}
+.flash-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.8rem;
+}
+.flash-table th,
+.flash-table td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.flash-table th {
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.flash-table td:last-child,
+.flash-table th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.flash-table td.mono {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: 0.77rem;
+}
+.flash-table tr:last-child td {
+  border-bottom: none;
+}
+.flash-footnote {
+  margin-top: 7px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+.flash-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.flash-cta-link {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.flash-cta-link:hover {
+  text-decoration: underline;
+}
+
+/* Fiche de Compétences Intervenant (Pilier D) */
+.trainer-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.trainer-sheet-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.trainer-kicker {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.trainer-role {
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+.trainer-sec-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.trainer-table {
+  min-width: 520px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.trainer-table td:first-child {
+  width: 28%;
+  vertical-align: top;
+}
+.trainer-note {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.trainer-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+.trainer-subcard {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px;
+}
+.trainer-compact-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trainer-compact-list li {
+  font-size: 0.84rem;
+  color: var(--ink-2);
+  padding-left: 15px;
+  position: relative;
+  line-height: 1.48;
+}
+.trainer-compact-list li::before {
+  content: "●";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  font-size: 0.55rem;
+  color: var(--accent);
+}
+.trainer-meta-dl {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.trainer-meta-dl > div {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+.trainer-meta-dl dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.trainer-meta-dl dd {
+  font-size: 0.82rem;
+  color: var(--ink-2);
+  line-height: 1.42;
+}
+.trainer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 6px;
 }
 .offer-promise {
   background: var(--bg);
@@ -1777,7 +2173,7 @@ dialog.lightbox {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1040px) {
-  .hero-top, .offer-grid, .map-demo-body, .case-card.featured,
+  .hero-top, .offer-grid, .flash-grid, .trainer-bottom-grid, .map-demo-body, .case-card.featured,
   .case-card.featured.map-single, .case-card.featured.fire-study,
   .lab-box, .bio-grid, .contact-grid {
     grid-template-columns: 1fr;
@@ -1810,7 +2206,10 @@ dialog.lightbox {
   .fire-play-btn { margin-left: 0; }
   .fire-stage { min-height: 220px; flex: 0 0 auto; }
   .fire-stage img { max-height: 300px; }
-  .offer-card { padding: 20px 18px; }
+  .offer-head-toggle { padding: 16px 16px; flex-wrap: wrap; gap: 10px; }
+  .offer-body { padding: 16px 16px 20px; }
+  .flash-card { padding: 15px; }
+  .trainer-subcard { padding: 14px; }
   form.contact-form { padding: 20px 18px; }
   .btn-sm { padding: 6px 9px; font-size: 0.73rem; }
 }

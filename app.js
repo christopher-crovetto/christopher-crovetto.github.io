@@ -9,6 +9,11 @@
     meta_title: document.title,
     meta_desc: (document.querySelector('meta[name="description"]') || {}).content || '',
 
+    pillar_open: "Déplier",
+    pillar_close: "Replier",
+    pillars_expand_all: "Tout déplier",
+    pillars_collapse_all: "Tout replier",
+
     rag_s_c: "~1 400 à 2 400 € sur 2 ans (abonnements par siège + tokens API)",
     rag_s_l: "0 € d'abonnement API (investissement matériel amorti dès l'année 1)",
     rag_m_c: "~6 000 à 12 000 € sur 2 ans (licences Pro / Enterprise x utilisateurs)",
@@ -283,21 +288,89 @@
   }
 
   // --------------------------------------------------------------------------
-  // 1. SURBRILLANCE AU CLIC SUR LES ENTRÉES RAPIDES ("Vous êtes...")
+  // 1. ACCORDÉON DES 4 PILIERS (PLIÉS PAR DÉFAUT) + ACCÈS DIRECT ("Vous êtes...")
   // --------------------------------------------------------------------------
+  const pillarCards = Array.from(document.querySelectorAll('.offer-card'));
+  const toggleAllBtn = document.getElementById('pillars-toggle-all');
+
+  function syncPillarLabels() {
+    let openCount = 0;
+    pillarCards.forEach((card) => {
+      const isOpen = !card.classList.contains('is-collapsed');
+      if (isOpen) openCount++;
+      const btn = card.querySelector('.offer-head-toggle');
+      const lbl = card.querySelector('.ptp-label');
+      if (btn) btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (lbl) lbl.textContent = isOpen ? t('pillar_close') : t('pillar_open');
+    });
+    if (toggleAllBtn) {
+      const allOpen = pillarCards.length > 0 && openCount === pillarCards.length;
+      toggleAllBtn.dataset.allOpen = allOpen ? 'true' : 'false';
+      toggleAllBtn.textContent = allOpen ? t('pillars_collapse_all') : t('pillars_expand_all');
+    }
+  }
+
+  function setPillarOpen(card, open) {
+    if (!card) return;
+    const body = card.querySelector('.offer-body');
+    card.classList.toggle('is-collapsed', !open);
+    if (body) {
+      if (open) body.removeAttribute('hidden');
+      else body.setAttribute('hidden', '');
+    }
+    syncPillarLabels();
+  }
+
+  pillarCards.forEach((card) => {
+    const btn = card.querySelector('.offer-head-toggle');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        setPillarOpen(card, card.classList.contains('is-collapsed'));
+      });
+    }
+  });
+
+  if (toggleAllBtn) {
+    toggleAllBtn.addEventListener('click', () => {
+      const shouldOpen = toggleAllBtn.dataset.allOpen !== 'true';
+      pillarCards.forEach((card) => setPillarOpen(card, shouldOpen));
+    });
+  }
+
+  function openPillarById(id, highlight) {
+    const target = document.getElementById(id);
+    if (!target || !target.classList.contains('offer-card')) return;
+    setPillarOpen(target, true);
+    if (highlight) {
+      pillarCards.forEach((c) => c.classList.remove('is-highlighted'));
+      target.classList.add('is-highlighted');
+      setTimeout(() => target.classList.remove('is-highlighted'), 2400);
+    }
+  }
+
   document.querySelectorAll('[data-jump-pillar]').forEach((link) => {
     link.addEventListener('click', () => {
       const targetId = link.dataset.jumpPillar;
       const subject = link.dataset.subject;
       if (subject) preselectSubject(subject);
-      document.querySelectorAll('.offer-card').forEach((c) => c.classList.remove('is-highlighted'));
-      const target = document.getElementById(targetId);
-      if (target) {
-        target.classList.add('is-highlighted');
-        setTimeout(() => target.classList.remove('is-highlighted'), 2400);
-      }
+      openPillarById(targetId, true);
     });
   });
+
+  // Auto-déplier un pilier lorsqu'on clique sur son ancre dans le sommaire (desktop ou mobile)
+  document.querySelectorAll('a[href^="#pilier-"]').forEach((link) => {
+    if (link.hasAttribute('data-jump-pillar')) return;
+    link.addEventListener('click', () => {
+      const id = (link.getAttribute('href') || '').slice(1);
+      if (id) openPillarById(id, true);
+    });
+  });
+
+  // Auto-déplier si la page est chargée avec une ancre #pilier-...
+  if (window.location.hash && window.location.hash.indexOf('#pilier-') === 0) {
+    openPillarById(window.location.hash.slice(1), true);
+  }
+  langListeners.push(syncPillarLabels);
 
   function preselectSubject(val, formatVal) {
     const sel = document.getElementById('objet');
@@ -421,7 +494,7 @@
   langListeners.push(renderRagScenario);
 
   // --------------------------------------------------------------------------
-  // 3. FILTRE CATALOGUE FORMATIONS & FILTRE ÉTUDES DE CAS
+  // 3. FILTRE ÉTUDES DE CAS
   // --------------------------------------------------------------------------
   function setupFilter(btnSelector, itemSelector, attrName) {
     const btns = document.querySelectorAll(btnSelector);
@@ -438,7 +511,6 @@
       });
     });
   }
-  setupFilter('[data-train-filter]', '.module-card', 'data-train-cat');
   setupFilter('[data-case-filter]', '.case-card', 'data-case-cat');
 
   // --------------------------------------------------------------------------

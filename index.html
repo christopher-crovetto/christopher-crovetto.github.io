@@ -216,7 +216,7 @@
           <a href="#pilier-formation" class="entry-btn" data-jump-pillar="pilier-formation" data-subject="Demande de formation (FR/EN)">
             <span class="entry-tag" data-i18n="pd_code">PILIER D • Formation technique &amp; pédagogie (FR / EN)</span>
             <strong data-i18n="entry_d_t">Un organisme de formation</strong>
-            <span class="sub" data-i18n="entry_d_d">Interventions FR/EN SQL, QGIS, Python, IA (Qualiopi)</span>
+            <span class="sub" data-i18n="entry_d_d">Intervenant catalogue, TP écoles &amp; intra FR/EN (SIG, Python, IA · Qualiopi)</span>
           </a>
         </div>
       </div>
@@ -246,220 +246,425 @@
   <!-- ==================== 2. LES 4 PILIERS D'OFFRE ==================== -->
   <section id="offres" class="section-alt">
     <div class="container">
-      <div class="section-header">
-        <span class="section-kicker" data-i18n="off_kicker">Ce que je réalise concrètement</span>
-        <h2 data-i18n="off_h2">Quatre pôles d'expertise complémentaires, des livrables tangibles</h2>
-        <p class="section-sub" data-i18n="off_sub">
-          Chaque intervention répond à un besoin opérationnel précis avec un périmètre clair, une documentation exploitable et un transfert de compétences pour laisser vos équipes autonomes.
-        </p>
+      <div class="section-header-row">
+        <div class="section-header">
+          <span class="section-kicker" data-i18n="off_kicker">Ce que je réalise concrètement</span>
+          <h2 data-i18n="off_h2">Quatre pôles d'expertise complémentaires, des livrables tangibles</h2>
+          <p class="section-sub" data-i18n="off_sub">
+            Cliquez sur un pilier pour consulter le détail des prestations, fiches forfaitaires et livrables. Chaque intervention répond à un besoin opérationnel précis avec documentation et transfert de compétences.
+          </p>
+        </div>
+        <button type="button" class="pillars-toggle-all" id="pillars-toggle-all" data-all-open="false" data-i18n="pillars_expand_all">
+          Tout déplier
+        </button>
       </div>
 
       <div class="pillars-stack">
         <!-- PILIER A : SIG, Télédétection & Python -->
-        <article class="offer-card" id="pilier-sig">
-          <div class="offer-head">
-            <div>
+        <article class="offer-card is-collapsed" id="pilier-sig">
+          <button type="button" class="offer-head offer-head-toggle" aria-expanded="false" aria-controls="body-pilier-sig">
+            <div class="offer-head-main">
               <span class="offer-code" data-i18n="pa_code">PILIER A • INGÉNIERIE GÉOSPATIALE &amp; DATA</span>
               <h3 data-i18n="pa_h3">Ingénierie SIG, télédétection et automatisation Python</h3>
               <p class="offer-targets" data-i18n-html="pa_targets"><strong>Cibles :</strong> bureaux d'études (environnement, aménagement, VRD), collectivités territoriales, syndicats mixtes (eau, énergie), éditeurs logiciels SIG.</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Mission SIG / Python / PostGIS')" data-i18n="pa_cta">Discuter d'une mission</a>
-          </div>
+            <span class="pillar-toggle-pill">
+              <span class="ptp-label" data-i18n="pillar_open">Déplier</span>
+              <span class="ptp-caret" aria-hidden="true">▾</span>
+            </span>
+          </button>
 
-          <div class="offer-grid">
-            <ul class="offer-list">
-              <li data-i18n-html="pa_li1"><strong>Bases de données spatiales :</strong> audit, modélisation, structuration, migration et optimisation de requêtes complexes sous <strong>PostgreSQL / PostGIS</strong> et <strong>SQLite / SpatiaLite</strong>.</li>
-              <li data-i18n-html="pa_li2"><strong>Automatisation &amp; pipelines data :</strong> scripts <strong>Python</strong> (<code>PyQGIS</code>, <code>Pandas</code>, <code>GeoPandas</code>, <code>GDAL/Rasterio</code>) et traitements <strong>FME</strong> pour industrialiser des tâches manuelles répétitives.</li>
-              <li data-i18n-html="pa_li3"><strong>WebSIG, portails cartographiques &amp; micro-apps métiers :</strong> déploiement et administration WebSIG (expérience éditeur Ciril GROUP), gabarits HTML / Mustache, et conception de <strong>portails cartographiques légers, mini-apps de signalement terrain et tableaux de bord web sur mesure</strong> (MapLibre, <code>.pmtiles</code>, Supabase) sur votre nom de domaine : accès sécurisé, formulaires géolocalisés et alertes automatiques (email / Telegram), sans serveur SIG lourd ni abonnement SaaS récurrent.</li>
-              <li data-i18n-html="pa_li4"><strong>Télédétection &amp; analyse environnementale :</strong> séries temporelles satellitaires (<strong>Sentinel-2</strong>), occupation des sols, observatoires fonciers (loi ZAN), îlots de chaleur urbains, sévérité incendie (<code>dNBR</code>).</li>
-              <li data-i18n-html="pa_li5"><strong>Support N2 &amp; administration Linux :</strong> diagnostic sur environnements On-Premise ou SaaS, analyse de logs, maintenance et documentation technique.</li>
-            </ul>
-
-            <div class="deliverables-box">
-              <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
-              <ul>
-                <li data-i18n="pa_d1">Base PostGIS documentée, propre et indexée</li>
-                <li data-i18n="pa_d2">Scripts Python versionnés sur Git avec guide d'usage</li>
-                <li data-i18n="pa_d3">Portail cartographique web ou micro-app métier clé en main (domaine dédié, accès sécurisé, alertes automatiques) et gabarits d'impression</li>
-                <li data-i18n="pa_d4">Cahier de procédures et transfert de compétences</li>
+          <div class="offer-body" id="body-pilier-sig" hidden>
+            <div class="offer-grid">
+              <ul class="offer-list">
+                <li data-i18n-html="pa_li1"><strong>Bases de données spatiales :</strong> audit, modélisation, structuration, migration et optimisation de requêtes complexes sous <strong>PostgreSQL / PostGIS</strong> et <strong>SQLite / SpatiaLite</strong>.</li>
+                <li data-i18n-html="pa_li2"><strong>Automatisation &amp; pipelines data :</strong> scripts <strong>Python</strong> (<code>PyQGIS</code>, <code>Pandas</code>, <code>GeoPandas</code>, <code>GDAL/Rasterio</code>) et traitements <strong>FME</strong> pour industrialiser des tâches manuelles répétitives.</li>
+                <li data-i18n-html="pa_li3"><strong>WebSIG, portails cartographiques &amp; micro-apps métiers :</strong> déploiement et administration WebSIG (expérience éditeur Ciril GROUP), gabarits HTML / Mustache, et conception de <strong>portails cartographiques légers, mini-apps de signalement terrain et tableaux de bord web sur mesure</strong> (MapLibre, <code>.pmtiles</code>, Supabase) sur votre nom de domaine : accès sécurisé, formulaires géolocalisés et alertes automatiques (email / Telegram), sans serveur SIG lourd ni abonnement SaaS récurrent.</li>
+                <li data-i18n-html="pa_li4"><strong>Télédétection &amp; analyse environnementale :</strong> séries temporelles satellitaires (<strong>Sentinel-2</strong>), occupation des sols, observatoires fonciers (loi ZAN), îlots de chaleur urbains, sévérité incendie (<code>dNBR</code>).</li>
+                <li data-i18n-html="pa_li5"><strong>Support N2 &amp; administration Linux :</strong> diagnostic sur environnements On-Premise ou SaaS, analyse de logs, maintenance et documentation technique.</li>
               </ul>
-              <span class="mono" style="font-size:0.74rem; color:var(--muted);" data-i18n="pa_note">Sur devis : régie ou forfait</span>
+
+              <div class="deliverables-box">
+                <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
+                <ul>
+                  <li data-i18n="pa_d1">Base PostGIS documentée, propre et indexée</li>
+                  <li data-i18n="pa_d2">Scripts Python versionnés sur Git avec guide d'usage</li>
+                  <li data-i18n="pa_d3">Portail cartographique web ou micro-app métier clé en main (domaine dédié, accès sécurisé, alertes automatiques) et gabarits d'impression</li>
+                  <li data-i18n="pa_d4">Cahier de procédures et transfert de compétences</li>
+                </ul>
+                <span class="mono" style="font-size:0.74rem; color:var(--muted); display:block; margin-bottom:12px;" data-i18n="pa_note">Sur devis : régie ou forfait</span>
+                <a href="#contact" class="btn btn-outline btn-sm" style="width:100%;" onclick="preselectSubject('Mission SIG / Python / PostGIS')" data-i18n="pa_cta">Discuter d'une mission</a>
+              </div>
+            </div>
+
+            <!-- 2 Fiches Offres Flash SIG (HTML + export PDF dynamique Google Docs) -->
+            <div class="flash-section">
+              <div class="flash-section-head">
+                <span class="offer-code" data-i18n="flash_kicker">OFFRES FLASH SIG • INTERVENTIONS AU FORFAIT</span>
+                <h4 data-i18n="flash_h4">Deux formats packagés pour démarrer vite</h4>
+                <p data-i18n="flash_sub">Périmètre cadré, tarifs forfaitaires indicatifs HT et validation préalable sur un extrait de données ou une démonstration de 15 minutes.</p>
+              </div>
+
+              <div class="flash-grid">
+                <!-- Offre Flash 1 -->
+                <div class="flash-card">
+                  <div class="flash-card-top">
+                    <span class="flash-badge" data-i18n="fl1_badge">OFFRE FLASH 01 • LIVRÉ EN 48 H</span>
+                    <h5 data-i18n="fl1_h5">Audit topologique express réseaux AC / AEP (48 h)</h5>
+                    <p class="flash-lead" data-i18n="fl1_lead">Détectez automatiquement les micro-écarts d'accrochage, conduites orphelines et jonctions sans pièce de raccordement, sans attendre une mise à jour de votre WebSIG.</p>
+                    <p class="flash-who" data-i18n-html="fl1_who"><strong>Pour qui ?</strong> Bureaux d'études VRD / hydraulique, syndicats des eaux, collectivités AEP / AC et géomètres-experts.</p>
+                  </div>
+
+                  <div class="flash-block">
+                    <strong class="flash-mini-title" data-i18n="fl1_deliv_t">Ce que vous recevez sous 48 h ouvrées :</strong>
+                    <ul class="flash-list">
+                      <li data-i18n-html="fl1_d1"><strong>GeoPackage (.gpkg) + styles QGIS (.qml)</strong> classant chaque anomalie : micro-écarts d'extrémités selon votre tolérance (1 mm à 10 cm), jonctions sans pièce (té, coude, regard, vanne), tronçons orphelins et doublons.</li>
+                      <li data-i18n-html="fl1_d2"><strong>Synthèse chiffrée d'1 page :</strong> compteurs par type d'anomalie, taux de fiabilité du linéaire et priorités de reprise.</li>
+                      <li data-i18n-html="fl1_d3"><strong>Restitution visio de 20 min</strong> pour la prise en main immédiate par votre équipe.</li>
+                    </ul>
+                  </div>
+
+                  <div class="flash-block">
+                    <strong class="flash-mini-title" data-i18n="fl1_steps_t">Déroulé en 3 étapes :</strong>
+                    <p class="flash-steps-line" data-i18n="fl1_steps">1. Envoi sécurisé (GPKG, SHP, GeoJSON ou DXF/DWG + projection &amp; tolérance) → 2. Pipeline Python / PostGIS avec filtrage des faux positifs → 3. Livraison sous 48 h ouvrées.</p>
+                  </div>
+
+                  <div class="flash-price-wrap">
+                    <table class="flash-table">
+                      <thead>
+                        <tr>
+                          <th data-i18n="fl1_th1">Périmètre réseau</th>
+                          <th data-i18n="fl1_th2">Forfait indicatif HT</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-i18n="fl1_r1_k">Réseau &lt; 100 km</td>
+                          <td class="mono" data-i18n="fl1_r1_v">1 200 € HT</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl1_r2_k">Réseau 100 à 400 km</td>
+                          <td class="mono" data-i18n="fl1_r2_v">1 900 € HT</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl1_r3_k">Réseau &gt; 400 km</td>
+                          <td class="mono" data-i18n="fl1_r3_v">2 800 € HT*</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl1_r4_k">Option Phase 2 (reprise BDD sur devis séparé)</td>
+                          <td class="mono" data-i18n="fl1_r4_v">+800 à 1 500 € HT</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="flash-footnote" data-i18n="fl1_note">* Sur devis pour très grands patrimoines. Diagnostic seul sur l'offre de base. Test gratuit sous 24 h sur un extrait de 5 à 10 km.</p>
+                  </div>
+
+                  <div class="flash-actions">
+                    <a href="#contact" class="flash-cta-link" onclick="preselectSubject('Mission SIG / Python / PostGIS', 'Forfait sur cahier des charges')" data-i18n="fl1_cta">Tester un extrait (5-10 km) →</a>
+                    <a href="https://docs.google.com/document/d/1Q8cgRqaVdERbQ-Z0Qhcv6jENUrqJZBuv01FXsfsHWxg/export?format=pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-discrete" data-i18n="pdf_btn_flash">↓ Fiche PDF</a>
+                  </div>
+                </div>
+
+                <!-- Offre Flash 2 -->
+                <div class="flash-card">
+                  <div class="flash-card-top">
+                    <span class="flash-badge" data-i18n="fl2_badge">OFFRE FLASH 02 • FORFAIT CLÉ EN MAIN</span>
+                    <h5 data-i18n="fl2_h5">Automatisation SIG / Python &amp; Micro-App Cartographique</h5>
+                    <p class="flash-lead" data-i18n="fl2_lead">Supprimez les manipulations manuelles répétitives (QGIS / Excel) ou déployez une carte web métier fluide en quelques jours, sans serveur SIG lourd ni licence coûteuse.</p>
+                    <p class="flash-who" data-i18n-html="fl2_who"><strong>Pour qui ?</strong> Bureaux d'études (VRD, environnement, ENR), cabinets de géomètres-experts, PME et services techniques de collectivités.</p>
+                  </div>
+
+                  <div class="flash-block">
+                    <strong class="flash-mini-title" data-i18n="fl2_fmt_t">Formats d'intervention au forfait :</strong>
+                    <ul class="flash-list">
+                      <li data-i18n-html="fl2_d1"><strong>Format A - Automatisation Python / PostGIS :</strong> pipeline reproductible (nettoyage, croisements multi-couches, contrôles qualité, atlas PDF ou exports Excel/CSV), livré avec code commenté et guide vidéo de 5 min.</li>
+                      <li data-i18n-html="fl2_d2"><strong>Format B - Micro-app cartographique web légère :</strong> portail MapLibre / PMTiles / Supabase rapide sur PC et mobile, filtres, saisie terrain et droits d'accès sécurisés (PostGIS RLS).</li>
+                      <li data-i18n-html="fl2_d3"><strong>Option complémentaire - POC IA locale / RAG :</strong> assistant documentaire 100 % hors-cloud pour interroger vos CCTP, études d'impact, PLU ou archives internes.</li>
+                    </ul>
+                  </div>
+
+                  <div class="flash-price-wrap">
+                    <table class="flash-table">
+                      <thead>
+                        <tr>
+                          <th data-i18n="fl2_th1">Prestation</th>
+                          <th data-i18n="fl2_th2">Forfait indicatif HT</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr>
+                          <td data-i18n="fl2_r1_k">Script d'automatisation simple (1 flux + vidéo)</td>
+                          <td class="mono" data-i18n="fl2_r1_v">Dès 1 500 € HT</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl2_r2_k">Pipeline multi-sources PostGIS / Atlas PDF</td>
+                          <td class="mono" data-i18n="fl2_r2_v">2 500 à 3 500 € HT</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl2_r3_k">Micro-app cartographique web sur mesure</td>
+                          <td class="mono" data-i18n="fl2_r3_v">2 500 à 5 500 € HT</td>
+                        </tr>
+                        <tr>
+                          <td data-i18n="fl2_r4_k">Option Hébergement &amp; Maintenance</td>
+                          <td class="mono" data-i18n="fl2_r4_v">Dès 50 € HT/mois</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <p class="flash-footnote" data-i18n="fl2_note">Chiffrage ferme sous 48 h après 15 min de démo de votre tâche actuelle (acompte 30-50 %, 1 jeu test et 1 passe de recette inclus).</p>
+                  </div>
+
+                  <div class="flash-actions">
+                    <a href="#contact" class="flash-cta-link" onclick="preselectSubject('Mission SIG / Python / PostGIS', 'Forfait sur cahier des charges')" data-i18n="fl2_cta">Chiffrer mon besoin (15 min) →</a>
+                    <a href="https://docs.google.com/document/d/1sEwoFiIhyGAjZKt68EONSfCrQxTmWnuHm51mMjvj6c8/export?format=pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-discrete" data-i18n="pdf_btn_flash">↓ Fiche PDF</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- PILIER B : IA Souveraine & RAG Local -->
-        <article class="offer-card" id="pilier-ia">
-          <div class="offer-head">
-            <div>
+        <article class="offer-card is-collapsed" id="pilier-ia">
+          <button type="button" class="offer-head offer-head-toggle" aria-expanded="false" aria-controls="body-pilier-ia">
+            <div class="offer-head-main">
               <span class="offer-code" data-i18n="pb_code">PILIER B • IA SOUVERAINE ON-PREMISE</span>
               <h3 data-i18n="pb_h3">IA souveraine et assistants documentaires locaux (RAG)</h3>
               <p class="offer-targets" data-i18n-html="pb_targets"><strong>Cibles :</strong> PME, cabinets juridiques et comptables, bureaux d'études, collectivités soumises à des contraintes strictes de confidentialité.</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Déploiement IA locale (RAG RGPD)')" data-i18n="pb_cta">Cadrer un projet RAG</a>
-          </div>
+            <span class="pillar-toggle-pill">
+              <span class="ptp-label" data-i18n="pillar_open">Déplier</span>
+              <span class="ptp-caret" aria-hidden="true">▾</span>
+            </span>
+          </button>
 
-          <div class="offer-promise" data-i18n-html="pb_promise">
-            <strong>Promesse centrale :</strong> interroger vos propres documents internes (contrats, CCTP, archives techniques, procédures) avec la puissance d'un modèle de langage, <strong>100 % hors-ligne, sans envoi de données dans le cloud et sans abonnement API récurrent</strong>.
-          </div>
-
-          <div class="offer-grid">
-            <ul class="offer-list">
-              <li data-i18n-html="pb_li1"><strong>Cadrage &amp; audit RGPD :</strong> identification des cas d'usage rentables, tri du corpus documentaire et dimensionnement matériel (station GPU locale ou serveur interne).</li>
-              <li data-i18n-html="pb_li2"><strong>Déploiement clé en main :</strong> installation complète de la stack locale (<strong>Python, Ollama, ChromaDB</strong> et interface web locale dédiée), pipeline d'ingestion documentaire et gestion des droits d'accès.</li>
-              <li data-i18n-html="pb_li3"><strong>Gouvernance &amp; prise en main :</strong> rédaction de la charte d'usage IA interne et formation des équipes, appuyées sur mon expérience d'ancien référent RGPD en collectivité.</li>
-            </ul>
-
-            <div class="deliverables-box">
-              <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
-              <ul>
-                <li data-i18n="pb_d1">Instance RAG opérationnelle sur votre machine locale</li>
-                <li data-i18n="pb_d2">Guide d'administration et de mise à jour du corpus</li>
-                <li data-i18n="pb_d3">Charte d'usage IA interne conforme RGPD</li>
-                <li data-i18n="pb_d4">Atelier de prise en main pour les utilisateurs</li>
-              </ul>
-              <span class="mono" style="font-size:0.74rem; color:var(--muted);" data-i18n="pb_note">0 octet envoyé vers un cloud tiers</span>
+          <div class="offer-body" id="body-pilier-ia" hidden>
+            <div class="offer-promise" data-i18n-html="pb_promise">
+              <strong>Promesse centrale :</strong> interroger vos propres documents internes (contrats, CCTP, archives techniques, procédures) avec la puissance d'un modèle de langage, <strong>100 % hors-ligne, sans envoi de données dans le cloud et sans abonnement API récurrent</strong>.
             </div>
-          </div>
 
-          <!-- Module interactif #2 : Comparateur IA Cloud vs IA Locale -->
-          <div class="rag-compare">
-            <div class="rag-compare-top">
-              <strong data-i18n="rag_title">Comparateur : IA Cloud classique vs IA Locale (RAG on-premise)</strong>
-              <div class="rag-size-tabs" role="tablist" aria-label="Taille d'organisation">
-                <button type="button" class="rag-tab active" data-rag-size="small" data-i18n="rag_tab_s">PME (5 à 10 pers.)</button>
-                <button type="button" class="rag-tab" data-rag-size="mid" data-i18n="rag_tab_m">Structure (20 à 50 pers.)</button>
-                <button type="button" class="rag-tab" data-rag-size="cabinet" data-i18n="rag_tab_c">Cabinet sensible (RGPD)</button>
+            <div class="offer-grid">
+              <ul class="offer-list">
+                <li data-i18n-html="pb_li1"><strong>Cadrage &amp; audit RGPD :</strong> identification des cas d'usage rentables, tri du corpus documentaire et dimensionnement matériel (station GPU locale ou serveur interne).</li>
+                <li data-i18n-html="pb_li2"><strong>Déploiement clé en main :</strong> installation complète de la stack locale (<strong>Python, Ollama, ChromaDB</strong> et interface web locale dédiée), pipeline d'ingestion documentaire et gestion des droits d'accès.</li>
+                <li data-i18n-html="pb_li3"><strong>Gouvernance &amp; prise en main :</strong> rédaction de la charte d'usage IA interne et formation des équipes, appuyées sur mon expérience d'ancien référent RGPD en collectivité.</li>
+              </ul>
+
+              <div class="deliverables-box">
+                <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
+                <ul>
+                  <li data-i18n="pb_d1">Instance RAG opérationnelle sur votre machine locale</li>
+                  <li data-i18n="pb_d2">Guide d'administration et de mise à jour du corpus</li>
+                  <li data-i18n="pb_d3">Charte d'usage IA interne conforme RGPD</li>
+                  <li data-i18n="pb_d4">Atelier de prise en main pour les utilisateurs</li>
+                </ul>
+                <span class="mono" style="font-size:0.74rem; color:var(--muted); display:block; margin-bottom:12px;" data-i18n="pb_note">0 octet envoyé vers un cloud tiers</span>
+                <a href="#contact" class="btn btn-outline btn-sm" style="width:100%;" onclick="preselectSubject('Déploiement IA locale (RAG RGPD)')" data-i18n="pb_cta">Cadrer un projet RAG</a>
               </div>
             </div>
-            <div class="table-wrap">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th data-i18n="rag_th1">Critère dirigeant</th>
-                    <th data-i18n="rag_th2">IA Cloud (licences / API)</th>
-                    <th class="col-win" data-i18n="rag_th3">Assistant IA Local (RAG)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong data-i18n="rag_r1_k">Confidentialité des documents</strong></td>
-                    <td data-i18n="rag_r1_c">Données transmises sur serveurs tiers externes</td>
-                    <td class="col-win" data-i18n="rag_r1_l">100 % hébergé dans vos locaux, aucune fuite externe</td>
-                  </tr>
-                  <tr>
-                    <td><strong data-i18n="rag_r2_k">Coût API &amp; licences sur 2 ans</strong></td>
-                    <td id="rag-cost-cloud">~1 400 à 2 400 € sur 2 ans (abonnements par siège + tokens API)</td>
-                    <td class="col-win" id="rag-cost-local">0 € d'abonnement API (investissement matériel amorti dès l'année 1)</td>
-                  </tr>
-                  <tr>
-                    <td><strong data-i18n="rag_r3_k">Fonctionnement hors-ligne</strong></td>
-                    <td data-i18n="rag_r3_c">Impossible en cas de coupure Internet ou site isolé</td>
-                    <td class="col-win" data-i18n="rag_r3_l">Opérationnel 100 % hors-ligne sur votre réseau local</td>
-                  </tr>
-                  <tr>
-                    <td><strong data-i18n="rag_r4_k">Conformité RGPD &amp; audit</strong></td>
-                    <td data-i18n="rag_r4_c">Transferts hors UE possibles, DPA complexe à maintenir</td>
-                    <td class="col-win" data-i18n="rag_r4_l">Souveraineté native, traçabilité simple, charte interne claire</td>
-                  </tr>
-                </tbody>
-              </table>
+
+            <!-- Module interactif #2 : Comparateur IA Cloud vs IA Locale -->
+            <div class="rag-compare">
+              <div class="rag-compare-top">
+                <strong data-i18n="rag_title">Comparateur : IA Cloud classique vs IA Locale (RAG on-premise)</strong>
+                <div class="rag-size-tabs" role="tablist" aria-label="Taille d'organisation">
+                  <button type="button" class="rag-tab active" data-rag-size="small" data-i18n="rag_tab_s">PME (5 à 10 pers.)</button>
+                  <button type="button" class="rag-tab" data-rag-size="mid" data-i18n="rag_tab_m">Structure (20 à 50 pers.)</button>
+                  <button type="button" class="rag-tab" data-rag-size="cabinet" data-i18n="rag_tab_c">Cabinet sensible (RGPD)</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="clean-table">
+                  <thead>
+                    <tr>
+                      <th data-i18n="rag_th1">Critère dirigeant</th>
+                      <th data-i18n="rag_th2">IA Cloud (licences / API)</th>
+                      <th class="col-win" data-i18n="rag_th3">Assistant IA Local (RAG)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong data-i18n="rag_r1_k">Confidentialité des documents</strong></td>
+                      <td data-i18n="rag_r1_c">Données transmises sur serveurs tiers externes</td>
+                      <td class="col-win" data-i18n="rag_r1_l">100 % hébergé dans vos locaux, aucune fuite externe</td>
+                    </tr>
+                    <tr>
+                      <td><strong data-i18n="rag_r2_k">Coût API &amp; licences sur 2 ans</strong></td>
+                      <td id="rag-cost-cloud">~1 400 à 2 400 € sur 2 ans (abonnements par siège + tokens API)</td>
+                      <td class="col-win" id="rag-cost-local">0 € d'abonnement API (investissement matériel amorti dès l'année 1)</td>
+                    </tr>
+                    <tr>
+                      <td><strong data-i18n="rag_r3_k">Fonctionnement hors-ligne</strong></td>
+                      <td data-i18n="rag_r3_c">Impossible en cas de coupure Internet ou site isolé</td>
+                      <td class="col-win" data-i18n="rag_r3_l">Opérationnel 100 % hors-ligne sur votre réseau local</td>
+                    </tr>
+                    <tr>
+                      <td><strong data-i18n="rag_r4_k">Conformité RGPD &amp; audit</strong></td>
+                      <td data-i18n="rag_r4_c">Transferts hors UE possibles, DPA complexe à maintenir</td>
+                      <td class="col-win" data-i18n="rag_r4_l">Souveraineté native, traçabilité simple, charte interne claire</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </article>
 
         <!-- PILIER C : Télémétrie Off-Grid Kornati -->
-        <article class="offer-card kornati-card" id="pilier-kornati">
-          <div class="offer-head">
-            <div>
+        <article class="offer-card kornati-card is-collapsed" id="pilier-kornati">
+          <button type="button" class="offer-head offer-head-toggle" aria-expanded="false" aria-controls="body-pilier-kornati">
+            <div class="offer-head-main">
               <span class="offer-code" data-i18n="pc_code">PILIER C • PRODUIT &amp; INGÉNIERIE MATÉRIELLE (KORNATI)</span>
               <h3 data-i18n="pc_h3">Télémétrie off-grid, réseaux LoRa et SIG tactique (Kornati)</h3>
               <p class="offer-targets" data-i18n-html="pc_targets"><strong>Cibles :</strong> exploitations agricoles (France, Brésil, Argentine, Australie), gestionnaires d'espaces naturels et forestiers, collectivités (suivi hydrologique / crues), sites isolés sans 4G.</p>
             </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-i18n="pc_cta1">Visiter le site Kornati ↗</a>
-              <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="pc_cta2">Portail télémétrie ↗</a>
+            <span class="pillar-toggle-pill">
+              <span class="ptp-label" data-i18n="pillar_open">Déplier</span>
+              <span class="ptp-caret" aria-hidden="true">▾</span>
+            </span>
+          </button>
+
+          <div class="offer-body" id="body-pilier-kornati" hidden>
+            <div class="offer-promise" data-i18n-html="pc_promise">
+              <strong>Vitrine de maîtrise de bout en bout :</strong> conception complète du capteur solaire étanche et de la radiofréquence jusqu'au firmware C++, à la base spatiale et au tableau de bord cartographique web.
             </div>
-          </div>
 
-          <div class="offer-promise" data-i18n-html="pc_promise">
-            <strong>Vitrine de maîtrise de bout en bout :</strong> conception complète du capteur solaire étanche et de la radiofréquence jusqu'au firmware C++, à la base spatiale et au tableau de bord cartographique web.
-          </div>
-
-          <div class="offer-grid">
-            <ul class="offer-list">
-              <li data-i18n-html="pc_li1"><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes, alimentation solaire haute durabilité avec gestion intelligente de batterie, boîtiers étanches IP66 respirants et contrôle radio individuel en bande 868 MHz.</li>
-              <li data-i18n-html="pc_li2"><strong>Firmware &amp; résilience radio :</strong> firmware embarqué sur mesure (C++) avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
-              <li data-i18n-html="pc_li3"><strong>Pipeline de données souverain :</strong> collecte 100 % locale au bureau (0 €/mois) ou accès distant sécurisé en option + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
-              <li data-i18n-html="pc_li4"><strong>Maturité industrielle :</strong> élaboration du <strong>Dossier Technique de Construction (DTC)</strong>, démarche d'<strong>auto-certification CE</strong> et documentation utilisateur complète.</li>
-              <li data-i18n-html="pc_li5"><strong>Cas d'usage terrain :</strong> surveillance de cuves et abreuvoirs agricoles, suivi de niveaux d'eau / alertes crues, détection d'intrusion sur sites isolés.</li>
-            </ul>
-
-            <div class="deliverables-box">
-              <h4 data-i18n="pc_deliv_h4">Chaîne complète maîtrisée</h4>
-              <ul>
-                <li data-i18n="pc_d1">Électronique, autonomie solaire &amp; calibration radio</li>
-                <li data-i18n="pc_d2">Firmware embarqué basse consommation chiffré AES-256</li>
-                <li data-i18n="pc_d3">Stockage local ou distant &amp; alertes email / Telegram</li>
-                <li data-i18n="pc_d4">DTC, conformité CE et déploiement terrain clé en main</li>
+            <div class="offer-grid">
+              <ul class="offer-list">
+                <li data-i18n-html="pc_li1"><strong>Matériel Kornati assemblé prêt à l'emploi :</strong> nœuds capteurs et relais radio solaires autonomes, alimentation solaire haute durabilité avec gestion intelligente de batterie, boîtiers étanches IP66 respirants et contrôle radio individuel en bande 868 MHz.</li>
+                <li data-i18n-html="pc_li2"><strong>Firmware &amp; résilience radio :</strong> firmware embarqué sur mesure (C++) avec chiffrement <strong>AES-256</strong>, écoute avant émission (<em>Listen-Before-Talk</em>) et routage maillé adaptatif multi-sauts.</li>
+                <li data-i18n-html="pc_li3"><strong>Pipeline de données souverain :</strong> collecte 100 % locale au bureau (0 €/mois) ou accès distant sécurisé en option + tableau de bord cartographique web, sans dépendance opérateur ni abonnement contraignant.</li>
+                <li data-i18n-html="pc_li4"><strong>Maturité industrielle :</strong> élaboration du <strong>Dossier Technique de Construction (DTC)</strong>, démarche d'<strong>auto-certification CE</strong> et documentation utilisateur complète.</li>
+                <li data-i18n-html="pc_li5"><strong>Cas d'usage terrain :</strong> surveillance de cuves et abreuvoirs agricoles, suivi de niveaux d'eau / alertes crues, détection d'intrusion sur sites isolés.</li>
               </ul>
-              <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" style="font-size:0.84rem; font-weight:700; color:var(--copper);" data-i18n="pc_link">Découvrir l'offre dédiée Kornati →</a>
+
+              <div class="deliverables-box">
+                <h4 data-i18n="pc_deliv_h4">Chaîne complète maîtrisée</h4>
+                <ul>
+                  <li data-i18n="pc_d1">Électronique, autonomie solaire &amp; calibration radio</li>
+                  <li data-i18n="pc_d2">Firmware embarqué basse consommation chiffré AES-256</li>
+                  <li data-i18n="pc_d3">Stockage local ou distant &amp; alertes email / Telegram</li>
+                  <li data-i18n="pc_d4">DTC, conformité CE et déploiement terrain clé en main</li>
+                </ul>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <a href="https://kornati.github.io/" data-kornati-link target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-sm" data-i18n="pc_cta1">Visiter le site Kornati ↗</a>
+                  <a href="https://kornati.github.io/telemetry/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="pc_cta2">Portail télémétrie ↗</a>
+                </div>
+              </div>
             </div>
           </div>
         </article>
 
-        <!-- PILIER D : Formation Technique FR/EN -->
-        <article class="offer-card" id="pilier-formation">
-          <div class="offer-head">
-            <div>
+        <!-- PILIER D : Fiche de Compétences Intervenant Formateur (FR/EN) -->
+        <article class="offer-card is-collapsed" id="pilier-formation">
+          <button type="button" class="offer-head offer-head-toggle" aria-expanded="false" aria-controls="body-pilier-formation">
+            <div class="offer-head-main">
               <span class="offer-code" data-i18n="pd_code">PILIER D • FORMATION TECHNIQUE &amp; PÉDAGOGIE (FR / EN)</span>
-              <h3 data-i18n="pd_h3">Formation technique et accompagnement utilisateurs (Qualiopi)</h3>
-              <p class="offer-targets" data-i18n-html="pd_targets"><strong>Cibles :</strong> organismes de formation (sous-traitance Qualiopi), entreprises, collectivités, équipes techniques internationales.</p>
+              <h3 data-i18n="pd_h3">Fiche intervenant formateur SIG, Data &amp; IA (Qualiopi)</h3>
+              <p class="offer-targets" data-i18n-html="pd_targets"><strong>Cibles :</strong> organismes de formation IT &amp; métiers (sous-traitance Qualiopi), écoles supérieures / CFA, entreprises et collectivités (FR / EN).</p>
             </div>
-            <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Demande de formation (FR/EN)', 'Vacation formation')" data-i18n="pd_cta">Demander un programme</a>
-          </div>
+            <span class="pillar-toggle-pill">
+              <span class="ptp-label" data-i18n="pillar_open">Déplier</span>
+              <span class="ptp-caret" aria-hidden="true">▾</span>
+            </span>
+          </button>
 
-          <p style="font-size:0.9rem; color:var(--ink-2); margin-bottom:14px;" data-i18n-html="pd_intro">
-            Programmes conçus sur mesure de <strong>1 à 5 jours</strong> (présentiel ou classe virtuelle), en <strong>français et en anglais</strong>, sur les technologies que je pratique au quotidien (expérience confirmée en formation clients chez un éditeur WebSIG en France et à l'international, dont l'Inde, ainsi qu'en ateliers collectivité).
-          </p>
+          <div class="offer-body" id="body-pilier-formation" hidden>
+            <div class="trainer-sheet">
+              <div class="trainer-sheet-head">
+                <div>
+                  <span class="trainer-kicker" data-i18n="pd_s_kicker">FICHE DE COMPÉTENCES INTERVENANT • ASTROLABE CAE (QUALIOPI)</span>
+                  <strong class="trainer-role" data-i18n="pd_s_role">Formateur Technique &amp; Ingénieur SIG / Data / IA · Rennes (35), Grand Ouest &amp; Distanciel (FR / EN)</strong>
+                </div>
+                <a href="https://docs.google.com/document/d/1dRKba0ck4rYccDoP4FmhFDU5CGZwT0K4PjCFoGdQxsw/export?format=pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-discrete" data-i18n="pdf_btn_intervenant">↓ Télécharger la fiche (PDF)</a>
+              </div>
 
-          <div class="tabs-bar" role="tablist" aria-label="Filtrer les thèmes de formation">
-            <button type="button" class="tab-pill active" data-train-filter data-filter="all" data-i18n="pd_f_all">Tous les thèmes</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="data" data-i18n="pd_f_data">Data &amp; SIG</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="ia" data-i18n="pd_f_ia">IA opérationnelle &amp; RAG</button>
-            <button type="button" class="tab-pill" data-train-filter data-filter="collab" data-i18n="pd_f_collab">Collaboratif &amp; IT</button>
-          </div>
+              <div class="offer-promise" data-i18n-html="pd_intro">
+                Ingénieur géomaticien et data (Double Master : TELENVI Géomatique/Télédétection + Langues &amp; Sociétés Les Amériques / Licence LLCER Anglais), ancien spécialiste WebSIG &amp; formateur logiciel chez Ciril GROUP. Habitué à animer des sessions techniques et métiers en français comme en anglais (équipes TDF, collectivités, clients internationaux). <strong>Disponible pour animer vos sessions catalogue existantes, encadrer des TP écoles ou intervenir en intra sur mesure.</strong>
+              </div>
 
-          <div class="modules-grid">
-            <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m1_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m1_dur">2 à 4 jours</span></div>
-              <h4 data-i18n="pd_m1_t">SQL &amp; PostgreSQL / PostGIS</h4>
-              <p data-i18n="pd_m1_d">Des fondamentaux aux requêtes spatiales complexes, indexation, modélisation et bonnes pratiques d'audit.</p>
-            </div>
-            <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m2_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m2_dur">2 à 5 jours</span></div>
-              <h4 data-i18n="pd_m2_t">QGIS, PyQGIS &amp; Python Data</h4>
-              <p data-i18n="pd_m2_d">Automatisation de traitements géospatiaux et tabulaires avec PyQGIS, Pandas, GeoPandas et scripts reproductibles.</p>
-            </div>
-            <div class="module-card" data-train-cat="data">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m3_c">DATA &amp; SIG</span><span class="module-dur" data-i18n="pd_m3_dur">1 à 3 jours</span></div>
-              <h4 data-i18n="pd_m3_t">WebSIG (administration &amp; usages métiers)</h4>
-              <p data-i18n="pd_m3_d">Prise en main métier (réseaux, urbanisme, générateur), paramétrage et gabarits d'impression HTML / Mustache (FR/EN).</p>
-            </div>
-            <div class="module-card" data-train-cat="ia">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m4_c">IA OPÉRATIONNELLE</span><span class="module-dur" data-i18n="pd_m4_dur">1 à 2 jours</span></div>
-              <h4 data-i18n="pd_m4_t">Sensibilisation &amp; prise en main IA en entreprise</h4>
-              <p data-i18n="pd_m4_d">Usages concrets par métier, cadrage des bonnes pratiques internes et prise en main raisonnée (Claude, ChatGPT, Mistral, Gemini, Copilot).</p>
-            </div>
-            <div class="module-card" data-train-cat="ia">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m5_c">IA SOUVERAINE</span><span class="module-dur" data-i18n="pd_m5_dur">2 à 3 jours</span></div>
-              <h4 data-i18n="pd_m5_t">Concevoir un assistant documentaire local (RAG)</h4>
-              <p data-i18n="pd_m5_d">Mise en pratique complète sur cas réels : Ollama, ChromaDB, ingestion documentaire Python et déploiement hors-ligne.</p>
-            </div>
-            <div class="module-card" data-train-cat="collab">
-              <div class="module-meta"><span class="module-cat" data-i18n="pd_m6_c">COLLABORATIF &amp; IT</span><span class="module-dur" data-i18n="pd_m6_dur">1 à 2 jours</span></div>
-              <h4 data-i18n="pd_m6_t">Microsoft 365, Teams &amp; administration Azure AD</h4>
-              <p data-i18n="pd_m6_d">Ateliers utilisateurs opérationnels, structuration des espaces collaboratifs et administration des comptes et droits.</p>
+              <!-- 1. Domaines d'animation -->
+              <div class="trainer-block">
+                <h4 class="trainer-sec-title" data-i18n="pd_sec1">1. Domaines d'animation (adaptables à vos supports &amp; programmes)</h4>
+                <div class="table-wrap">
+                  <table class="clean-table trainer-table">
+                    <thead>
+                      <tr>
+                        <th data-i18n="pd_th1">Domaine</th>
+                        <th data-i18n="pd_th2">Thématiques &amp; outils couverts</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong data-i18n="pd_r1_k">SIG &amp; Bases spatiales</strong></td>
+                        <td data-i18n="pd_r1_v">QGIS (initiation à avancé), PostgreSQL / PostGIS, topologie réseaux (AC/AEP), collecte terrain (QField), cartographie web (MapLibre, Leaflet).</td>
+                      </tr>
+                      <tr>
+                        <td><strong data-i18n="pd_r2_k">Télédétection &amp; Imagerie</strong></td>
+                        <td data-i18n="pd_r2_v">Sentinel-1 / Sentinel-2, indices spectraux (NDVI, NDWI, dNBR), suivi foncier &amp; loi ZAN, traitements LiDAR HD, analyse diachronique.</td>
+                      </tr>
+                      <tr>
+                        <td><strong data-i18n="pd_r3_k">Python &amp; Data</strong></td>
+                        <td data-i18n="pd_r3_v">Python (initiation, automatisation de traitements, Pandas / GeoPandas), SQL opérationnel, Git / GitHub, bases web (HTML/CSS/JS).</td>
+                      </tr>
+                      <tr>
+                        <td><strong data-i18n="pd_r4_k">IA générative &amp; Confidentialité</strong></td>
+                        <td data-i18n="pd_r4_v">Usages professionnels quotidiens (prompting, workflows), sensibilisation RGPD &amp; fuites de données, initiation IA locale / RAG hors-cloud (Ollama, ChromaDB).</td>
+                      </tr>
+                      <tr>
+                        <td><strong data-i18n="pd_r5_k">IoT / Embarqué (Écoles &amp; filières techniques)</strong></td>
+                        <td data-i18n="pd_r5_v">Bases LoRa / sub-GHz (868 MHz), microcontrôleurs (ESP32 / nRF52), pipelines capteurs autonomes vers bases SQLite / PostgreSQL / Supabase.</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="trainer-note" data-i18n="pd_open_note">
+                  Également ouvert à l'animation d'autres modules connexes ou d'initiation (bureautique, culture numérique, outils collaboratifs, RGPD, anglais professionnel) à partir de vos supports.
+                </p>
+              </div>
+
+              <!-- 2, 3 & 4 : Références + Diplômes & Modalités -->
+              <div class="trainer-bottom-grid">
+                <div class="trainer-subcard">
+                  <h4 class="trainer-sec-title" data-i18n="pd_sec2">2. Références &amp; expérience pédagogique</h4>
+                  <ul class="offer-list">
+                    <li data-i18n-html="pd_ref1"><strong>Formations logicielles &amp; transfert de compétences (FR / EN) - Ciril GROUP (2024-2026) :</strong> formation d'utilisateurs et d'administrateurs SIG en entreprises (notamment équipes TDF), collectivités, bureaux d'études et clients internationaux ; rédaction de supports et documentations techniques.</li>
+                    <li data-i18n-html="pd_ref2"><strong>Accompagnement &amp; formation SaaS environnemental - TK'Blue (2024) :</strong> formation de chargeurs et transporteurs européens au reporting GES / Bilan Carbone et traduction de documentations techniques (FR / EN).</li>
+                    <li data-i18n-html="pd_ref3"><strong>Ateliers utilisateurs, SIG &amp; RGPD en collectivité - CC Saint-Méen Montauban (2023-2024) :</strong> conception et animation d'ateliers numériques et collaboratifs, référent RGPD, suivi foncier (loi ZAN) et télédétection urbaine.</li>
+                    <li data-i18n-html="pd_ref4"><strong>Recherche appliquée &amp; terrain - CNRS Laboratoire LETG Rennes (2022) :</strong> traitement de 30 ans d'images satellites en Python et instrumentation météo in-situ (Mato Grosso, Brésil).</li>
+                  </ul>
+                </div>
+
+                <div class="trainer-subcard">
+                  <h4 class="trainer-sec-title" data-i18n="pd_sec3">3. Diplômes &amp; langues</h4>
+                  <ul class="trainer-compact-list">
+                    <li data-i18n-html="pd_ed1"><strong>Master GAED - Télédétection &amp; Environnement (TELENVI)</strong>, Université Rennes 2 &amp; Institut Agro (mention, 2022) &bull; <strong>POE Développeur Full Stack</strong>, ENI École (2023).</li>
+                    <li data-i18n-html="pd_ed2"><strong>Master Langues &amp; Sociétés : Les Amériques</strong> (2020) &amp; <strong>Licence LLCER Anglais</strong> (2018), Université Rennes 2 (+ semestre UQTR Québec).</li>
+                    <li data-i18n-html="pd_ed3"><strong>Langues d'intervention :</strong> Français (natif), Anglais (animation 100 % en anglais), Espagnol (support / échanges), notions Portugais &amp; Russe.</li>
+                  </ul>
+
+                  <h4 class="trainer-sec-title" style="margin-top:16px;" data-i18n="pd_sec4">4. Modalités pratiques d'intervention</h4>
+                  <dl class="trainer-meta-dl">
+                    <div>
+                      <dt data-i18n="pd_mod1_k">Zone &amp; Format</dt>
+                      <dd data-i18n="pd_mod1_v">Présentiel (Rennes, Bretagne, Grand Ouest, Paris TGV - Permis B) ou classe virtuelle / distanciel.</dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="pd_mod2_k">Types de missions</dt>
+                      <dd data-i18n="pd_mod2_v">Animation de formations catalogue existantes, demi-journées, sessions 1 à 5 jours, encadrement de TP ou jurys.</dd>
+                    </div>
+                    <div>
+                      <dt data-i18n="pd_mod3_k">Cadre administratif</dt>
+                      <dd data-i18n="pd_mod3_v">Facturation et conventions gérées simplement via Astrolabe CAE (organisme certifié Qualiopi).</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <div class="trainer-actions">
+                <a href="#contact" class="btn btn-primary btn-sm" onclick="preselectSubject('Demande de formation (FR/EN)', 'Vacation formation')" data-i18n="pd_cta">Proposer une intervention</a>
+                <a href="https://www.linkedin.com/in/christopher-crovetto-geo" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" data-i18n="pd_linkedin">Profil LinkedIn ↗</a>
+                <a href="https://docs.google.com/document/d/1dRKba0ck4rYccDoP4FmhFDU5CGZwT0K4PjCFoGdQxsw/export?format=pdf" target="_blank" rel="noopener noreferrer" class="btn-pdf-discrete" data-i18n="pdf_btn_intervenant">↓ Télécharger la fiche (PDF)</a>
+              </div>
             </div>
           </div>
         </article>
