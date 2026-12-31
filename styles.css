@@ -958,11 +958,111 @@ h2 {
   text-decoration: none;
 }
 
-/* Offres Flash SIG dans le Pilier A */
+/* Offres Flash SIG dans le Pilier A (Étage 1) */
 .flash-section {
   margin-top: 26px;
   padding-top: 24px;
   border-top: 1px dashed var(--border);
+}
+.flash-section.flash-top {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Autres expertises sur mesure dans le Pilier A (Étage 2) */
+.custom-expertise-section {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px dashed var(--border);
+}
+.custom-expertise-head {
+  margin-bottom: 14px;
+}
+.custom-expertise-head h4 {
+  font-size: 1.04rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+.custom-expertise-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.expertise-mini-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 15px 17px;
+  transition: border-color 0.18s;
+}
+.expertise-mini-card:hover {
+  border-color: var(--border-strong);
+}
+.expertise-mini-card h5 {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.expertise-mini-card p {
+  font-size: 0.83rem;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+.custom-expertise-foot {
+  margin-top: 14px;
+  padding: 12px 15px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.custom-expertise-foot p {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Bandeau compact Livrables tangibles en bas du Pilier A */
+.pa-deliv-strip {
+  margin-top: 18px;
+  padding: 15px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.pa-deliv-title {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 9px;
+}
+.pa-deliv-strip ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px 18px;
+}
+.pa-deliv-strip li {
+  font-size: 0.83rem;
+  color: var(--ink);
+  padding-left: 17px;
+  position: relative;
+  line-height: 1.42;
+}
+.pa-deliv-strip li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--green);
+  font-weight: 700;
 }
 .flash-section-head {
   margin-bottom: 16px;
@@ -2306,7 +2406,7 @@ dialog.lightbox {
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 1040px) {
-  .hero-top, .offer-grid, .flash-grid, .trainer-bottom-grid, .map-demo-body,
+  .hero-top, .offer-grid, .flash-grid, .custom-expertise-grid, .pa-deliv-strip ul, .trainer-bottom-grid, .map-demo-body,
   .case-content-split, .case-content-split.fire-split,
   .lab-box, .bio-grid, .contact-grid {
     grid-template-columns: 1fr;

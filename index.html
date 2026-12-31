@@ -272,30 +272,8 @@
           </button>
 
           <div class="offer-body" id="body-pilier-sig" hidden>
-            <div class="offer-grid">
-              <ul class="offer-list">
-                <li data-i18n-html="pa_li1"><strong>Bases de données spatiales :</strong> audit, modélisation, structuration, migration et optimisation de requêtes complexes sous <strong>PostgreSQL / PostGIS</strong> et <strong>SQLite / SpatiaLite</strong>.</li>
-                <li data-i18n-html="pa_li2"><strong>Automatisation &amp; pipelines data :</strong> scripts <strong>Python</strong> (<code>PyQGIS</code>, <code>Pandas</code>, <code>GeoPandas</code>, <code>GDAL/Rasterio</code>) et traitements <strong>FME</strong> pour industrialiser des tâches manuelles répétitives.</li>
-                <li data-i18n-html="pa_li3"><strong>WebSIG, portails cartographiques &amp; micro-apps métiers :</strong> déploiement et administration WebSIG (expérience éditeur Ciril GROUP), gabarits HTML / Mustache, et conception de <strong>portails cartographiques légers, mini-apps de signalement terrain et tableaux de bord web sur mesure</strong> (MapLibre, <code>.pmtiles</code>, Supabase) sur votre nom de domaine : accès sécurisé, formulaires géolocalisés et alertes automatiques (email / Telegram), sans serveur SIG lourd ni abonnement SaaS récurrent.</li>
-                <li data-i18n-html="pa_li4"><strong>Télédétection &amp; analyse environnementale :</strong> séries temporelles satellitaires (<strong>Sentinel-2</strong>), occupation des sols, observatoires fonciers (loi ZAN), îlots de chaleur urbains, sévérité incendie (<code>dNBR</code>).</li>
-                <li data-i18n-html="pa_li5"><strong>Support N2 &amp; administration Linux :</strong> diagnostic sur environnements On-Premise ou SaaS, analyse de logs, maintenance et documentation technique.</li>
-              </ul>
-
-              <div class="deliverables-box">
-                <h4 data-i18n="deliv_h4">Livrables tangibles</h4>
-                <ul>
-                  <li data-i18n="pa_d1">Base PostGIS documentée, propre et indexée</li>
-                  <li data-i18n="pa_d2">Scripts Python versionnés sur Git avec guide d'usage</li>
-                  <li data-i18n="pa_d3">Portail cartographique web ou micro-app métier clé en main (domaine dédié, accès sécurisé, alertes automatiques) et gabarits d'impression</li>
-                  <li data-i18n="pa_d4">Cahier de procédures et transfert de compétences</li>
-                </ul>
-                <span class="mono" style="font-size:0.74rem; color:var(--muted); display:block; margin-bottom:12px;" data-i18n="pa_note">Sur devis : régie ou forfait</span>
-                <a href="#contact" class="btn btn-outline btn-sm" style="width:100%;" onclick="preselectSubject('Automatisation Python / PostGIS / FME')" data-i18n="pa_cta">Discuter d'une mission</a>
-              </div>
-            </div>
-
-            <!-- 2 Fiches Offres Flash SIG (HTML + export PDF dynamique Google Docs) -->
-            <div class="flash-section">
+            <!-- Étage 1 : 2 Fiches Offres Flash SIG (portes d'entrée rapides + export PDF dynamique Google Docs) -->
+            <div class="flash-section flash-top">
               <div class="flash-section-head">
                 <span class="offer-code" data-i18n="flash_kicker">OFFRES FLASH SIG • INTERVENTIONS AU FORFAIT</span>
                 <h4 data-i18n="flash_h4">Deux formats packagés pour démarrer vite</h4>
@@ -416,6 +394,52 @@
                   </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Étage 2 : Autres expertises sur mesure (4 cartes compactes sans tableau lourd ni prix fermes) -->
+            <div class="custom-expertise-section">
+              <div class="custom-expertise-head">
+                <span class="offer-code" data-i18n="pa_exp_kicker">AUTRES EXPERTISES SUR MESURE</span>
+                <h4 data-i18n="pa_exp_h4">Étendue des interventions SIG, télédétection, data &amp; terrain</h4>
+              </div>
+
+              <div class="custom-expertise-grid">
+                <div class="expertise-mini-card">
+                  <h5 data-i18n="pa_exp1_t">Télédétection &amp; Foncier</h5>
+                  <p data-i18n="pa_exp1_d">Suivi d'artificialisation (loi ZAN), pré-criblage foncier ENR (photovoltaïque, agrivoltaïsme, éolien), suivi hydrique et zones humides par radar Sentinel-1 / Sentinel-2 (qui traverse les nuages), dépérissement forestier et chablis locaux.</p>
+                </div>
+
+                <div class="expertise-mini-card">
+                  <h5 data-i18n="pa_exp2_t">Réseaux &amp; Conformité</h5>
+                  <p data-i18n="pa_exp2_d">Mise aux normes RAEPA / PCRS / CNIG et pipeline d'aide à la préparation des réponses DT-DICT : plans, folios A4-A0, exports DXF / SHP / StaR-DT et brouillon Cerfa (sans astreinte ni signature, la validation finale restant chez l'exploitant).</p>
+                </div>
+
+                <div class="expertise-mini-card">
+                  <h5 data-i18n="pa_exp3_t">SIG, Open Data &amp; Web</h5>
+                  <p data-i18n="pa_exp3_d">Migration de couches fichiers vers PostgreSQL / PostGIS, portails cartographiques légers (PMTiles / MapLibre), collecte terrain mobile (QField / Mergin Maps → PostGIS), génération automatisée d'atlas PDF, croisements Open Data (DVF, BAN, RPG, SIRENE, BD TOPO), gabarits WebSIG (HTML / Mustache), FME et support N2 Linux.</p>
+                </div>
+
+                <div class="expertise-mini-card">
+                  <h5 data-i18n="pa_exp4_t">IA locale &amp; Capteurs terrain</h5>
+                  <p data-i18n="pa_exp4_d">Déploiement d'assistants documentaires IA 100 % hors-cloud (RAG confidentiel pour CCTP, PLU ou archives internes) et instrumentation temporaire autonome hors 4G (niveaux d'eau, piézomètres, réserves incendie DECI en zone blanche).</p>
+                </div>
+              </div>
+
+              <div class="custom-expertise-foot">
+                <p data-i18n="pa_exp_foot">Prestations réalisées au forfait sur cadrage (échantillon de données ou échange visio de 15 min).</p>
+                <a href="#contact" class="btn btn-outline btn-sm" onclick="preselectSubject('Automatisation Python / PostGIS / FME', 'Échange visio 20 min')" data-i18n="pa_cta">Discuter d'une mission</a>
+              </div>
+            </div>
+
+            <!-- Livrables tangibles (bandeau synthétique) -->
+            <div class="pa-deliv-strip">
+              <strong class="pa-deliv-title" data-i18n="deliv_h4">Livrables tangibles</strong>
+              <ul>
+                <li data-i18n="pa_d1">Base PostGIS documentée, propre et indexée</li>
+                <li data-i18n="pa_d2">Scripts Python versionnés sur Git avec guide d'usage</li>
+                <li data-i18n="pa_d3">Portail cartographique web ou micro-app métier clé en main (domaine dédié, accès sécurisé, alertes automatiques) et gabarits d'impression</li>
+                <li data-i18n="pa_d4">Cahier de procédures et transfert de compétences</li>
+              </ul>
             </div>
           </div>
         </article>
