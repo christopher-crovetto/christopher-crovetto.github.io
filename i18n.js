@@ -26,7 +26,6 @@ window.PORTFOLIO_I18N = {
     toc_bio: "Background & stack",
     toc_contact: "B2B Contact",
 
-    hero_eyebrow: "<strong>Christopher Crovetto</strong> &bull; Available from January 2027 &bull; Rennes &amp; Remote FR/EN",
     hero_h1: "From field data to <span>sovereign AI</span>: automate, map, and upskill your teams.",
     hero_role: "GIS & Python Engineer • Local AI Architect (GDPR RAG) • Solar LoRa Telemetry (Kornati) • Technical Trainer (FR/EN)",
     hero_lead: "PostGIS and Python pipelines, 100% offline GDPR-compliant document assistants, autonomous long-range solar sensors (<strong>Kornati</strong>), and tailor-made training to leave your teams self-sufficient.",
@@ -606,7 +605,6 @@ window.PORTFOLIO_I18N = {
     toc_bio: "Trayectoria y stack",
     toc_contact: "Contacto B2B",
 
-    hero_eyebrow: "<strong>Christopher Crovetto</strong> &bull; Disponible desde enero de 2027 &bull; Rennes y remoto FR/EN",
     hero_h1: "Del dato en campo a <span>la IA soberana</span>: automatiza, cartografía y forma a tus equipos.",
     hero_role: "Ingeniero SIG y Python • Arquitecto IA local (RAG RGPD) • Telemetría solar LoRa (Kornati) • Formador técnico (FR/EN)",
     hero_lead: "Pipelines PostGIS y Python, asistentes documentales 100 % sin conexión conformes con RGPD, sensores solares autónomos de largo alcance (<strong>Kornati</strong>) y formaciones a medida para dar autonomía a tus equipos.",
@@ -1186,7 +1184,6 @@ window.PORTFOLIO_I18N = {
     toc_bio: "Percurso e stack",
     toc_contact: "Contato B2B",
 
-    hero_eyebrow: "<strong>Christopher Crovetto</strong> &bull; Disponível em janeiro de 2027 &bull; Rennes e remoto FR/EN",
     hero_h1: "Dos dados em campo à <span>IA soberana</span>: automatize, mapeie e capacite suas equipes.",
     hero_role: "Engenheiro SIG e Python • Arquiteto IA local (RAG RGPD) • Telemetria solar LoRa (Kornati) • Formador técnico (FR/EN)",
     hero_lead: "Pipelines PostGIS e Python, assistentes documentais 100% offline conformes ao RGPD, sensores solares autônomos de longo alcance (<strong>Kornati</strong>) e treinamentos sob medida para dar autonomia às suas equipes.",
@@ -1766,7 +1763,6 @@ window.PORTFOLIO_I18N = {
     toc_bio: "Опыт и стек",
     toc_contact: "B2B Контакт",
 
-    hero_eyebrow: "<strong>Christopher Crovetto</strong> &bull; Доступен с января 2027 &bull; Ренн и удалённо FR/EN",
     hero_h1: "От полевых данных к <span>суверенному ИИ</span>: автоматизируйте, картируйте и обучайте команды.",
     hero_role: "Инженер ГИС и Python • Архитектор локального ИИ (RAG GDPR) • Солнечная LoRa-телеметрия (Kornati) • Тренер (FR/EN)",
     hero_lead: "Пайплайны PostGIS и Python, 100% офлайн-ассистенты по документам (GDPR), автономные солнечные датчики дальнего действия (<strong>Kornati</strong>) и индивидуальное обучение для автономности ваших команд.",

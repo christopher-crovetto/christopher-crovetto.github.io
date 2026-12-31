@@ -407,30 +407,6 @@ nav {
   align-items: start;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 6px 13px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 0.79rem;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 16px;
-}
-.eyebrow strong { color: var(--ink); font-weight: 700; }
-.eyebrow-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--green);
-  box-shadow: 0 0 0 3px var(--green-soft);
-  flex-shrink: 0;
-}
-
 h1 {
   font-size: clamp(1.75rem, 3.1vw, 2.52rem);
   line-height: 1.14;
