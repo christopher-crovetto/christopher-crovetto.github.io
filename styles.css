@@ -986,14 +986,14 @@ h2 {
 }
 .custom-expertise-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .expertise-mini-card {
   background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 11px;
-  padding: 15px 17px;
+  padding: 16px 17px;
   transition: border-color 0.18s;
 }
 .expertise-mini-card:hover {
@@ -1003,12 +1003,30 @@ h2 {
   font-size: 0.92rem;
   font-weight: 800;
   color: var(--accent);
-  margin-bottom: 5px;
+  margin-bottom: 10px;
 }
-.expertise-mini-card p {
-  font-size: 0.83rem;
+.expertise-mini-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.expertise-mini-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.825rem;
   color: var(--ink-2);
-  line-height: 1.5;
+  line-height: 1.46;
+}
+.expertise-mini-list li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accent);
+  font-weight: 700;
 }
 .custom-expertise-foot {
   margin-top: 14px;
